@@ -1,0 +1,92 @@
+{
+  "profile": {
+    "name": "Joke Lin",
+    "title": "田野调查 · 影像记录 · AI 内容创作",
+    "formalTitle": "县域产业研究与规划写作",
+    "bio": "我在乡村长大，习惯从身边人的日常开始了解一门产业。做调研时，我和农户、村干部聊生产与经营，再对照年鉴和报表整理访谈。带上相机时，我会把乡村风貌、民俗和实践过程剪成短片。",
+    "formalBio": "关注县域农业产业与休闲农业数字化。参与乡镇产业规划和县域调研，承担资料建档、数据整理、访谈记录与报告撰写。研究兴趣包括如何利用 AI 改善休闲农业的产品设计、游客体验与运营效率。"
+  },
+  "research": [
+    {
+      "title": "乡镇产业「十五五」规划",
+      "caseId": "planning",
+      "role": "项目成员",
+      "period": "2025 — 2026",
+      "description": "汇总统计年鉴、乡镇报表和走访资料，整理农林牧渔业产值、森林覆盖率等 30 余项指标，建立可复用的资料台账。独立撰写「发展基础」和「机遇与挑战」两章，成稿约 6,500 字。"
+    },
+    {
+      "title": "县域农业产业调研",
+      "caseId": "fieldwork",
+      "role": "调研成员",
+      "period": "2026",
+      "description": "走访农户和村干部，收集农业生产与经营的一手资料。使用 AI 辅助归类访谈和产业数据，整理可视化材料，参与调研报告撰写。"
+    }
+  ],
+  "practice": [
+    {
+      "title": "乡村实践影像记录",
+      "role": "拍摄与剪辑负责人",
+      "description": "围绕乡村风貌、民俗文化和团队活动安排拍摄，负责素材整理和后期剪辑，完成用于成果展示与宣传的短片。"
+    },
+    {
+      "title": "农村金融服务",
+      "role": "大堂经理助理实习",
+      "description": "在基层金融网点协助客户办理存取款、转账和开户等业务，了解农户使用金融服务时的实际需求。"
+    },
+    {
+      "title": "志愿服务与活动协作",
+      "role": "累计 80 余小时志愿服务",
+      "description": "参与多项志愿服务。协助组织校园活动，负责通知、讲座签到、人员联络与现场协调。"
+    }
+  ],
+  "opensource": [
+    {
+      "title": "micloud-finder",
+      "role": "作者 · MIT",
+      "period": "2026",
+      "description": "把小米云盘接入 macOS 访达的原生 File Provider 扩展。采用双车道 XPC 并发架构，支持按需下载、HTTP Range 分段流式读取、原生常驻目录、空间管理与 6 小时无感自动续期，零 Xcode 一键构建。",
+      "url": "https://github.com/JokesLin/micloud-finder",
+      "linkLabel": "查看 GitHub 仓库 ↗"
+    },
+    {
+      "title": "QuickBar",
+      "role": "作者 · MIT",
+      "period": "2026",
+      "description": "纯 Swift / AppKit 打造的 ~570KB macOS 原生划词 AI 工具栏，划选松手即翻译、总结、解释；全程不抢焦点、无损还原剪贴板，支持自定义 OpenAI 兼容接口与本地历史检索。",
+      "url": "https://github.com/JokesLin/quickbar",
+      "linkLabel": "查看 GitHub 仓库 ↗"
+    },
+    {
+      "title": "yousong-cut",
+      "role": "作者 · MIT",
+      "period": "2026",
+      "description": "面向人文纪实短片的 AI Agent 剪辑工作流与零依赖 FFmpeg 成片自动体检脚本，支持 EBU R128 响度审计、2.39:1 电影黑边对称度检测、片尾残片回闪拦截与 P0/P1/P2 分级审片。",
+      "url": "https://github.com/JokesLin/yousong-cut",
+      "linkLabel": "查看 GitHub 仓库 ↗"
+    },
+    {
+      "title": "arknights-pv-design-guide",
+      "role": "作者 · MIT",
+      "period": "2026",
+      "description": "面向动态平面与同人 PV 制作的两段式设计参考手册，沉淀 AE / Remotion / 剪映三端参数对照表，并附 macOS CoreText 矢量字形提取脚本。",
+      "url": "https://github.com/JokesLin/arknights-pv-design-guide",
+      "linkLabel": "查看 GitHub 仓库 ↗"
+    }
+  ],
+  "skills": [
+    "产业调研与访谈",
+    "政策检索与规划写作",
+    "摄影与视频剪辑",
+    "AI 辅助选题与脚本写作",
+    "数据整理与可视化"
+  ],
+  "certificates": [
+    "阿里云 ACA 大模型工程师（2026）",
+    "大学英语四级、六级",
+    "全国计算机等级考试二级"
+  ],
+  "interests": [
+    {"title": "影像之外", "description": "我也弹吉他，尝试和 AI 一起写小说、做音乐。校园里的寻常小事，经常成了故事的开头。"},
+    {"title": "动手做工具", "description": "我把阅读和写作中的小需求拆成具体功能，尝试用 AI 辅助编程，做一些自己用得上的小工具。"}
+  ]
+}

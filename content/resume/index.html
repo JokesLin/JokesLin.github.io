@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 跨页转场需在外部样式加载前声明。 -->
+  <style>@media screen and (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="theme-color" content="#F2EFEA">
+  <meta name="description" content="Joke Lin 的个人档案 — 产业调研、影像创作、实践经历与证书，支持正式学术模式与 PDF 打印。">
+  <meta property="og:title" content="个人档案 // Joke Lin · ARCHIVE">
+  <meta property="og:description" content="Joke Lin · 产业调研、规划写作与乡村实践影像">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jokeslin.github.io/content/resume/">
+  <meta property="og:image" content="https://jokeslin.github.io/assets/JokeLIn.png">
+  <link rel="canonical" href="https://jokeslin.github.io/content/resume/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../../assets/global.css">
+  <link rel="stylesheet" href="../../assets/bgm.css">
+  <title>个人档案 // Joke Lin · ARCHIVE</title>
+  <style>
+    .page-container { max-width: 1050px; }
+    .dossier-toolbar, .dossier-toolbar > div, .row-head, .tags { display:flex; align-items:center; flex-wrap: wrap; gap: 8px; }
+    .dossier-toolbar,.row-head { justify-content:space-between; }
+    .dossier-toolbar { margin-bottom: 24px; }
+    .mode-switch button { padding: 9px 14px; min-height: 38px; border: 1px solid var(--line-default); background: transparent; }
+    .mode-switch button.active { background: #151513; color: white; }
+    .mode-formal .informal-only { display: none; }
+    #resumeContent { padding: clamp(20px,4vw,54px); background: var(--bg-panel); box-shadow: 0 16px 50px -32px #40352052; }
+    .identity { display: grid; grid-template-columns: 1fr 24%; align-items: center; gap: 5%; padding-bottom: 36px; }
+    .identity img { width: 100%; mix-blend-mode: multiply; clip-path: circle(46%); }
+    .identity h1 { font: 800 clamp(44px,6.6vw,84px)/1 Arial; letter-spacing: -.06em; margin: 14px 0; }
+    .identity small, .section-title small { font: 11px var(--font-mono); letter-spacing: .08em; }
+    .identity small { color: #fff; background: #151513; padding: 4px 8px; }
+    #operatorSubtitle { font-weight: 650; }
+    .section { display:grid; grid-template-columns: 24% 1fr; gap: 5%; border-top: 1px solid var(--line-default); padding: 28px 0; }
+    .section-title { font-size: 21px; }
+    .section-title small { color: var(--text-muted); display:block; margin-top: 6px; }
+    .section p { color: var(--text-secondary); font-size: 15px; line-height: 1.85; }
+    .case-link { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; border-bottom: 1px solid; }
+    .case-link:hover { background: var(--lime); }
+    .row-head { margin-bottom: 6px; }
+    .row-head h3 { font-size: 17px; }
+    .row-head span { font-size: 13px; color: var(--text-muted); }
+    .record + .record { margin-top: 24px; }
+    .tags { margin-bottom: 14px; }
+    .tags li { font-size: 13px; padding: 5px 10px; background: #ebeae5; }
+    .certificates li { font-size: 15px; line-height: 1.9; }
+    @media(max-width:650px) {
+      .section { display:block; padding: 22px 0; }
+      .section-title { margin-bottom: 18px; }
+      .identity { grid-template-columns: 1fr; position:relative; padding-bottom: 20px; }
+      .identity img { position: absolute; width: 22%; right: 0; top: 22px; }
+      .identity small { font-size: 10px; }
+      .identity h1 { font-size: clamp(32px,10vw,54px); }
+      #operatorSubtitle { font-size: 14px; }
+      .row-head { display: block; }
+    }
+    @media print {
+      @page { size: A4; margin: 15mm; }
+      .prts-nav,.prts-drawer,.bgm-player,.scroll-top,.dossier-toolbar,.back-home,.page-footer,.toast,.case-link { display: none !important; }
+      html,body,#resumeContent { background: white; color: black; box-shadow: none; }
+      .page-container,#resumeContent { padding: 0; max-width: none; }
+      .identity { padding-bottom: 14px; grid-template-columns: 1fr 110px; }
+      .identity small { color: black; background: none; padding: 0; }
+      .identity h1 { font-size: 38pt; margin: 8px 0; }
+      .section { padding: 14px 0; }
+      body:not(.mode-formal) .section { padding: 10px 0; }
+      body:not(.mode-formal) .row-head { margin-bottom: 4px; }
+      body:not(.mode-formal) .record + .record { margin-top: 10px; }
+      .section-title { font-size: 13pt; }
+      .record + .record { margin-top: 12px; }
+      .section p,.certificates li,.tags li { font-size: 10pt; line-height: 1.55; color: #222; }
+      .tags li { padding: 0 3px; }
+      .row-head h3 { font-size: 11pt; }
+      .record,.section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-container">
+    <a class="back-home" href="../../">← 返回档案首页</a>
+
+    <div class="dossier-toolbar">
+      <div class="mode-switch" role="group" aria-label="档案展示模式">
+        <button type="button" id="btnModeFull" class="active">完整画像模式</button>
+        <button type="button" id="btnModeFormal">正式学术模式</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="rl-btn rl-btn--cyan" id="btnCopyLink">复制链接</button>
+        <button type="button" class="rl-btn rl-btn--primary" id="btnPrint">打印 / PDF</button>
+      </div>
+    </div>
+
+    <div id="resumeContent" class="fade-in-up">
+      <div class="loading-state">正在读取个人档案 data.json …</div>
+    </div>
+
+    <footer class="page-footer">
+      <span>© JOKE LIN · PERSONNEL FILE</span>
+      <span><a href="../../">JOKE LIN · 档案首页</a></span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var currentMode = new URLSearchParams(location.search).get('mode') === 'formal' ? 'formal' : 'full';
+    var cachedData = null;
+
+    function esc(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function toast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(function () { el.classList.remove('show'); }, 2000);
+    }
+
+    function applyMode(mode, updateUrl) {
+      currentMode = mode === 'formal' ? 'formal' : 'full';
+      document.body.classList.toggle('mode-formal', currentMode === 'formal');
+      document.getElementById('btnModeFull').classList.toggle('active', currentMode === 'full');
+      document.getElementById('btnModeFormal').classList.toggle('active', currentMode === 'formal');
+      if (updateUrl && history.replaceState) {
+        var url = new URL(location.href);
+        if (currentMode === 'formal') url.searchParams.set('mode', 'formal');
+        else url.searchParams.delete('mode');
+        history.replaceState(null, '', url.toString());
+      }
+      if (cachedData) {
+        var bioEl = document.getElementById('operatorBio');
+        if (bioEl) {
+          bioEl.textContent = currentMode === 'formal'
+            ? (cachedData.profile.formalBio || cachedData.profile.bio)
+            : cachedData.profile.bio;
+        }
+        document.getElementById('operatorSubtitle').textContent = currentMode === 'formal'
+          ? cachedData.profile.formalTitle : cachedData.profile.title;
+      }
+      document.getElementById('btnModeFull').setAttribute('aria-pressed', String(currentMode === 'full'));
+      document.getElementById('btnModeFormal').setAttribute('aria-pressed', String(currentMode === 'formal'));
+    }
+
+    function render(data) {
+      cachedData = data;
+      function section(title,code,body,extra='') {
+        return '<section class="section ' + extra + '"><h2 class="section-title">' + title +
+          '<small>' + code + '</small></h2><div>' + body + '</div></section>';
+      }
+      function records(items) {
+        return (items || []).map(item => {
+          const label = [item.role,item.period].filter(Boolean).map(esc).join('　/　');
+          const caseLink = item.caseId ? '<a class="case-link" href="../works/#' + encodeURIComponent(item.caseId) + '">阅读案例 ↗</a>' : '';
+          const extLink = item.url && /^https?:\/\//i.test(item.url)
+            ? '<a class="case-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.linkLabel || '查看仓库 ↗') + '</a>'
+            : '';
+          return '<article class="record"><div class="row-head"><h3>' + esc(item.title) +
+            '</h3><span>' + label + '</span></div><p>' + esc(item.description) + '</p>' + caseLink + extLink + '</article>';
+        }).join('');
+      }
+      function list(items,cls) {
+        return '<ul class="' + cls + '">' + items.map(item => '<li>' + esc(item) + '</li>').join('') + '</ul>';
+      }
+      document.getElementById('resumeContent').innerHTML =
+        '<header class="identity"><div><small>01　 /　 PERSONAL FILE</small>' +
+        '<h1>' + esc(data.profile.name) + '</h1><p id="operatorSubtitle"></p></div>' +
+        '<img src="../../assets/JokeLIn.webp" alt="Joke Lin 线框侧影"></header>' +
+        section('个人简介','01 / PROFILE','<p id="operatorBio"></p>') +
+        section('项目与调研','02 / RESEARCH',records(data.research)) +
+        section('实践经历','03 / PRACTICE',records(data.practice)) +
+        (Array.isArray(data.opensource) && data.opensource.length ? section('开源项目','04 / OPEN SOURCE',records(data.opensource)) : '') +
+        section('能力与证书','05 / SKILLS',list(data.skills,'tags') + list(data.certificates,'certificates')) +
+        section('创作随记','06 / PERSONAL',records(data.interests),'informal-only');
+      applyMode(currentMode,false);
+    }
+
+    document.getElementById('btnModeFull').addEventListener('click', function () { applyMode('full', true); });
+    document.getElementById('btnModeFormal').addEventListener('click', function () { applyMode('formal', true); });
+    document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
+    document.getElementById('btnCopyLink').addEventListener('click', function () {
+      var shareUrl = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(function () {
+          toast('已复制链接：' + (currentMode === 'formal' ? '正式学术模式' : '完整画像模式'));
+        }).catch(function () { toast('复制失败，请手动复制地址栏'); });
+      } else {
+        toast('请手动复制浏览器地址栏链接');
+      }
+    });
+
+    fetch('data.json')
+      .then(function (r) { if (!r.ok) throw new Error('fail'); return r.json(); })
+      .then(function (d) {
+        if (d && d.profile) render(d);
+        else document.getElementById('resumeContent').innerHTML = '<div class="empty-state">暂无档案数据</div>';
+      })
+      .catch(function () {
+        document.getElementById('resumeContent').innerHTML = '<div class="empty-state">加载失败，请检查 data.json</div>';
+      });
+  })();
+  </script>
+  <script src="../../assets/shared-nav.js"></script>
+  <script src="../../assets/bgm.js"></script>
+  <script src="../../assets/scroll-anim.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+.exhibit { max-width: 1220px; padding-inline: max(4vw,16px); box-sizing: content-box; }
+.exhibit h2,.ex-title { font: 700 clamp(24px,3vw,40px)/1.25 var(--font-display); letter-spacing: -.04em; }
+.exhibit p { max-width: 65ch; }
+.eyebrow { display:block; font: 11px/1.5 var(--font-mono); letter-spacing: .09em; margin-bottom: 12px; }
+.ex-row, .ex-select { display: flex; flex-wrap: wrap; gap: 8px; align-items:center; }
+.ex-row { justify-content:space-between; gap:16px; }
+.ex-note { font-size: 13px; color: var(--text-muted); }
+.ex-select button, .ex-button { border:1px solid var(--line-default); background:transparent; padding:10px 16px; font-size:14px; min-height:42px; }
+.ex-button { background: var(--ink,#171814); color:white; font-weight:600; }
+.ex-select button:hover, .ex-button:hover { border-color:currentColor; }
+.ex-select button[aria-pressed=true], .ex-button:hover { background:var(--accent,var(--lime)); color:#151612; border-color:transparent; }
+.ex-slab { margin:clamp(44px,6vw,96px) 0 22px; border-top:1px solid; padding-top:18px; }
+.ex-sheet { padding:clamp(18px,3vw,42px); background:var(--bg-panel); }
+.ex-link { text-decoration:underline; text-underline-offset:.24em; font-size:14px; }
+.ex-link:hover { color:var(--rhine-amber); }
+.exhibit [id] { scroll-margin-top:calc(var(--nav-height) + 18px); }
+@media (prefers-reduced-motion:no-preference) {
+  .motion-enabled .cut-in, .motion-enabled .presenting .ex-art { animation: slide-print .36s var(--cut) backwards; }
+  @keyframes slide-print { from { clip-path:inset(0 95% 0 0); translate:-6px; } to { clip-path:inset(0); translate:0; } }
+}
+@media(max-width:640px) {
+  .ex-select button { font-size:13px; padding:9px 12px; }
+  .exhibit .page-header { padding-top:8px; margin-bottom:22px; }
+}

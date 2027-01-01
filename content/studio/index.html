@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 跨页转场需在外部样式加载前声明。 -->
+  <style>@media screen and (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="theme-color" content="#f2efea">
+  <title>创作档案 · Joke Lin</title>
+  <meta name="description" content="和 AI 一起写的《研究生哪有不疯的》、短视频《token果小收获》、轻音乐，以及田野调查、写作与编程的工具选录。">
+  <meta property="og:title" content="创作档案 · Joke Lin">
+  <meta property="og:url" content="https://jokeslin.github.io/content/studio/">
+  <link rel="canonical" href="https://jokeslin.github.io/content/studio/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../../assets/global.css">
+  <link rel="stylesheet" href="../../assets/bgm.css">
+  <link rel="stylesheet" href="../../assets/studio.css">
+</head>
+<body>
+  <main class="page-container">
+    <header class="page-header" data-code="04 / STUDIO">
+      <h1>创作档案</h1>
+      <p>小说、短片、声音和研究笔记，放在同一张书桌上。</p>
+      <nav class="jump" aria-label="页内导航">
+        <a href="#shorts">短视频 ↓</a>
+        <a href="#tools">案头工具 ↓</a>
+      </nav>
+    </header>
+    <section class="shelf" aria-labelledby="booksTitle">
+      <a class="jacket" href="../worlds/" data-reveal>
+        <div><span>FICTION　/　S01</span><h2>研究生哪有<br>不疯的</h2>
+          <p>南方一所农业大学，一个叫“今天不喝”的群，一群每天都在研究今晚吃什么的研究生。</p>
+          <strong>第一季 · 12 篇 · 约 2.9 万字 ↗</strong>
+        </div>
+        <img src="../../assets/folio.svg" alt="" width="382" height="286">
+      </a>
+      <div class="library">
+        <div class="section-head"><h2 id="booksTitle">第一季选读</h2><a href="../worlds/">今天不喝 · 全集 ↗</a></div>
+        <div class="list" id="novels"></div>
+        <a class="rl-btn rl-btn--primary" id="resume" hidden></a>
+      </div>
+    </section>
+    <nav class="desk" aria-label="案头索引">
+      <a href="../blog/"><small>04.1　/　NOTES</small>研究笔记 ↗</a>
+      <a href="../bookmarks/"><small>04.2　/　LINKS</small>书签索引 ↗</a>
+      <a href="../lab/"><small>03　/　JOURNAL</small>非正常现象研究所 ↗</a>
+    </nav>
+    <section id="shorts" aria-labelledby="shortsTitle" data-reveal>
+      <div class="section-head"><h2 id="shortsTitle">短视频展览</h2><small>SHORTS</small></div>
+      <figure class="short">
+        <video controls playsinline preload="none" width="1280" height="720"
+               src="shorts/harvest.mp4" poster="shorts/harvest.jpg" aria-labelledby="harvestTitle">
+          <track kind="captions" srclang="zh-CN" label="中文" src="shorts/harvest.vtt">
+          <a href="shorts/harvest.mp4">观看《token果小收获》</a>
+        </video>
+        <figcaption>
+          <small>01　/　<time datetime="PT8S">00:08</time></small>
+          <h3 id="harvestTitle">token果小收获</h3>
+          <p>闻到香气了吗？林子里的野生 token 果熟了。</p>
+          <label hidden><input type="checkbox">循环播放</label>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="sound" aria-labelledby="soundTitle">
+      <div><small>102 BPM</small><h2 id="soundTitle">Life of Riley</h2></div>
+      <p>尤克里里轻轻扫弦，钟琴跟着跳了几拍。</p>
+      <button class="rl-btn" id="studioSoundBtn" data-ambient aria-pressed="false" type="button" hidden>播放氛围音</button>
+      <a href="../music/">声音实验 ↗</a>
+    </section>
+    <section id="tools" aria-labelledby="toolsTitle" data-reveal>
+      <div class="section-head"><h2 id="toolsTitle">案头工具</h2><small>TOOLKIT</small></div>
+      <div id="toolGroups"></div>
+      <noscript>请启用 JavaScript 读取本页的工具选录。</noscript>
+    </section>
+    <footer class="page-footer"><span>© JOKE LIN　/　STUDIO</span><a href="../../">返回档案首页 ↗</a></footer>
+  </main>
+  <script src="../../assets/shared-nav.js"></script>
+  <script src="../../assets/scroll-anim.js"></script>
+  <script src="../../assets/bgm.js"></script>
+  <script src="../../assets/chapters.js"></script>
+  <script src="../../assets/studio.js"></script>
+</body>
+</html>

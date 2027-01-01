@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 跨页转场需在外部样式加载前声明。 -->
+  <style>@media screen and (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="theme-color" content="#f2efea">
+  <title>Joke Lin · 作品与创作档案</title>
+  <meta name="description" content="Joke Lin 的个人档案。收录《循光入林》《林间影时》《书峰青黛记》、非正常现象研究所全六集、乡镇规划、研究笔记与校园小说《研究生哪有不疯的》。">
+  <meta property="og:title" content="Joke Lin · 作品与创作档案">
+  <meta property="og:description" content="从《循光入林》《林间影时》到《书峰青黛记》，影像、研究和虚构故事在这里相遇。">
+  <meta property="og:image" content="https://jokeslin.github.io/assets/JokeLIn.png">
+  <meta property="og:url" content="https://jokeslin.github.io/">
+  <link rel="canonical" href="https://jokeslin.github.io/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/global.css">
+  <link rel="stylesheet" href="assets/home.css?v=tour1">
+  <link rel="stylesheet" href="assets/bgm.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#works">切换档案</a>
+  <dialog id="arrival" aria-label="林间电台">
+    <form method="dialog">
+      <p role="status">正在接收林间电台…</p>
+      <button type="submit">自由参观 ↗</button>
+    </form>
+  </dialog>
+  <dialog id="access" aria-label="访问个人档案">
+    <button type="button" autofocus>跳过　SKIP ↗</button>
+    <div class="gate" aria-hidden="true"></div>
+    <div class="auth">
+      <div class="auth-strip" aria-hidden="true"><span>JL　/　FIELD ARCHIVE</span><span>01　02　03</span></div>
+      <div class="auth-mark">
+        <svg viewBox="0 0 112 60" aria-hidden="true"><path pathLength="1" d="M56 30C42 16 36 10 26 10a20 20 0 1 0 0 40C36 50 42 44 56 30S76 10 86 10a20 20 0 1 1 0 40C76 50 70 44 56 30Z"/></svg>
+        <div><b>JOKE LIN</b><span id="authMessage">请求访问</span></div>
+      </div>
+      <div class="auth-track" aria-hidden="true"></div>
+    </div>
+  </dialog>
+  <dialog id="screening" aria-labelledby="screeningTitle">
+    <form method="dialog">
+      <h2 id="screeningTitle">网站导览 <small>JL　/　FIELD ARCHIVE</small></h2>
+      <button autofocus>关闭　×</button>
+    </form>
+    <video id="tourFilm" controls playsinline preload="none" aria-labelledby="tourChoice"
+           data-poster="content/works/tour.jpg" src="content/works/tour.mp4">
+      <track kind="captions" srclang="zh-CN" label="中文（含声音提示）" src="content/works/tour.vtt">
+    </video>
+    <video id="visitFilm" controls playsinline preload="none" aria-labelledby="visitChoice" hidden
+           data-poster="content/works/visit.jpg" src="content/works/visit.mp4">
+      <track kind="captions" srclang="zh-CN" label="中文（含声音提示）" src="content/works/visit.vtt">
+    </video>
+    <div class="program" role="group" aria-label="选择影片">
+      <button id="tourChoice" aria-controls="tourFilm" aria-pressed="true">
+        <small>01　/　短导览　00:25</small>带你逛一圈
+      </button>
+      <button id="visitChoice" aria-controls="visitFilm" aria-pressed="false">
+        <small>02　/　概念片　01:30</small>访问：JOKE LIN
+      </button>
+    </div>
+    <div class="screening-links">
+      <a id="openFilm" href="content/works/tour.mp4">单独打开影片 ↗</a>
+      <a href="content/works/">去作品展馆 ↗</a>
+    </div>
+  </dialog>
+  <main>
+    <div class="gallery" id="about">
+      <div class="frame">
+        <header id="topNav" class="masthead">
+          <h1 class="signature"><img alt="" src="favicon.svg" width="42" height="42"><span>JOKE LIN<small>FIELD ARCHIVE</small></span></h1>
+          <div class="controls">
+            <time id="fuzhouClock" aria-label="福州时间"></time>
+            <a class="visit-link" href="content/works/tour.mp4" aria-haspopup="dialog" aria-controls="screening" aria-label="网站导览，25 秒短片与 90 秒概念片"><span><span>网站</span>导览</span><small>00:25</small></a>
+            <button id="homeMotionToggle" data-motion-toggle type="button" aria-pressed="true" hidden>FX: ON</button>
+            <a href="content/resume/?mode=formal">正式履历 <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+        <div id="stage" aria-label="封面选读" role="region">
+          <article class="cover" id="profile">
+            <div class="copy">
+              <p class="code"><b>01 / 04</b> PERSONAL FILE</p>
+              <h2><span>Joke Lin，</span><br><span>从乡村出发。</span></h2>
+              <p class="lead">我做县域产业调研，也拍摄和剪辑短片。文字和镜头帮我理解乡村。</p>
+              <a class="open-file" href="content/resume/">查看个人档案 <span aria-hidden="true">↗</span></a>
+            </div>
+            <a class="art" href="content/resume/" aria-label="打开个人档案" tabindex="-1">
+              <div class="plate field-print">
+                <div class="viewfinder">
+                  <img src="assets/fieldwork.svg" width="720" height="466" fetchpriority="high" alt="一条田埂小路穿过农田，通向山脚下的村庄">
+                  <svg viewBox="0 0 720 466" aria-hidden="true">
+                    <path class="route" pathLength="1" d="M325 221c22 16 96 19 96 39s-102 32-70 63 86 86 89 143"/>
+                    <path d="M25 72V25h47m576 0h47v47M25 394v47h47m576 0h47v-47"/>
+                    <g class="focus-point">
+                      <path d="M280 199v-24h24m42 0h24v24m0 26v24h-24m-42 0h-24v-24"/>
+                      <circle cx="325" cy="221" r="7"/>
+                    </g>
+                  </svg>
+                </div>
+                <span>JL—01 / FIELD</span>
+              </div>
+              <div class="plaque"><strong>田野手记</strong><small>访谈　/　拍摄　/　写作</small></div>
+            </a>
+          </article>
+          <article class="cover" id="selected" hidden>
+            <div class="copy">
+              <p class="code"><b>02 / 04</b> FEATURED FILM</p>
+              <h2><span>循光入林</span></h2>
+              <p class="lead">一粒种子穿过纸桥，落进观音湖。用两分钟，把福建农林大学拍成一场限时招募。</p>
+              <div class="film-pair">
+                <a class="open-file" href="content/film/">进入导演档案 <span aria-hidden="true">↗</span></a>
+                <a class="other-film" href="content/forest-hour/">另看《林间影时》 ↗</a>
+                <a class="other-film" href="content/indigo/">《书峰青黛记》 ↗</a>
+              </div>
+            </div>
+            <a class="art" href="content/film/" aria-label="查看循光入林导演档案" tabindex="-1">
+              <div class="plate">
+                <img class="illustration film-print" src="assets/film/f118.jpg" alt="循光入林，金色光束穿过林间" loading="lazy">
+                <span>JL—02 / CINEMA</span>
+              </div>
+              <div class="plaque"><strong>02′03″　/　PV</strong><small>作者　山有木兮木有松</small></div>
+            </a>
+          </article>
+          <article class="cover" id="notes" hidden>
+            <div class="copy">
+              <p class="code"><b>03 / 04</b> RESEARCH LAB</p>
+              <h2><span>“马上到”</span><br><span>到底有多久？</span></h2>
+              <p class="lead">十二点整，四位同事同时发来“马上到”。坐在食堂的我，该不该先替他们点面？</p>
+              <div class="film-pair">
+                <a class="open-file" href="content/lab/#film">看全六集 <span aria-hidden="true">↗</span></a>
+                <a class="other-film" href="content/lab/#papers">读调查报告 ↗</a>
+              </div>
+            </div>
+            <a class="art" href="content/lab/" aria-label="打开非正常现象研究所" tabindex="-1">
+              <div class="plate">
+                <img class="illustration" src="assets/notes.svg" alt="">
+                <svg class="dial" viewBox="0 0 382 286" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <circle cx="188" cy="136" r="99" pathLength="1"/>
+                  <path d="M188 136V37M183 37h10"/>
+                </svg>
+                <span>JL—03 / LAB</span>
+              </div>
+              <div class="plaque"><strong>非正常现象研究所</strong><small>六集短片　/　六篇报告</small></div>
+            </a>
+          </article>
+          <article class="cover" id="studio" hidden>
+            <div class="copy">
+              <p class="code"><b>04 / 04</b> STUDIO</p>
+              <h2><span>研究生哪有</span><br><span>不疯的。</span></h2>
+              <p class="lead">研一，我们三天两头约饭。研二，七个人唯一都有空的时间是周三凌晨三点十五分。</p>
+              <div class="film-pair">
+                <a class="open-file" href="content/worlds/">阅读第一季 <span aria-hidden="true">↗</span></a>
+                <a class="other-film" href="content/studio/">进入创作档案 ↗</a>
+              </div>
+            </div>
+            <a class="art" href="content/worlds/" aria-label="打开《研究生哪有不疯的》第一季" tabindex="-1">
+              <div class="plate">
+                <img class="illustration" src="assets/folio.svg" alt="">
+                <span>JL—04 / STUDIO</span>
+              </div>
+              <div class="plaque"><strong>研究生哪有不疯的</strong><small>校园群像喜剧　/　第一季 · 12 篇</small></div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+    <nav id="works" aria-label="档案索引">
+      <div class="frame tabs">
+        <a href="content/resume/" aria-controls="profile" aria-current="true"><small>01</small>关于我</a>
+        <a href="content/works/" aria-controls="selected"><small>02</small>作品展馆</a>
+        <a href="content/lab/" aria-controls="notes"><small>03</small>研究所</a>
+        <a href="content/studio/" aria-controls="studio"><small>04</small>创作档案</a>
+      </div>
+    </nav>
+
+    <section id="archive" class="frame" aria-labelledby="archiveTitle">
+      <div class="bio" data-reveal>
+        <span class="byline">J. LIN　/　自述</span>
+        <h2 id="archiveTitle">我在乡村长大。</h2>
+        <p>我跟农户聊收成和经营，也用镜头记录村里的风貌与民俗。工作之外，我和 AI 一起写小说。</p>
+        <a href="content/resume/">完整画像 ↗</a>
+      </div>
+      <div class="reading" aria-label="精选阅读" data-reveal>
+        <a href="content/lab/#film"><small>影像</small><b>非正常现象研究所 · 创刊号全六集</b><span aria-hidden="true">↗</span></a>
+        <a href="content/forest-hour/"><small>影像</small><b>林间影时 · 三十二秒，把福建农林大学剪成三方联动概念预告</b><span aria-hidden="true">↗</span></a>
+        <a href="content/indigo/#notes"><small>影像</small><b>书峰青黛记 · 一块布，先在问话里出现</b><span aria-hidden="true">↗</span></a>
+        <a href="content/works/#planning"><small>规划</small><b>一份规划是怎样诞生的？</b><span aria-hidden="true">↗</span></a>
+        <a href="content/meal/"><small>实验</small><b>今日摄食决策中心</b><span aria-hidden="true">↗</span></a>
+        <a href="content/works/#fieldwork"><small>调研</small><b>从农户访谈到县域调研报告</b><span aria-hidden="true">↗</span></a>
+        <a href="content/blog/#post-003"><small>笔记</small><b>从长期记忆库到自动质检脚本：我是怎么给 AI 助手立规矩的</b><span aria-hidden="true">↗</span></a>
+        <a href="content/worlds/"><small>小说</small><b>研究生哪有不疯的 · 第一季</b><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="frame" id="contact">
+    <span>© JOKE LIN　/　静态个人档案</span>
+    <a href="mailto:jokeslin@outlook.com">邮件联系 ↗</a>
+    <a href="https://github.com/JokesLin" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://t.me/JokesLin" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+    <button id="heroSoundBtn" type="button" data-ambient aria-pressed="false" hidden>播放氛围音</button>
+  </footer>
+  <script src="assets/shared-nav.js"></script>
+  <script src="assets/scroll-anim.js"></script>
+  <script src="assets/bgm.js"></script>
+  <script src="assets/home.js?v=tour1"></script>
+</body>
+</html>

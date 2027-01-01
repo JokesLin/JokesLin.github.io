@@ -1,0 +1,52 @@
+name: Deploy mirror to Netlify
+
+# main 每次 push 后，把 git 已跟踪的文件原样同步到 Netlify 镜像站 https://jokeslin.netlify.app
+# 首次使用前：在仓库 Settings → Secrets and variables → Actions 添加 secret：NETLIFY_AUTH_TOKEN
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-mirror-main
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate static site integrity
+        run: python3 scripts/validate_site.py
+
+      - name: Stage tracked files only
+        run: |
+          set -euo pipefail
+          mkdir -p deploy
+          git archive --format=tar HEAD | tar -x -C deploy
+          rm -rf deploy/.github deploy/scripts
+          test -f deploy/index.html
+          echo "staged files: $(find deploy -type f | wc -l)"
+
+      - name: Deploy to Netlify (production)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: d74585e5-0798-4a51-897a-a406bb2051fd
+        run: |
+          set -euo pipefail
+          if [ -z "${NETLIFY_AUTH_TOKEN:-}" ]; then
+            echo "::error::缺少仓库 secret NETLIFY_AUTH_TOKEN，请到 Settings → Secrets and variables → Actions 添加 Netlify Personal Access Token"
+            exit 1
+          fi
+          npx --yes netlify-cli@27.33.0 deploy --prod --no-build --dir deploy --site "$NETLIFY_SITE_ID" --message "GitHub Actions ${GITHUB_SHA}"

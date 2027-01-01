@@ -1,0 +1,82 @@
+.season { --ink:#193f36; --rust:#a94416; --chilli:#a63020; --cream:#fff4dc; }
+.cover-sheet { display:grid; grid-template-columns: 1fr 47%; align-items:center; position:relative; padding:clamp(40px,5vw,66px) 5%; background:var(--cream); color:var(--ink); border:1px solid #a6302045; }
+/* The printed check sits on the same cloth as the season menu. */
+.cover-sheet::before {
+  content:''; position:absolute; inset:0 0 auto; height:18px;
+  background:repeating-conic-gradient(var(--chilli) 0 25%,transparent 0 50%) 0 0 / 18px 18px;
+}
+.reservation {
+  width:94%; justify-self:end; background:#fffdf3; padding:3%;
+  border:1px solid #7e593c59; transform:rotate(3deg);
+  box-shadow:0 2px 0 #d6c9a9, 0 16px 24px -16px #4b301a6b;
+}
+.reservation figcaption {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0 2% 2%; margin-bottom:3%; border-bottom:1px dashed;
+  font:600 13px var(--font-mono); color:var(--chilli);
+}
+.reservation img { width:100%; height:auto; }
+.edition, .ledger small, #episodesList small, .credits { font:12px/1.5 var(--font-mono); letter-spacing:.04em; }
+.edition { color:var(--chilli); font-weight:700; border-block:1px solid; padding:4px 0; display:inline-block; }
+.cover-sheet h1 { color:var(--chilli); font:900 clamp(54px,7.3vw,86px)/1.15 'Songti SC','STSong','SimSun',serif; margin:.19em 0; letter-spacing:-.055em; text-shadow:2px 2px #f9c48b; }
+.cover-sheet h1 span { color:var(--ink); }
+.cover-sheet h2 { font-size:clamp(16px,1.85vw,22px); margin-left:-.48em; }
+.cover-sheet p { font-size:15px; max-width:24em; line-height:1.9; margin:12px 0 22px; text-wrap:pretty; }
+.actions,.notice,.ledger { display:flex; align-items:center; gap:18px; font-size:14px; }
+.actions { flex-wrap:wrap; gap:12px 20px; font-weight:600; }
+.start { background:var(--chilli); color:#fffef6; padding:12px 19px; }
+.start:hover,#people button[aria-pressed="true"] { background:var(--lime); color:#111; }
+.notice { background:var(--ink); color:white; padding:15px 4%; }
+.notice b { color:var(--lime); white-space:nowrap; }
+.notice a { margin-left:auto; white-space:nowrap; }
+.sheets { display:grid; grid-template-columns: minmax(0,1.88fr) minmax(265px,1fr); gap:7%; margin-top:46px; }
+.quick { display:none; }
+#episodes,#cast,#files { scroll-margin-top:calc(var(--nav-height) + 20px); }
+.ledger { justify-content:space-between; border-bottom:1.5px solid; padding-bottom:12px; }
+.ledger h2 { font-size:23px; letter-spacing:-.04em; }
+.ledger small,.hint,.credits { color:var(--text-muted); }
+#episodesList a { display:grid; grid-template-columns:40px 1fr auto; align-items:baseline; padding:17px 0; border-bottom:1px solid var(--line-default); gap:3px 7px; }
+#episodesList a::after { content:'↗'; grid-area:1/3/3/4; align-self:center; font-size:20px; }
+#episodesList small { color:var(--rust); font-weight:bold; }
+#episodesList strong { font-size:19px; }
+#episodesList span { grid-column:2; font-size:14px; color:var(--text-secondary); }
+#episodesList a:hover strong, .files a:hover, .notice a:hover, .actions a:last-child:hover { text-decoration:underline; text-underline-offset:4px; }
+button { background:transparent; border:none; }
+#count button { text-decoration:underline; text-underline-offset:3px; }
+#clear { color:var(--rust); padding:6px; }
+#clear:disabled { color:var(--text-muted); }
+.hint { font-size:13px; margin:16px 0 12px; }
+#people { display:flex; flex-wrap:wrap; gap:6px; }
+#people button { padding:7px 11px; min-height:36px; font-size:14px; border:1px solid var(--line-default); }
+#people button:hover { border-color:var(--ink); }
+#selection:not(:empty) { background:var(--bg-panel); border-left:3px solid var(--ink); padding:14px; margin-top:14px; font-size:14px; }
+#selection a { display:block; margin-top:8px; font-weight:600; color:var(--rust); }
+.files { margin-top:42px; }
+.files details { border-bottom:1px solid var(--line-default); font-size:14px; }
+.files summary { padding:15px 0; list-style:none; font-weight:600; }
+.files summary::-webkit-details-marker { display:none; }
+.files summary::after { content:'+'; float:right; font:18px var(--font-mono); }
+.files details[open] summary::after { content:'−'; }
+.files p { padding:12px 15px; background:#e9e6d9; line-height:2; }
+.files b,.files a { color:var(--rust); }
+.files a { display:inline-block; padding:13px 0; }
+mark { background:var(--lime); }
+.credits { margin-top:38px; }
+.season .page-footer { margin-top:22px; }
+@media(max-width:760px){
+  .cover-sheet,.sheets { grid-template-columns:1fr; }
+  .cover-sheet { padding:38px 6% 26px; }
+  .reservation { width:min(86%,320px); margin:20px auto 0; transform:rotate(2deg); }
+  .cover-sheet h1 { font-size:clamp(40px,13vw,70px); }
+  .cover-sheet p { max-width:30em; font-size:14px; margin-bottom:16px; }
+  .actions,.notice { font-size:13px; }
+  .notice { flex-wrap:wrap; gap:5px 12px; padding:14px 6%; }
+  .notice p { width:100%; order:2; }
+  .quick { display:flex; justify-content:space-between; font-size:14px; padding:16px 0; border-bottom:1px solid var(--line-default); }
+  #episodesList a { padding-right:22px; }
+  .sheets { gap:36px; margin-top:30px; }
+  #episodesList a { grid-template-columns:26px 1fr auto; }
+  #episodesList strong { font-size:17px; }
+  .ledger h2 { font-size:21px; }
+  #people button { min-height:40px; }
+}

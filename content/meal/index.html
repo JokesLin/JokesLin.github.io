@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 跨页转场需在外部样式加载前声明。 -->
+  <style>@media screen and (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <title>今日摄食决策中心 · Joke Lin</title>
+  <meta name="description" content="输入预算、口味和饥饿程度，得到一份可分享的趣味午餐报告。自选菜单和历史仅存本机。">
+  <link rel="canonical" href="https://jokeslin.github.io/content/meal/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../../assets/global.css">
+  <link rel="stylesheet" href="../../assets/bgm.css">
+  <link rel="stylesheet" href="../../assets/exhibit.css">
+  <link rel="stylesheet" href="../../assets/meal.css">
+</head>
+<body class="meal">
+  <main class="page-container exhibit">
+
+    <a class="back-home" href="../lab/">← 非正常现象研究所</a>
+    <header class="page-header" data-code="EXPERIMENT 01　/　饮食决策研究部">
+      <h1>今日摄食决策中心</h1>
+      <p>报上预算，把纠结交给我们。内置菜单、价格和耗时为示例，评分仅供娱乐。</p>
+    </header>
+    <div class="console">
+      <form class="ex-sheet fields" id="setup">
+        <h2>现在什么情况？</h2>
+        <label>预算上限（元）<input type="number" name="budget" required min="1" max="9999" step="0.1" value="25"></label>
+        <label>最多等几分钟<input type="number" name="time" required min="1" max="240" value="30"></label>
+        <label class="full">饥饿程度　<output id="level">3 / 5　想吃顿正餐</output><input type="range" name="hunger" min="1" max="5" value="3"></label>
+        <label>口味<select name="taste"><option value="">都可以</option><option>清淡</option><option>香辣</option></select></label>
+        <label>用餐方式<select name="mode"><option value="">都可以</option><option>堂食</option><option>外卖</option></select></label>
+        <label class="check"><input type="checkbox" name="indoors">不想出门</label>
+        <label class="check"><input type="checkbox" name="tight">月底了，优先省钱</label>
+        <label class="full">最近吃过什么？<input name="avoid" maxlength="100" placeholder="例如 面、鸡肉、沙县（按字词排除）"></label>
+        <label class="full check"><input name="recent" type="checkbox" checked>排除最近接受的三道菜</label>
+        <button class="full ex-button" type="submit">生成摄食报告 →</button>
+      </form>
+      <section class="receipt" id="result" tabindex="-1" aria-labelledby="dish">
+        <div class="ex-row"><small id="ticket">AP　/　FOOD LAB</small><small id="stamp">待采样</small></div>
+        <div id="dishArt" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h2 id="dish" role="status">今天，吃什么？</h2>
+        <p id="reason">先填写左侧或上方的条件。也可以把常吃的店和菜加入下方菜单。</p>
+        <div id="outcome" hidden>
+          <dl id="metrics"></dl>
+          <div class="ex-row">
+            <button class="ex-button" id="accept">接受命运</button>
+            <button class="rl-btn" id="retry">申请复议</button>
+            <button class="rl-btn" id="poster">保存分享海报 ↓</button>
+          </div>
+          <p class="ex-note" id="status" role="status"></p>
+        </div>
+      </section>
+    </div>
+    <details class="method"><summary>怎么算出来的？</summary>
+      <p>先按最高总价、最长等待、口味、用餐方式和排除词筛选。不出门时只看外卖。饥饿值与份量越接近，缓解度越高。预算符合度按剩余比例折算，花满预算为 60 分。精神慰藉度综合份量、等待和余款，月底模式会加重价格权重。</p>
+      <p>首选综合分最高的一餐，复议从其余选项中按得分加权抽取，本轮不重复。风险按这一餐占预算的比例估计，不读取余额。自选菜单和最近 30 次接受记录仅保存在本浏览器。</p>
+    </details>
+    <div class="cabinet">
+      <section class="ex-sheet">
+        <small class="eyebrow">01 / LOCAL MENU</small><h2>我的菜单</h2>
+        <form class="fields" id="addMeal">
+          <label>餐厅<input name="place" maxlength="18" required placeholder="楼下小店"></label>
+          <label>菜名<input name="name" maxlength="18" required placeholder="鸡腿饭"></label>
+          <label>总价（元）<input type="number" name="price" min="1" max="9999" step="0.1" required></label>
+          <label>等待（分钟）<input type="number" name="wait" min="1" max="240" required></label>
+          <label>口味<select name="taste"><option>清淡</option><option>香辣</option></select></label>
+          <label>方式<select name="mode"><option>堂食</option><option>外卖</option></select></label>
+          <label>份量（1 至 5）<input type="number" name="size" min="1" max="5" value="3" required></label>
+          <button class="ex-button">添加餐食 ＋</button>
+        </form>
+        <p class="ex-note" id="notice" role="status"></p>
+        <ul id="custom"></ul>
+        <details><summary>查看内置示例菜单</summary><ul id="defaults"></ul></details>
+      </section>
+      <section class="ex-sheet">
+        <small class="eyebrow">02 / ACCEPTED</small>
+        <div class="ex-row"><h2>摄食记录</h2><button class="rl-btn" id="clear" hidden>清空记录</button></div>
+        <p class="ex-note" id="storage" role="status"></p>
+        <ol id="history"></ol>
+      </section>
+    </div>
+    <footer class="page-footer"><a href="../works/">← 作品展馆</a><a href="../../">返回档案首页 ↗</a></footer>
+  </main>
+  <script src="../../assets/shared-nav.js"></script>
+  <script src="../../assets/scroll-anim.js"></script>
+  <script src="../../assets/bgm.js"></script>
+  <script src="../../assets/meal.js"></script>
+</body>
+</html>

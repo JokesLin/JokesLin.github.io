@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 跨页转场需在外部样式加载前声明。 -->
+  <style>@media screen and (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="theme-color" content="#F2EFEA">
+  <meta name="description" content="Joke Lin 的书签索引 — 精选学术科研、AI 工具、效率软件与知识库，支持本地自定义增删及 JSON 导入导出。">
+  <meta property="og:title" content="书签索引 // Joke Lin · ARCHIVE">
+  <meta property="og:description" content="学术、AI、效率与知识库站内导航。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jokeslin.github.io/content/bookmarks/">
+  <meta property="og:image" content="https://jokeslin.github.io/assets/JokeLIn.png">
+  <link rel="canonical" href="https://jokeslin.github.io/content/bookmarks/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../../assets/global.css">
+  <link rel="stylesheet" href="../../assets/bgm.css">
+  <title>书签索引 // Joke Lin · ARCHIVE</title>
+  <style>
+    .page-container { max-width: 1280px; }
+
+    .bm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-default);
+    }
+    .bm-search {
+      position: relative;
+      flex: 1 1 240px;
+      display: flex;
+      align-items: center;
+    }
+    .bm-search input { padding-right: 36px; }
+    .bm-search__clear {
+      position: absolute;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      display: none;
+    }
+    .bm-search__clear.show { display: inline-flex; align-items: center; justify-content: center; }
+    .bm-stats {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+    .bm-stats b { color: var(--rhine-amber); font-weight: 600; }
+    .bm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bm-actions .rl-btn {
+      min-height: 36px;
+      padding: 0 13px;
+      font-size: 11.5px;
+    }
+
+    /* Layout */
+    .bm-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .bm-sidebar {
+      position: sticky;
+      top: calc(var(--nav-height) + 18px);
+      max-height: calc(100vh - var(--nav-height) - 36px);
+      overflow-y: auto;
+      padding: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-default);
+    }
+    .bm-sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-bottom: 2px;
+      border-left: 2px solid transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .bm-sidebar a small {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .bm-sidebar a:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+    .bm-sidebar a.active {
+      border-left-color: var(--rhine-amber);
+      background: var(--rhine-amber-dim);
+      color: var(--rhine-amber);
+      font-weight: 600;
+    }
+    .bm-sidebar a.active small { color: var(--rhine-amber); }
+
+    /* Category Sections */
+    .bm-cat {
+      margin-bottom: 34px;
+      scroll-margin-top: calc(var(--nav-height) + 20px);
+    }
+    .bm-cat__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line-default);
+    }
+    .bm-cat__code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--rhine-amber);
+      padding: 2px 7px;
+      border: 1px solid rgba(153, 85, 36, 0.45);
+      background: var(--rhine-amber-dim);
+    }
+    .bm-cat__name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .bm-cat__count {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .bm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 10px;
+    }
+    .bm-card-wrap { position: relative; }
+    .bm-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-default);
+      transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+    }
+    .bm-card:hover {
+      border-color: var(--rhine-amber);
+      background: var(--bg-panel-hover);
+      transform: translateY(-2px);
+    }
+    .bm-card__icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-inset);
+      border: 1px solid rgba(76, 85, 81, 0.4);
+      color: var(--prts-cyan);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .bm-card__body { flex: 1; min-width: 0; }
+    .bm-card__name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bm-card__desc {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bm-card__tag {
+      position: absolute;
+      top: 0;
+      right: 0;
+      padding: 1px 6px;
+      background: var(--rhine-amber);
+      color: var(--bg-void);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .bm-card__del {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--status-err);
+      background: var(--bg-void);
+      color: var(--status-err);
+      font-size: 13px;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .bm-card-wrap:hover .bm-card__del,
+    .bm-card-wrap:focus-within .bm-card__del { display: flex; }
+    .bm-card__del:hover {
+      background: var(--status-err);
+      color: #fff;
+    }
+
+    /* Modal */
+    .bm-modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(8, 9, 12, 0.85);
+      backdrop-filter: blur(6px);
+    }
+    .bm-modal-mask.open { display: flex; }
+    .bm-modal {
+      width: min(440px, 100%);
+      padding: 22px;
+      background: var(--bg-panel);
+      border: 1px solid var(--rhine-amber);
+    }
+    .bm-modal h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+    .bm-field { margin-bottom: 12px; }
+    .bm-field label {
+      display: block;
+      margin-bottom: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .bm-modal__foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .bm-layout { grid-template-columns: 1fr; }
+      .bm-sidebar {
+        position: static;
+        max-height: none;
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+        scrollbar-width: none;
+      }
+      .bm-sidebar::-webkit-scrollbar { display: none; }
+      .bm-sidebar a {
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        margin-bottom: 0;
+      }
+      .bm-sidebar a.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--rhine-amber);
+      }
+    }
+    @media (max-width: 560px) {
+      .bm-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-container">
+    <a class="back-home" href="../studio/">← 创作档案</a>
+
+    <header class="page-header" data-code="04 / BOOKMARKS">
+      <h1>书签索引</h1>
+      <p>默认书签随站点公开。新增和导入的内容仅保存在当前浏览器。</p>
+    </header>
+
+    <div class="bm-toolbar">
+      <div class="bm-search">
+        <input class="rl-input" type="search" id="searchInput" placeholder="搜索名称 / 描述… (按 / 聚焦)" aria-label="搜索书签">
+        <button type="button" class="bm-search__clear" id="searchClear" aria-label="清空搜索">×</button>
+      </div>
+      <div class="bm-stats tabular" id="bmStats"><b>--</b> LINKS · <b>--</b> CATS</div>
+      <div class="bm-actions">
+        <button type="button" class="rl-btn rl-btn--primary" id="btnAdd">+ 新增书签</button>
+        <button type="button" class="rl-btn rl-btn--cyan" id="btnExport">导出 JSON</button>
+        <button type="button" class="rl-btn" id="btnImport">导入 JSON</button>
+        <button type="button" class="rl-btn rl-btn--danger hide" id="btnReset">恢复默认</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+
+    <div class="bm-layout">
+      <aside class="bm-sidebar" id="sidebarNav" aria-label="书签分类锚点"></aside>
+      <div id="contentArea">
+        <div class="loading-state">正在读取书签索引 data.json …</div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>© JOKE LIN · REFERENCE INDEX</span>
+      <span><a href="../../">JOKE LIN · 档案首页</a> · 自定义数据仅保存于本机 localStorage</span>
+    </footer>
+  </main>
+
+  <div class="bm-modal-mask" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="bm-modal rl-panel">
+      <h3 id="addModalTitle">新增本地书签</h3>
+      <form id="addForm">
+        <div class="bm-field">
+          <label for="bmName">名称 *</label>
+          <input class="rl-input" id="bmName" required maxlength="40" placeholder="例如：校园网 / 个人笔记">
+        </div>
+        <div class="bm-field">
+          <label for="bmUrl">网址（仅支持 http:// 或 https://）*</label>
+          <input class="rl-input" id="bmUrl" type="url" required placeholder="https://example.com">
+        </div>
+        <div class="bm-field">
+          <label for="bmCat">所属分类 *</label>
+          <select class="rl-select" id="bmCat"></select>
+        </div>
+        <div class="bm-field">
+          <label for="bmDesc">备注（可选）</label>
+          <input class="rl-input" id="bmDesc" maxlength="60" placeholder="简短描述">
+        </div>
+        <div class="bm-field">
+          <label for="bmIcon">角标字符（1–2 字，可选）</label>
+          <input class="rl-input" id="bmIcon" maxlength="2" placeholder="默认取名称首字">
+        </div>
+        <div class="bm-modal__foot">
+          <button type="button" class="rl-btn" id="btnCancelAdd">取消</button>
+          <button type="submit" class="rl-btn rl-btn--primary">保存至本地</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var LS_KEY = 'bookmarks-user';
+    var baseData = { categories: [] };
+    var userData = loadUser();
+
+    function esc(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function isSafeUrl(url) {
+      try {
+        var u = new URL(url);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch (e) { return false; }
+    }
+
+    function loadUser() {
+      try {
+        var parsed = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+        if (parsed && typeof parsed === 'object') {
+          return {
+            deleted: Array.isArray(parsed.deleted) ? parsed.deleted : [],
+            custom: Array.isArray(parsed.custom) ? parsed.custom : []
+          };
+        }
+      } catch (e) {}
+      return { deleted: [], custom: [] };
+    }
+
+    function saveUser() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(userData)); } catch (e) {}
+    }
+
+    function toast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+
+    function updateResetVisibility() {
+      var dirty = userData.deleted.length > 0 || userData.custom.length > 0;
+      document.getElementById('btnReset').classList.toggle('hide', !dirty);
+    }
+
+    var refreshSidebar;
+    function renderSidebar() {
+      var nav = document.getElementById('sidebarNav');
+      var sel = document.getElementById('bmCat');
+      nav.innerHTML = baseData.categories.map(function (c, i) {
+        return '<a href="#' + esc(c.id) + '"><small>' + esc(c.icon || String(i + 1).padStart(2, '0')) + '</small><span>' + esc(c.name) + '</span></a>';
+      }).join('');
+      sel.innerHTML = baseData.categories.map(function (c) {
+        return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>';
+      }).join('');
+
+      var links = nav.querySelectorAll('a[href^="#"]');
+      var last, pending = false;
+      function updateActive() {
+        pending = false;
+        var top = window.scrollY + 120;
+        var current = '';
+        document.querySelectorAll('.bm-cat').forEach(function (sec) {
+          if (sec.offsetTop <= top) current = sec.id;
+        });
+        if (current === last) return;
+        last = current;
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+      }
+      refreshSidebar = function () {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(updateActive);
+      };
+      window.addEventListener('scroll', refreshSidebar, { passive: true });
+      window.addEventListener('resize', refreshSidebar);
+    }
+
+    function renderContent(filter) {
+      var area = document.getElementById('contentArea');
+      var fl = String(filter || '').trim().toLowerCase();
+      var deletedSet = {};
+      userData.deleted.forEach(function (u) { deletedSet[u] = true; });
+
+      var total = 0;
+      var catsShown = 0;
+      var html = '';
+
+      baseData.categories.forEach(function (cat, idx) {
+        var items = [];
+        (cat.items || []).forEach(function (item) {
+          if (!isSafeUrl(item.url) || deletedSet[item.url]) return;
+          if (fl && String(item.name).toLowerCase().indexOf(fl) === -1 && String(item.desc || '').toLowerCase().indexOf(fl) === -1) return;
+          items.push({ data: item, isCustom: false });
+        });
+        userData.custom.forEach(function (item) {
+          if (item.section !== cat.id || !isSafeUrl(item.url)) return;
+          if (fl && String(item.name).toLowerCase().indexOf(fl) === -1 && String(item.desc || '').toLowerCase().indexOf(fl) === -1) return;
+          items.push({ data: item, isCustom: true });
+        });
+        if (!items.length) return;
+        catsShown++;
+        total += items.length;
+
+        html += '<section class="bm-cat" id="' + esc(cat.id) + '">' +
+          '<div class="bm-cat__head">' +
+            '<span class="bm-cat__code">' + esc(cat.icon || String(idx + 1).padStart(2, '0')) + '</span>' +
+            '<h2 class="bm-cat__name">' + esc(cat.name) + '</h2>' +
+            '<span class="bm-cat__count tabular">' + items.length + ' ITEMS</span>' +
+          '</div>' +
+          '<div class="bm-grid">';
+
+        items.forEach(function (entry) {
+          var it = entry.data;
+          var iconText = esc((it.icon || String(it.name || '?').slice(0, 1)).slice(0, 2));
+          var badge = entry.isCustom ? '本地' : (it.tag || '');
+          html += '<div class="bm-card-wrap">' +
+            '<a class="bm-card" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+              (badge ? '<span class="bm-card__tag">' + esc(badge) + '</span>' : '') +
+              '<span class="bm-card__icon">' + iconText + '</span>' +
+              '<div class="bm-card__body">' +
+                '<div class="bm-card__name">' + esc(it.name) + '</div>' +
+                (it.desc ? '<div class="bm-card__desc">' + esc(it.desc) + '</div>' : '') +
+              '</div>' +
+            '</a>' +
+            '<button type="button" class="bm-card__del" data-url="' + esc(it.url) + '" data-custom="' + (entry.isCustom ? '1' : '0') + '" title="移除此书签" aria-label="移除 ' + esc(it.name) + '">×</button>' +
+          '</div>';
+        });
+        html += '</div></section>';
+      });
+
+      area.innerHTML = html || '<div class="empty-state">没有找到匹配的书签</div>';
+      document.getElementById('bmStats').innerHTML = '<b>' + total + '</b> LINKS · <b>' + catsShown + '</b> CATS';
+      updateResetVisibility();
+      refreshSidebar?.();
+
+      area.querySelectorAll('.bm-card__del').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var url = btn.getAttribute('data-url');
+          var isCustom = btn.getAttribute('data-custom') === '1';
+          if (isCustom) {
+            userData.custom = userData.custom.filter(function (x) { return x.url !== url; });
+          } else if (userData.deleted.indexOf(url) === -1) {
+            userData.deleted.push(url);
+          }
+          saveUser();
+          renderContent(document.getElementById('searchInput').value);
+          toast('已移除（可随时点击“恢复默认”）');
+        });
+      });
+    }
+
+    var searchInput = document.getElementById('searchInput');
+    var searchClear = document.getElementById('searchClear');
+    var timer = null;
+    searchInput.addEventListener('input', function () {
+      searchClear.classList.toggle('show', !!searchInput.value);
+      clearTimeout(timer);
+      timer = setTimeout(function () { renderContent(searchInput.value); }, 120);
+    });
+    searchClear.addEventListener('click', function () {
+      searchInput.value = '';
+      searchClear.classList.remove('show');
+      renderContent('');
+      searchInput.focus();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && !/input|textarea|select/i.test((e.target && e.target.tagName) || '')) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+      if (e.key === 'Escape') {
+        document.getElementById('addModal').classList.remove('open');
+      }
+    });
+
+    /* Add Bookmark Modal */
+    var addModal = document.getElementById('addModal');
+    document.getElementById('btnAdd').addEventListener('click', function () {
+      addModal.classList.add('open');
+      document.getElementById('bmName').focus();
+    });
+    document.getElementById('btnCancelAdd').addEventListener('click', function () {
+      addModal.classList.remove('open');
+    });
+    addModal.addEventListener('click', function (e) {
+      if (e.target === addModal) addModal.classList.remove('open');
+    });
+    document.getElementById('addForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('bmName').value.trim();
+      var url = document.getElementById('bmUrl').value.trim();
+      var section = document.getElementById('bmCat').value;
+      var desc = document.getElementById('bmDesc').value.trim();
+      var icon = document.getElementById('bmIcon').value.trim() || name.slice(0, 1);
+      if (!name || !isSafeUrl(url)) {
+        toast('请输入有效名称与 http/https 网址');
+        return;
+      }
+      userData.custom.push({ name: name, url: url, section: section, desc: desc, icon: icon });
+      saveUser();
+      this.reset();
+      addModal.classList.remove('open');
+      renderContent(searchInput.value);
+      toast('已保存至本地浏览器');
+    });
+
+    /* Export / Import / Reset */
+    document.getElementById('btnExport').addEventListener('click', function () {
+      var blob = new Blob([JSON.stringify(userData, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'jokeslin-bookmarks-local.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
+      toast('已导出本地书签配置');
+    });
+    document.getElementById('btnImport').addEventListener('click', function () {
+      document.getElementById('importFile').click();
+    });
+    document.getElementById('importFile').addEventListener('change', function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(String(reader.result || '{}'));
+          if (!parsed || typeof parsed !== 'object') throw new Error('bad');
+          var incomingCustom = Array.isArray(parsed.custom) ? parsed.custom.filter(function (x) {
+            return x && x.name && x.section && isSafeUrl(x.url);
+          }) : [];
+          var incomingDeleted = Array.isArray(parsed.deleted) ? parsed.deleted.filter(function (x) {
+            return typeof x === 'string';
+          }) : [];
+          userData = { deleted: incomingDeleted, custom: incomingCustom };
+          saveUser();
+          renderContent(searchInput.value);
+          toast('已导入 ' + incomingCustom.length + ' 条本地书签');
+        } catch (err) {
+          toast('导入失败：JSON 格式无效');
+        }
+      };
+      reader.readAsText(file);
+      this.value = '';
+    });
+    document.getElementById('btnReset').addEventListener('click', function () {
+      if (!confirm('确认清除全部本地删除记录与自定义书签，恢复默认列表？')) return;
+      userData = { deleted: [], custom: [] };
+      saveUser();
+      renderContent(searchInput.value);
+      toast('已恢复默认书签列表');
+    });
+
+    fetch('data.json')
+      .then(function (r) { if (!r.ok) throw new Error('fail'); return r.json(); })
+      .then(function (d) {
+        baseData = d && Array.isArray(d.categories) ? d : { categories: [] };
+        renderSidebar();
+        renderContent('');
+      })
+      .catch(function () {
+        document.getElementById('contentArea').innerHTML = '<div class="empty-state">加载书签数据失败，请检查 data.json</div>';
+      });
+  })();
+  </script>
+  <script src="../../assets/shared-nav.js"></script>
+  <script src="../../assets/bgm.js"></script>
+  <script src="../../assets/scroll-anim.js"></script>
+</body>
+</html>

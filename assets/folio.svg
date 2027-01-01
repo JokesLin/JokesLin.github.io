@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 382 286" fill="none" stroke="#173d35" stroke-width="1" stroke-linejoin="round">
+  <title>今天不喝，七副碗筷和一锅烤鱼</title>
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" stroke-width=".35" opacity=".19"/></pattern>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V3" stroke-width="1.3"/></pattern>
+    <g id="stool">
+      <rect x="-22" y="-131" width="44" height="44" rx="9" fill="url(#hatch)" transform="translate(3 4)"/>
+      <rect x="-22" y="-131" width="44" height="44" rx="9" fill="#d7ded0"/>
+      <rect x="-18" y="-127" width="36" height="36" rx="6"/>
+      <path d="M-5-115h10a2 2 0 0 0 0-4H-5a2 2 0 0 0 0 4Z" fill="#173d35"/>
+    </g>
+    <g id="bowl">
+      <circle cy="-76" cx="2" r="14" fill="url(#hatch)"/>
+      <circle cy="-78" r="14" fill="#fbf6e9"/><circle cy="-78" r="11.6"/><circle cy="-78" r="7.2" stroke-width=".6"/>
+      <path d="M-21-58v37m3-37v37" stroke-width="1.65" transform="translate(0 -39)"/>
+      <circle cx="20" cy="-69" r="6" fill="#fff8e6"/><circle cx="20" cy="-69" r="4" fill="#e6ae4a" stroke-width=".5"/>
+    </g>
+    <g id="onion"><circle r="3" fill="#cfeb63"/><circle r="1" fill="#f7f5dc"/></g>
+    <g id="pepper" fill="#ad3d16"><path d="M0 0Q-1 8 13 7Q5 6 4 0Z"/><path d="M2 0l-1-3"/></g>
+  </defs>
+  <path fill="#e9e6d9" stroke="none" d="M0 0h382v286H0z"/><path fill="url(#grid)" stroke="none" d="M0 0h382v286H0z"/>
+  <g stroke-width=".5"><path d="M12 18h12m-6-6v12M358 18h12m-6-6v12M12 268h12m-6-6v12M358 268h12m-6-6v12M30 143h322M191 0v286" stroke-dasharray="3 2"/></g>
+  <g transform="translate(191 143)">
+    <circle r="128" stroke-dasharray="1 4"/>
+    <use href="#stool"/><use href="#stool" transform="rotate(51.43)"/><use href="#stool" transform="rotate(103) translate(5 -4)"/><use href="#stool" transform="rotate(154)"/><use href="#stool" transform="rotate(206) translate(-6 -9)"/><use href="#stool" transform="rotate(257)"/><use href="#stool" transform="rotate(309)"/>
+    <circle cx="4" cy="6" r="103" fill="url(#hatch)"/><circle r="104" stroke-width="1.8" fill="#fff9ea"/><circle r="100"/><circle r="57" stroke-dasharray="2 3" stroke-width=".5"/>
+    <use href="#bowl"/><use href="#bowl" transform="rotate(51.43)"/><use href="#bowl" transform="rotate(103)"/><use href="#bowl" transform="rotate(154)"/><use href="#bowl" transform="rotate(206)"/><use href="#bowl" transform="rotate(257)"/><use href="#bowl" transform="rotate(309)"/>
+    <g transform="rotate(-18)">
+      <rect x="-54" y="-32" width="114" height="74" rx="10" fill="url(#hatch)"/>
+      <path d="M-55-13H-62V13H-55M55-13H62V13H55" stroke-width="3"/>
+      <rect x="-56" y="-36" width="112" height="72" rx="9" fill="#e0ddc8" stroke-width="2"/>
+      <rect x="-51" y="-31" width="102" height="62" rx="6" fill="#f47b3c"/>
+      <path d="M-41 1Q-22-25 23-6Q33-4 43-14L39 0L44 13Q29 6 24 8Q-17 24-41 1Z" fill="#fff1c4" stroke-width="1.6"/>
+      <path d="M-24-10Q-15-1-24 12M-17-7l-5 10M-5-12l-9 23M5-10l-8 21M15-7L9 9M23-4l-4 10M-39 4l5-1M-13-13l6-6L10-11M-10 14l8 6 7-8"/>
+      <circle cx="-30" cy="-2" r="2.2" fill="#173d35"/>
+      <use href="#onion" x="-42" y="-16"/><use href="#onion" x="-12" y="1"/><use href="#onion" x="15" y="19"/><use href="#onion" x="33" y="-20"/><use href="#onion" x="-25" y="21"/><use href="#onion" x="3" y="-4"/>
+      <use href="#pepper" x="-30" y="-24"/><use href="#pepper" x="9" y="-24"/><use href="#pepper" x="-9" y="19"/><use href="#pepper" x="28" y="16"/>
+      <path d="M-47 11l9 3-3 10-8-4ZM19-23l6-5 5 7-6 5Z" fill="#fff0bf"/>
+    </g>
+    <g transform="translate(-43 71) rotate(36)">
+      <rect x="-10" y="-18" width="20" height="36" rx="3" fill="#173d35"/><rect x="-8" y="-15" width="16" height="30" rx="1" fill="#c8ed38"/>
+      <path d="M-5-7h10v6H0l-3 3v-3h-2z" fill="#fff"/><path d="M-4 6h8m-6 3h4"/>
+    </g>
+  </g>
+  <g fill="#173d35" stroke="none" font-family="Menlo,monospace" font-size="7" letter-spacing=".8">
+    <text x="17" y="42">TABLE 07</text><text x="17" y="52">19:00</text><text x="317" y="43">S01 / 12</text>
+    <path d="M17 240h34v2H17zM17 245h21v1H17z"/><circle cx="307" cy="40" r="3" fill="#ed6224"/>
+  </g>
+</svg>

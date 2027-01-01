@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 466" fill="none">
+  <title>村落、远山和田埂的线描示意图</title>
+  <defs>
+    <pattern id="haze" width="4" height="5" patternUnits="userSpaceOnUse">
+      <path stroke="#718777" stroke-width=".7" d="M0 0h4"/>
+    </pattern>
+    <pattern id="leaf" width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <path stroke="#435648" stroke-width="1.6" d="M3 0v8"/>
+    </pattern>
+    <pattern id="slope" width="5" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(53)">
+      <path stroke="#56685e" stroke-width=".9" d="M2 0v9"/>
+    </pattern>
+    <pattern id="tiles" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <path stroke="#b0bcb2" stroke-width="1" d="M0 0v6"/>
+    </pattern>
+    <g id="house" stroke="#25322b" stroke-width="1.55" stroke-linejoin="round">
+      <path fill="#f7f6ec" d="m0 17 15-17 17 18v28H0z"/>
+      <path fill="#ced3c2" d="M32 17h53v29H32z"/>
+      <path fill="#34453d" d="m15 0 59 1 16 18H30z"/>
+      <path fill="url(#tiles)" d="m15 0 59 1 16 18H30z"/>
+      <path d="m-4 20 19-22 17 19m-17-19h60l17 18M1 30h31m-3-8h56"/>
+      <path fill="#34453d" d="M10 46V32h9v14M12 16v-3h5v3m-12 4h6v6H5zm12 0h6v6h-6zm22 8h6v7h-6zm12 0h6v7h-6zm12 0h6v7h-6zm12 0h6v7h-6z"/>
+    </g>
+    <g id="tree" stroke="#314438" stroke-width="1.5">
+      <path id="crown" fill="#a8b69f" d="M0-32C-18-26-17-55-10-61C-12-74-6-91 0-93C5-88 11-76 10-62C19-48 16-29 0-32Z"/>
+      <use href="#crown" fill="url(#leaf)" style="mix-blend-mode:multiply" opacity=".55" transform="scale(.8 .96)"/>
+      <path d="M0 0v-79M0-44l-9-9m9 1 9-15M0-36l8-12M0-59l-6-10"/>
+    </g>
+    <g id="grove">
+      <use href="#tree" transform="translate(0 0) scale(.65 .89)"/>
+      <use href="#tree" transform="translate(17 1) scale(.8 .68)"/>
+      <use href="#tree" transform="translate(39 0) scale(.9 1.21)"/>
+      <use href="#tree" transform="translate(59 -4) scale(.78 .86)"/>
+    </g>
+    <g id="pole" stroke="#313f38">
+      <path stroke-width="2.5" d="M0 0v-126m-13 6h26m-24 7h22"/>
+      <path stroke-width="2" d="M-9-118v-7m18 7v-7m-16 14v-5m14 5v-5"/>
+    </g>
+  </defs>
+  <path fill="#e6ece5" d="M0 0h720v466H0z"/>
+  <circle cx="548" cy="97" r="41" fill="#d2ef62"/>
+  <g stroke="#808e84" stroke-width="1.1" fill="none">
+    <path d="M0 134 88 88l36 9 34-18 19 2 33-18 26 6 28-3 39 21 49-7 26 11 11-8 41 18 51 11 18 15 85-26 39 6 48-38 49-10V225H0Z" fill="#dae1d8"/>
+    <path d="M0 123 69 97l32 7 62-14 72 39 58-19 67 3 73 21 77-21 55 2 58-17 29 9 68-22v127H0Z" fill="url(#haze)"/>
+    <path d="M-4 74 46 92l18-5 21 17 15-4 16 14 21-7 24 16 26-2 51 24 57-20 23 5 68-12 31 15 20-2 72 32 96-22 115-3v101H0Z" fill="#c5d0c3"/>
+    <path d="M0 78 92 125l18-4 22 17 49 5 85 60H0zm242 74 70-12 19 9 41-13 22 7 17-3 96 39-25 40H234z" fill="url(#slope)"/>
+  </g>
+  <g stroke="#42574b" stroke-width="1.4">
+    <path fill="#aab9a5" d="M720 74 661 91l-9 14-19 2-42 32-24-1-32 18-24 3-42 19-40 21-163 17-46-14L0 109v172h720Z"/>
+    <path fill="url(#leaf)" d="M719 83 573 155l-61 31-63 21-107 23 378 1zM0 126l64 22 46 28 55 11 50 26H0z"/>
+    <path fill="#dfe2ce" d="M0 211Q114 222 220 209T468 213L720 191V470H0Z"/>
+  </g>
+  <use href="#grove" transform="translate(245 212) scale(.44)"/>
+  <use href="#grove" transform="translate(520 218) scale(.42)"/>
+  <use href="#grove" transform="translate(659 212) scale(.94)"/>
+  <use href="#house" transform="translate(185 184) scale(.64)"/>
+  <use href="#house" transform="translate(260 183) scale(.6)"/>
+  <use href="#house" transform="translate(476 190) scale(.56)"/>
+  <use href="#house" transform="translate(563 167) scale(.93)"/>
+  <use href="#house" transform="translate(619 189) scale(.66)"/>
+  <use href="#house" transform="translate(716 178) scale(-.88 .84)"/>
+  <use href="#grove" transform="translate(48 228) scale(1.13 1.23)"/>
+  <use href="#house" transform="translate(81 169) scale(1.15)"/>
+  <use href="#house" transform="translate(216 186) scale(-.83 .86)"/>
+  <use href="#house" transform="translate(37 194) scale(.74)"/>
+  <use href="#grove" transform="translate(310 221) scale(.69 .83)"/>
+  <use href="#house" transform="translate(395 188) scale(-.62 .6)"/>
+  <use href="#house" transform="translate(414 196) scale(.48)"/>
+  <g stroke="#455548" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M0 224 720 216M0 231 268 228l120-2 332-5M0 238l720-9M42 223l79 24m48-25 44 16m83-17 6 17m139-17-23 22m227-27-89 32"/>
+    <path fill="#b4c29e" d="m-2 242 290-5 61 31-351 18zm406-4 318-7v27l-319 5z"/>
+    <path fill="url(#slope)" d="M-1 249 285 239l57 27-343 13zm437-12 290-5v25l-315 7z"/>
+    <path fill="#aebfa8" d="M0 293 320 272l49 43L0 387zm725-27-328 8-1 60 329 27z"/>
+    <path stroke-width="2" d="M0 303 327 278M0 314l334-30M0 323l340-33M0 336l347-40M0 351l355-49M0 367l362-59M720 271l-324 9m324 1-324 5m324 6H396m324 11-324-3m324 15-324-8m324 22-324-14m324 30-324-21"/>
+    <path fill="#d5ddbc" d="m0 401 362-74 25 139H0zm720-24-321-35-37 124h358z"/>
+    <path fill="url(#leaf)" d="M0 405 331 343l-31 123H0zm720-11-295-40 22 112h273z"/>
+    <path stroke="#f3f2e5" stroke-width="4" d="M20 468 320 344M150 470l177-122m393 101-272-90m134 113L430 357"/>
+    <path fill="#fdf9e9" d="M319 218h9c15 18 104 20 108 43s-85 30-69 49c22 27 123 67 126 156h-95c4-65-30-100-61-135-46-51 72-55 70-73s-78-24-88-40Z"/>
+    <path stroke="#a0b934" stroke-width="3.2" d="M325 221c22 16 96 19 96 39s-102 32-70 63 86 86 89 143"/>
+  </g>
+  <use href="#pole" transform="translate(335 239) scale(.42 .4)"/>
+  <use href="#pole" transform="translate(391 267) scale(.64 .73)"/>
+  <use href="#pole" transform="translate(302 350) scale(1.17 1.74)"/>
+  <g stroke="#33413a" stroke-width="1.1">
+    <path d="M-10 9Q112 156 292 132Q367 207 385 176Q365 198 332 189M32 0Q150 138 313 132Q372 205 397 176Q362 191 338 189M-17 45Q129 171 294 150Q359 218 388 182"/>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F2EFEA">
+  <title>404 · 找不到档案 · Joke Lin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="/assets/global.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .err-card {
+      width: min(560px, 100%);
+      overflow: hidden;
+      background: var(--bg-panel);
+    }
+    .err-card .rl-hazard {
+      height: 10px;
+      color: var(--text-secondary);
+      border-left: 40px solid var(--status-err);
+      background: var(--ruler);
+    }
+    .err-card__body {
+      padding: clamp(28px, 5vw, 44px);
+      text-align: center;
+    }
+    .err-code-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--status-err);
+      margin-bottom: 12px;
+    }
+    .err-num {
+      font-family: var(--font-display);
+      font-size: clamp(4.8rem, 15vw, 7.2rem);
+      font-weight: 700;
+      line-height: 0.95;
+      padding: 12px 0;
+      letter-spacing: 0.04em;
+    }
+    .err-num span { color: var(--status-err); }
+    .err-title {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+    .err-desc {
+      margin: 10px auto 26px;
+      max-width: 40ch;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+    .err-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="err-card rl-panel">
+    <span class="rl-hazard"></span>
+    <div class="err-card__body">
+      <div class="err-code-label">JOKE LIN　/　FILE NOT FOUND</div>
+      <div class="err-num tabular rl-inverse">4<span>0</span>4</div>
+      <h1 class="err-title">找不到这份档案</h1>
+      <p class="err-desc">这份档案可能已经移动。可以从首页重新查找，或去作品展馆逛逛。</p>
+      <div class="err-actions">
+        <a class="rl-btn rl-btn--primary" href="/">← 返回档案首页</a>
+        <a class="rl-btn rl-btn--cyan" href="/content/works/">作品展馆 ↗</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

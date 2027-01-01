@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 跨页转场需在外部样式加载前声明。 -->
+  <style>@media screen and (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <title>循光入林 · 导演档案 · Joke Lin</title>
+  <meta name="description" content="山有木兮木有松的《循光入林》，福建农林大学招新同人短片。对照分镜与实拍，回看五次剪辑取舍。">
+  <link rel="canonical" href="https://jokeslin.github.io/content/film/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../../assets/global.css">
+  <link rel="stylesheet" href="../../assets/bgm.css">
+  <link rel="stylesheet" href="../../assets/exhibit.css">
+  <link rel="stylesheet" href="../../assets/film.css">
+</head>
+<body class="film">
+  <main class="page-container exhibit">
+
+    <header class="page-header ex-row" data-code="02 / FILM　　2026.12">
+      <div><h1>循光入林</h1><p>《明日方舟》× 福建农林大学　/　2026 招新 PV · 非官方同人作品</p></div>
+      <div class="credit"><small class="eyebrow">DIRECTOR’S FILE　／　02′03″</small>作者　<strong>山有木兮木有松</strong></div>
+    </header>
+    <nav class="film-nav" aria-label="导演档案目录">
+      <a href="#screen">放映厅 ↓</a><a href="#cuts">选看镜头</a><a href="#boards">分镜对照</a><a href="#versions">剪辑手记</a>
+    </nav>
+    <div class="projection" id="screen" data-feature data-reveal>
+      <button id="play" type="button" aria-label="在本站加载哔哩哔哩播放器，播放循光入林">
+        <img src="../../assets/film/poster.jpg"
+             srcset="../../assets/film/poster-800.webp 800w, ../../assets/film/poster-1280.webp 1280w, ../../assets/film/poster.jpg 1920w"
+             sizes="min(92vw, 1220px)" width="1920" height="1080" alt="循光入林海报" fetchpriority="high">
+        <span>▶　播放全片</span>
+      </button>
+    </div>
+    <div class="ex-row control">
+      <span class="ex-note">点击播放后连接哔哩哔哩。加载受限时可直接打开原片。</span>
+      <button class="rl-btn" id="closeFilm" hidden>关闭播放器</button>
+      <a class="ex-link" href="https://www.bilibili.com/video/BV1piSjz4EuV/" target="_blank" rel="noopener noreferrer">B 站原片　BV1piSjz4EuV ↗</a>
+    </div>
+    <section id="cuts">
+      <div class="ex-slab ex-row"><h2>从一粒种子到早八</h2><small class="eyebrow">01　/　CONTACT SHEET</small></div>
+      <p class="origin">招新片要让第一次来的人看懂校园，也要让熟悉这里的人认出自己的日常。前半段把校园缩进模型，后半段让一张车票、一顿午饭占满屏幕。两种尺度之间，靠一页纸过桥。</p>
+      <div class="monitor" data-reveal>
+        <img class="ex-art" id="still" loading="lazy" src="../../assets/film/f10.jpg" width="1024" height="576" alt="光圈中央的种子">
+        <div aria-live="polite"><small class="eyebrow" id="time"></small><h3 id="shotName"></h3><p id="shotCopy"></p></div>
+      </div>
+      <div id="frames" aria-label="选择成片镜头"></div>
+    </section>
+    <section id="boards">
+      <div class="ex-slab ex-row"><h2>分镜与成片</h2><div class="ex-select" id="scenes">
+        <button>折纸桥</button><button>早八小白车</button><button>拼好饭</button>
+      </div></div>
+      <div class="compare">
+        <img id="after" loading="lazy" src="../../assets/film/f49.jpg" alt="成片">
+        <img id="before" loading="lazy" src="../../assets/film/s12_bridge.jpg" alt="分镜">
+        <span>分镜</span><span>成片</span><i aria-hidden="true">↔</i>
+        <input id="wipe" type="range" min="0" max="100" value="47" aria-label="左右拖动调整分镜所占比例">
+      </div>
+      <p id="choice" aria-live="polite"></p>
+      <p class="ex-note">拖动分界线或用方向键对照画面。左侧为概念分镜，右侧为最终版本截帧。</p>
+    </section>
+    <section id="versions">
+      <div class="ex-slab ex-row"><h2>留在剪辑台上的选择</h2><small class="eyebrow">02　/　30 FPS　·　3,687 FRAMES</small></div>
+      <ol class="edits">
+        <li><b>V08</b><h3>确定空间</h3><p>把校园搭成可俯瞰的三维沙盘。实拍素材去重后留下 48 段，模型负责交代方位，实拍负责让人认出这所学校。</p></li>
+        <li><b>V09.1</b><h3>拿掉一场战斗</h3><p>撤掉全片随拍点震动的闪白。原来 5.53 秒的棋盘战斗换成纸页折桥，声音只留下纸折和落水。翻过这一页，便能从虚构走进实景。</p></li>
+        <li><b>V10</b><h3>退回上一版</h3><p>试过把前 25 秒换成平面绘画。画面完整了，穿过空间的感觉却消失了。回到上一版的镜头运动，留下这一版的片名字标和八枚校徽。</p></li>
+        <li><b>V11</b><h3>留出三秒</h3><p>音乐推迟 90 帧才进场。翻页钟的声音提前 260 毫秒，先听见机械响动，再看见时间跳变。全片安排了 25 处界面音效。</p></li>
+        <li><b>V11.1</b><h3>让文字等镜头</h3><p>按 451 张检查帧复看，把 SYNCH 和 LUMEN 分别移至第 348、403 帧，再给半透明字加一道单向反光。最后只重渲了 214 帧。</p></li>
+      </ol>
+    </section>
+    <section class="rhythm">
+      <small class="eyebrow">03　/　SOUND &amp; RHYTHM</small>
+      <h2>点火的那一帧，音乐才进来。</h2>
+      <p>开头的 3 秒留给片名。到第 90 帧，点火和配乐一起起跑。接下来 119.90 秒，音乐每分钟走 130 拍，画面却有意避开了每拍一次的闪白。</p>
+      <div class="pulse" aria-hidden="true"></div>
+      <div class="ex-row"><small>00:00　冷开场</small><small>00:03　点火</small><small>02:02.90　落版</small></div>
+    </section>
+    <aside class="ex-sheet">
+      <small class="eyebrow">CREDITS　/　1920 × 1080　·　130 BPM</small>
+      <p>作者　山有木兮木有松　／　制作工具　Remotion、Three.js、FFmpeg，部分静帧使用 AI 辅助制作。</p>
+      <p>音乐剪自 <a class="ex-link" href="https://www.bilibili.com/video/BV13L4y1z7nB/" target="_blank" rel="noopener noreferrer">《明日方舟》「长夜临光」PV ↗</a>。游戏素材、音乐与标识归原权利人所有。</p>
+    </aside>
+    <footer class="page-footer"><a href="../works/">← 作品展馆</a><a href="../forest-hour/">平面光影 PV · 林间影时 ↗</a><a href="../indigo/">田野短片 · 书峰青黛记 ↗</a><a href="../../">返回档案首页 ↗</a></footer>
+  </main>
+  <script src="../../assets/shared-nav.js"></script>
+  <script src="../../assets/scroll-anim.js"></script>
+  <script src="../../assets/bgm.js"></script>
+  <script defer src="../../assets/film-strip.js"></script>
+  <script defer src="../../assets/film.js"></script>
+</body>
+</html>

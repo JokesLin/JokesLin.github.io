@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0d0a">
+  <title>Joke Lin · 电影感滚动叙事原型</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg-dark: #0b0d0a;
+      --bg-forest: #0e2018;
+      --bg-cobalt: #081e42;
+      --bg-field: #171512;
+      --bg-paper: #f2efea;
+      --bg-paper-bright: #f8f6f1;
+      --ink: #151513;
+      --ink-muted: #55534e;
+      --light: #f6f4ee;
+      --light-muted: rgba(246, 244, 238, 0.72);
+      --lime: #c8ed38;
+      --amber: #e28d3a;
+      --font-display: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      font-variant-numeric: tabular-nums;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-dark);
+      color: var(--light);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      overflow-x: clip;
+      background: var(--bg-dark);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+    /* Subtle film grain overlay (non-blocking) */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+    html.fx-off .grain { display: none; }
+
+    /* Minimal floating HUD */
+    .hud {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 90;
+      height: 62px;
+      padding: 0 clamp(16px, 4vw, 44px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--light);
+      transition: color .3s var(--ease-out), background .3s var(--ease-out), border-color .3s var(--ease-out);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(to bottom, rgba(11,13,10,0.62), rgba(11,13,10,0));
+    }
+    .hud[data-theme="light"] {
+      color: var(--ink);
+      background: rgba(242, 239, 234, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: rgba(21,21,19,0.12);
+    }
+    .hud-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 95;
+      background: var(--lime);
+      transform-origin: left;
+      transform: scaleX(var(--global-p, 0));
+      pointer-events: none;
+    }
+    .hud-left, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2vw, 22px);
+      min-width: 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+    .brand img { width: 22px; height: 22px; }
+    .hud-act {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 600 11px/1 var(--font-mono);
+      letter-spacing: .09em;
+      opacity: .84;
+      white-space: nowrap;
+    }
+    .hud-act::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--lime);
+      flex: none;
+    }
+    .hud[data-theme="light"] .hud-act::before { background: var(--ink); }
+    .hud-time {
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .06em;
+      opacity: .72;
+      white-space: nowrap;
+    }
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border: 1px solid currentColor;
+      border-color: color-mix(in srgb, currentColor 28%, transparent);
+      font: 600 11px/1 var(--font-mono);
+      letter-spacing: .06em;
+      white-space: nowrap;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .hud-btn:hover {
+      background: var(--lime);
+      color: #121210;
+      border-color: var(--lime);
+    }
+    .hud-btn--primary {
+      background: var(--lime);
+      color: #121210;
+      border-color: var(--lime);
+    }
+    .hud-btn--primary:hover {
+      background: #fff;
+      border-color: #fff;
+      color: #121210;
+    }
+    .hud[data-theme="light"] .hud-btn--primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .hud[data-theme="light"] .hud-btn--primary:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--lime);
+    }
+
+    /* Prototype notice pill — subtle bottom left */
+    .proto-badge {
+      position: fixed;
+      left: clamp(14px, 3vw, 32px);
+      bottom: 16px;
+      z-index: 85;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      background: rgba(15, 16, 13, 0.78);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: rgba(246,244,238,.88);
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .04em;
+    }
+    .proto-badge a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Shared act rails */
+    .act {
+      position: relative;
+      --p: 0;
+    }
+    .act-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 540px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font: 600 11px/1.2 var(--font-mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .eyebrow b {
+      display: inline-block;
+      padding: 4px 7px;
+      background: var(--lime);
+      color: #141411;
+      font-weight: 700;
+    }
+    .act-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding: 6px 0;
+      border-bottom: 1.5px solid currentColor;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: .01em;
+      transition: color .2s, border-color .2s, transform .2s;
+    }
+    .act-link:hover { color: var(--lime); transform: translateX(3px); }
+    .act-link--dark:hover { color: #546a00; }
+
+    /* ----------------------------------------------------
+       ACT 0: COLD OPEN — 2.39:1 letterbox opening on scroll
+       ---------------------------------------------------- */
+    #act-open {
+      height: 175vh;
+      background: var(--bg-dark);
+    }
+    .open-media {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-dark);
+      overflow: hidden;
+    }
+    .open-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 48%;
+      transform: scale(calc(1.22 - var(--p) * 0.14));
+      filter: brightness(calc(0.42 + var(--p) * 0.48)) saturate(calc(0.75 + var(--p) * 0.35));
+      will-change: transform, filter;
+    }
+    .open-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 52% 45%, rgba(11,13,10,0.08) 0%, rgba(11,13,10,0.68) 78%),
+        linear-gradient(to top, rgba(11,13,10,0.88) 0%, rgba(11,13,10,0.12) 45%, rgba(11,13,10,0.55) 100%);
+      pointer-events: none;
+    }
+    /* Physical cinema letterbox bars that open as you scroll */
+    .bar-top, .bar-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      background: #080907;
+      height: 20svh;
+      transform: scaleY(var(--opening, 1));
+      will-change: transform;
+    }
+    .bar-top { top: 0; transform-origin: top; }
+    .bar-bottom { bottom: 0; transform-origin: bottom; }
+    .open-copy {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 6vw;
+      transform: translateY(calc(var(--p) * -36px));
+      opacity: calc(1 - max(0, (var(--p) - 0.52) / 0.42));
+      will-change: transform, opacity;
+    }
+    .open-kicker {
+      font: 600 11px/1 var(--font-mono);
+      letter-spacing: .24em;
+      color: var(--lime);
+      margin-bottom: 18px;
+    }
+    .open-title {
+      font-weight: 900;
+      font-size: clamp(52px, 12vw, 168px);
+      line-height: .9;
+      letter-spacing: calc(-.06em + var(--p) * .05em);
+      text-shadow: 0 12px 48px rgba(0,0,0,0.55);
+    }
+    .open-sub {
+      margin-top: clamp(18px, 3vh, 30px);
+      max-width: 34em;
+      font-size: clamp(15px, 1.5vw, 22px);
+      line-height: 1.7;
+      color: rgba(246, 244, 238, 0.92);
+      text-wrap: balance;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.75);
+    }
+    .open-sub strong { color: var(--lime); font-weight: 600; }
+    .scroll-cue {
+      position: absolute;
+      bottom: clamp(22px, 4.5vh, 44px);
+      left: 50%;
+      z-index: 6;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font: 500 11px/1 var(--font-mono);
+      letter-spacing: .16em;
+      color: rgba(246,244,238,0.82);
+      opacity: calc(1 - min(1, var(--p) * 3.2));
+      pointer-events: none;
+    }
+    .scroll-cue i {
+      display: block;
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(var(--lime), transparent);
+      animation: drip 1.8s var(--ease-out) infinite;
+    }
+    @keyframes drip {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      55% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: .2; }
+    }
+
+    /* ----------------------------------------------------
+       ACT 1: CINEMA — Diagonal shutter wipe between 2 films
+       ---------------------------------------------------- */
+    #act-cinema {
+      height: 235vh;
+      background: var(--bg-forest);
+    }
+    .cine-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .cine-layer img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform;
+    }
+    .cine-layer--a {
+      background: var(--bg-forest);
+    }
+    .cine-layer--a img.bg {
+      object-position: 62% 50%;
+      transform: scale(calc(1.16 - var(--p) * 0.08));
+      filter: brightness(.72);
+    }
+    .cine-layer--a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(10,22,16,0.92) 0%, rgba(10,22,16,0.52) 48%, rgba(10,22,16,0.18) 100%);
+    }
+    /* Diagonal blind wipe inspired by 林间影时 */
+    .cine-layer--b {
+      background: var(--bg-cobalt);
+      clip-path: polygon(
+        calc((1 - var(--wipe, 0)) * 126%) 0,
+        100% 0,
+        100% 100%,
+        calc((1 - var(--wipe, 0)) * 100% - 14% * var(--wipe, 0)) 100%
+      );
+      will-change: clip-path;
+    }
+    .cine-layer--b img.bg {
+      object-position: 52% 45%;
+      transform: scale(calc(1.12 - max(0, (var(--p) - 0.38)) * 0.14));
+      filter: brightness(.42) saturate(1.15);
+    }
+    .cine-layer--b::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(110deg, rgba(7,24,56,0.92) 0%, rgba(7,24,56,0.56) 52%, rgba(7,24,56,0.28) 100%);
+    }
+    .cine-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 96px clamp(22px, 5.5vw, 72px) 68px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 64px);
+    }
+    .cine-stat {
+      font-weight: 850;
+      font-size: clamp(64px, 11vw, 152px);
+      line-height: .88;
+      letter-spacing: -.06em;
+      margin: 18px 0 12px;
+      color: #fff;
+    }
+    .cine-stat span {
+      font-size: .36em;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-left: .12em;
+      color: var(--lime);
+    }
+    .cine-layer--b .cine-stat span { color: #7ce8ff; }
+    .cine-content h2 {
+      font-size: clamp(26px, 3vw, 44px);
+      line-height: 1.2;
+      letter-spacing: -.035em;
+      margin-bottom: 12px;
+    }
+    .cine-content p {
+      max-width: 30em;
+      font-size: clamp(15px, 1.2vw, 18px);
+      line-height: 1.8;
+      color: var(--light-muted);
+      margin-bottom: 24px;
+    }
+    .cine-actions { display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: center; }
+    .cine-card {
+      justify-self: end;
+      width: min(100%, 490px);
+      background: rgba(8, 12, 10, 0.56);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 10px;
+      box-shadow: 0 28px 70px -24px rgba(0,0,0,0.75);
+      transform: translateY(calc((0.25 - var(--p)) * 70px));
+      will-change: transform;
+    }
+    .cine-layer--b .cine-card {
+      background: rgba(6, 20, 44, 0.72);
+      border-color: rgba(124, 232, 255, 0.36);
+      transform: translateY(calc((0.76 - var(--p)) * 90px));
+    }
+    .cine-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .cine-card figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px 2px;
+      font: 500 11px/1.3 var(--font-mono);
+      letter-spacing: .06em;
+      color: rgba(246,244,238,0.78);
+    }
+    .cine-ticks {
+      position: absolute;
+      left: clamp(14px, 2.2vw, 28px);
+      top: 50%;
+      z-index: 6;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cine-ticks span {
+      display: block;
+      width: 3px;
+      height: 28px;
+      background: rgba(255,255,255,0.25);
+      transition: background .25s, height .25s;
+    }
+    .cine-ticks span.active {
+      background: var(--lime);
+      height: 44px;
+    }
+
+    /* ----------------------------------------------------
+       ACT 2: FIELDWORK — Cool-to-warm documentary descent
+       ---------------------------------------------------- */
+    #act-field {
+      height: 215vh;
+      background: var(--bg-field);
+    }
+    .field-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 48%;
+      transform: scale(calc(1.04 + var(--p) * 0.1));
+      filter: brightness(calc(.62 - var(--p) * 0.14)) sepia(calc(var(--p) * 0.18)) contrast(1.04);
+      will-change: transform, filter;
+    }
+    .field-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(96deg, rgba(19, 18, 15, 0.90) 0%, rgba(19, 18, 15, 0.62) 48%, rgba(19, 18, 15, 0.28) 100%),
+        linear-gradient(to top, rgba(19, 18, 15, 0.72) 0%, transparent 40%, rgba(19, 18, 15, 0.42) 100%);
+    }
+    .field-grid {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 94px clamp(22px, 5.5vw, 72px) 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 60px);
+    }
+    .field-quote {
+      font-size: clamp(32px, 4.7vw, 68px);
+      line-height: 1.15;
+      font-weight: 750;
+      letter-spacing: -.045em;
+      margin: 18px 0 22px;
+      color: #fbf7ef;
+      text-wrap: balance;
+    }
+    .field-quote em {
+      font-style: normal;
+      background: linear-gradient(transparent 66%, rgba(200, 237, 56, 0.42) 66%);
+    }
+    .field-copy {
+      max-width: 31em;
+      font-size: clamp(15px, 1.25vw, 19px);
+      line-height: 1.9;
+      color: rgba(248, 244, 236, 0.88);
+    }
+    .field-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 36px;
+      margin: 26px 0 28px;
+      padding: 18px 0;
+      border-block: 1px solid rgba(248, 244, 236, 0.22);
+    }
+    .field-metrics strong {
+      display: block;
+      font-size: clamp(26px, 2.6vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      color: var(--lime);
+    }
+    .field-metrics span {
+      font: 500 11px/1.5 var(--font-mono);
+      letter-spacing: .06em;
+      color: rgba(248, 244, 236, 0.72);
+    }
+    .field-plates {
+      position: relative;
+      height: min(68svh, 560px);
+      width: 100%;
+    }
+    .plate-card {
+      position: absolute;
+      background: #fcfaf4;
+      color: var(--ink);
+      padding: 8px 8px 12px;
+      box-shadow: 0 26px 56px -18px rgba(0,0,0,0.68);
+      will-change: transform;
+    }
+    .plate-card img { width: 100%; object-fit: cover; display: block; }
+    .plate-card figcaption {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 8px;
+      font: 600 10.5px/1.2 var(--font-mono);
+      letter-spacing: .05em;
+      color: #46443e;
+    }
+    .plate-1 {
+      width: 66%;
+      top: 4%;
+      right: 0;
+      transform: translateY(calc((0.4 - var(--p)) * 120px)) rotate(2.4deg);
+      z-index: 2;
+    }
+    .plate-1 img { aspect-ratio: 16 / 9; object-position: 52% 50%; }
+    .plate-2 {
+      width: 56%;
+      bottom: 8%;
+      left: 2%;
+      transform: translateY(calc((0.65 - var(--p)) * 150px)) rotate(-3.2deg);
+      z-index: 3;
+    }
+    .plate-2 img { aspect-ratio: 16 / 9; }
+    .plate-3 {
+      width: 44%;
+      bottom: 0;
+      right: 6%;
+      transform: translateY(calc((0.88 - var(--p)) * 190px)) rotate(3.8deg);
+      z-index: 4;
+    }
+    .plate-3 img { aspect-ratio: 16 / 9; }
+
+    /* ----------------------------------------------------
+       ACT 3: COMEDY DROP — Two-colour comic print
+       ---------------------------------------------------- */
+    #act-comedy {
+      height: 205vh;
+      background: var(--bg-paper-bright);
+      color: var(--ink);
+    }
+    .comedy-stage {
+      --ink: #212049;
+      --lime: #ffe690;
+      display: grid;
+      height: auto;
+      min-height: 100svh;
+      background: radial-gradient(#de896533 1px, transparent 1.2px) 0 0 / 7px 7px, #fff7e5;
+      color: var(--ink);
+    }
+    .comedy-stage .act-link:hover { color: #a42617; }
+    .comedy-stage :focus-visible { outline-color: #a42617; }
+    .comedy-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: clamp(180px, 34svh, 330px);
+      background: var(--lime);
+      transform: translateY(-50%) scaleX(calc(min(1, var(--p) * 3.2)));
+      transform-origin: left;
+      z-index: 1;
+      will-change: transform;
+    }
+    .comedy-grid {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      margin: 0 auto;
+      max-width: 1400px;
+      padding: 86px clamp(22px, 5.5vw, 72px) 60px;
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 56px);
+    }
+    .comedy-eyebrow b { background: #b52e1e; color: #fff; transform: rotate(-5deg); }
+    .comedy-title {
+      font-size: clamp(32px, 4.4vw, 64px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -.05em;
+      margin: 16px 0 18px;
+      color: var(--ink);
+    }
+    .comedy-title mark {
+      display: inline-block;
+      background: #b52e1e;
+      color: #fff;
+      padding: 0 .14em .05em;
+      transform: rotate(-2deg);
+      box-shadow: .07em .07em var(--ink);
+    }
+    .comedy-copy {
+      max-width: 28em;
+      font-size: clamp(15px, 1.25vw, 19px);
+      line-height: 1.78;
+      color: #2d2d29;
+      margin-bottom: 24px;
+    }
+    .chat-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 26px;
+      max-width: 390px;
+    }
+    .chat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 9px 14px;
+      background: #fff;
+      border: 1px solid rgba(21,21,19,0.16);
+      box-shadow: 3px 3px var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      transform: translateY(calc((1 - min(1, var(--p) * 2.5)) * 18px));
+    }
+    .chat-chip small {
+      font: 700 10.5px/1 var(--font-mono);
+      padding: 3px 6px;
+      background: var(--ink);
+      color: var(--lime);
+      letter-spacing: .04em;
+    }
+    .poster-stack {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-width: 680px;
+      justify-self: end;
+    }
+    .poster-item {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 8px;
+      box-shadow: 0 30px 70px -24px rgba(21,21,19,0.34);
+      transition: transform .42s var(--ease-out), opacity .36s var(--ease-out);
+      overflow: hidden;
+    }
+    .poster-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .poster-item span {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      padding: 5px 9px;
+      background: var(--ink);
+      color: #fff;
+      font: 600 11px/1 var(--font-mono);
+      letter-spacing: .06em;
+    }
+    .poster-tabs {
+      position: absolute;
+      left: 0;
+      bottom: -44px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .poster-tabs button {
+      padding: 7px 12px;
+      font: 600 11.5px/1 var(--font-mono);
+      background: #fff;
+      border: 1px solid rgba(21,21,19,0.22);
+      color: var(--ink);
+      transition: background .2s, color .2s;
+    }
+    .poster-tabs button.active {
+      background: var(--ink);
+      color: var(--lime);
+      border-color: var(--ink);
+    }
+
+    /* ----------------------------------------------------
+       ACT 4: CLOSING CREDITS / ARCHIVE INDEX
+       ---------------------------------------------------- */
+    #act-index {
+      background: var(--bg-paper);
+      color: var(--ink);
+      padding: clamp(80px, 11vw, 140px) clamp(22px, 5.5vw, 72px) 60px;
+      border-top: 1px solid rgba(21,21,19,0.16);
+    }
+    .credits-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .credits-top {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: clamp(36px, 6vw, 96px);
+      align-items: start;
+      padding-bottom: clamp(44px, 6vw, 80px);
+      border-bottom: 1px solid var(--ink);
+    }
+    .credits-top h2 {
+      font-size: clamp(30px, 4vw, 56px);
+      line-height: 1.14;
+      letter-spacing: -.045em;
+      margin: 14px 0 18px;
+    }
+    .credits-top p {
+      font-size: clamp(15px, 1.2vw, 18px);
+      line-height: 1.85;
+      color: var(--ink-muted);
+      max-width: 28em;
+    }
+    .routes {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .routes a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 16px;
+      background: #fcfbf8;
+      border: 1px solid rgba(21,21,19,0.14);
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: transform .2s var(--ease-out), border-color .2s, background .2s;
+    }
+    .routes a:hover {
+      transform: translateX(4px);
+      background: var(--lime);
+      border-color: var(--ink);
+    }
+    .routes a small {
+      font: 500 11px/1 var(--font-mono);
+      color: var(--ink-muted);
+      letter-spacing: .04em;
+    }
+    .routes a:hover small { color: var(--ink); }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .portal-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px;
+      padding: 22px;
+      background: #fcfbf8;
+      border: 1px solid rgba(21,21,19,0.16);
+      transition: background .22s, color .22s, transform .22s var(--ease-out);
+    }
+    .portal-card:hover {
+      background: var(--ink);
+      color: #fff;
+      transform: translateY(-4px);
+    }
+    .portal-card small {
+      font: 700 11px/1 var(--font-mono);
+      letter-spacing: .1em;
+      display: inline-block;
+      padding: 4px 6px;
+      background: var(--lime);
+      color: var(--ink);
+      width: fit-content;
+    }
+    .portal-card h3 {
+      font-size: clamp(22px, 2vw, 30px);
+      letter-spacing: -.035em;
+      margin: 18px 0 6px;
+    }
+    .portal-card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: none;
+    }
+    .portal-card:hover p { color: rgba(255,255,255,0.74); }
+    .sublinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(21,21,19,0.16);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .sublinks a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .credits-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 24px;
+      padding-top: 24px;
+      padding-bottom: 42px;
+      font: 500 12.5px/1.5 var(--font-mono);
+      color: var(--ink-muted);
+    }
+    .credits-foot nav { display: flex; flex-wrap: wrap; gap: 18px; color: var(--ink); }
+    .credits-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Jump-to Directory Drawer */
+    dialog#drawer {
+      margin: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      border: 0;
+      background: #10120f;
+      color: var(--light);
+      padding: clamp(22px, 5vw, 56px);
+    }
+    dialog#drawer[open] {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    dialog#drawer::backdrop { background: rgba(0,0,0,0.6); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 600 12px/1 var(--font-mono);
+      letter-spacing: .12em;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+    .drawer-body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px;
+      max-width: 1120px;
+      margin: auto 0;
+    }
+    .drawer-col h3 {
+      font: 600 11px/1 var(--font-mono);
+      letter-spacing: .14em;
+      color: var(--lime);
+      margin-bottom: 16px;
+    }
+    .drawer-col a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: clamp(19px, 2.3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      transition: color .18s, padding-left .18s;
+    }
+    .drawer-col a small {
+      font: 500 12px/1 var(--font-mono);
+      color: rgba(255,255,255,0.52);
+    }
+    .drawer-col a:hover { color: var(--lime); padding-left: 8px; }
+    .drawer-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font: 500 12px/1 var(--font-mono);
+      color: rgba(255,255,255,0.62);
+    }
+
+    /* FX Off / Reduced motion graceful static mode */
+    html.fx-off .act { height: auto !important; }
+    html.fx-off .act-stage { position: relative; height: auto; min-height: 92svh; }
+    html.fx-off .bar-top, html.fx-off .bar-bottom, html.fx-off .scroll-cue { display: none; }
+    html.fx-off .open-copy { transform: none; opacity: 1; }
+    html.fx-off .cine-layer { position: relative; min-height: 82svh; clip-path: none !important; }
+    html.fx-off .cine-card, html.fx-off .plate-card { transform: none !important; }
+    html.fx-off .comedy-band { transform: translateY(-50%) scaleX(1); }
+    html.fx-off .chat-chip { transform: none; }
+
+    @media (max-width: 900px) {
+      .hud-time { display: none; }
+      .cine-content, .field-grid, .comedy-grid, .credits-top, .drawer-body {
+        grid-template-columns: 1fr;
+        align-content: center;
+      }
+      .cine-content, .field-grid, .comedy-grid {
+        padding-top: 78px;
+        padding-bottom: 52px;
+        gap: 20px;
+      }
+      .cine-card { justify-self: start; width: 100%; max-width: 440px; }
+      .cine-ticks { display: none; }
+      .field-plates { height: 34svh; min-height: 220px; }
+      .plate-1 { width: 62%; top: 0; right: 0; }
+      .plate-2 { width: 54%; bottom: 0; left: 0; }
+      .plate-3 { display: none; }
+      .poster-stack { justify-self: start; margin-bottom: 42px; }
+      .poster-tabs { bottom: -40px; }
+      .comedy-stage .cine-actions { gap: 4px 16px; }
+      .comedy-grid .poster-stack { max-width: min(680px, 60svh); }
+      .portal-grid { grid-template-columns: 1fr; }
+      .proto-badge { display: none; }
+    }
+    @media (max-width: 560px) {
+      .hud-act { display: none; }
+      .hud-btn { padding: 6px 9px; font-size: 10.5px; }
+      .open-sub { font-size: 14.5px; }
+      .cine-stat { font-size: 56px; margin: 10px 0 6px; }
+      .cine-content p, .field-copy, .comedy-copy { font-size: 14.5px; line-height: 1.7; margin-bottom: 14px; }
+      .field-quote { font-size: 28px; margin: 10px 0 12px; }
+      .field-metrics { margin: 14px 0; padding: 12px 0; gap: 12px 22px; }
+      .field-metrics strong { font-size: 22px; }
+      .comedy-title { font-size: 28px; margin: 10px 0; }
+      .chat-strip { display: none; }
+      .comedy-grid { padding-bottom: 24px; }
+      .comedy-stage .act-link { font-size: 13px; }
+      .comedy-stage .poster-tabs { gap: 4px; }
+      .poster-tabs button { padding-inline: 10px; }
+      .bar-top, .bar-bottom { height: 14svh; }
+    }
+    @media (max-width: 560px) and (max-height: 690px) {
+      .comedy-title { font-size: 24px; margin: 6px 0 10px; }
+      .comedy-title br:first-child { display: none; }
+      .comedy-copy { margin-bottom: 6px; font-size: 13px; }
+      .comedy-grid { gap: 12px; padding-top: 70px; }
+      .comedy-stage .cine-actions { gap: 0 9px; }
+      .comedy-stage .act-link { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hud-progress" id="progressBar" aria-hidden="true"></div>
+
+  <header class="hud" id="hud" data-theme="dark">
+    <div class="hud-left">
+      <a class="brand" href="#act-open"><img src="favicon.svg" alt="" width="22" height="22">JOKE LIN</a>
+      <span class="hud-act" id="hudAct">00 / COLD OPEN</span>
+    </div>
+    <div class="hud-right">
+      <span class="hud-time" id="hudTime">00:00 / 01:00</span>
+      <button class="hud-btn" id="fxToggle" type="button" aria-pressed="true">FX: ON</button>
+      <button class="hud-btn hud-btn--primary" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">目录</button>
+    </div>
+  </header>
+
+  <div class="proto-badge">
+    <span>滚动叙事原型 · 未改动原首页</span>
+    <a href="index.html">对比原版 ↗</a>
+  </div>
+
+  <main>
+    <!-- ACT 0: COLD OPEN -->
+    <section class="act" id="act-open" data-act="00 / COLD OPEN" data-theme="dark" aria-label="开场">
+      <div class="act-stage">
+        <div class="open-media">
+          <img src="assets/film/f31.jpg" alt="《循光入林》温室长桥与穿透的光束" fetchpriority="high">
+        </div>
+        <div class="open-vignette" aria-hidden="true"></div>
+        <div class="bar-top" aria-hidden="true"></div>
+        <div class="bar-bottom" aria-hidden="true"></div>
+        <div class="open-copy">
+          <p class="open-kicker">REEL 2026　/　FUZHOU · CN</p>
+          <h1 class="open-title">JOKE LIN</h1>
+          <p class="open-sub">白天写乡镇规划，核对 <strong>904 个村镇</strong>的报表。<br>晚上写代码做短片，顺便给日常的荒诞写论文。</p>
+        </div>
+        <div class="scroll-cue" aria-hidden="true">
+          <span>向下滚动，看一分钟的我</span>
+          <i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 1: CINEMA (DIAGONAL WIPE) -->
+    <section class="act" id="act-cinema" data-act="01 / CINEMA" data-theme="dark" aria-label="影像作品">
+      <div class="act-stage">
+        <div class="cine-ticks" aria-hidden="true">
+          <span class="active" id="tickA"></span>
+          <span id="tickB"></span>
+        </div>
+
+        <!-- Layer A: 循光入林 -->
+        <div class="cine-layer cine-layer--a">
+          <img class="bg" src="assets/film/f118.jpg" alt="" loading="lazy">
+          <div class="cine-content">
+            <div>
+              <span class="eyebrow"><b>01A</b> 校园招新 PV · 02′03″</span>
+              <div class="cine-stat">3,687<span>帧</span></div>
+              <h2>《循光入林》</h2>
+              <p>没用传统非编一轨一轨拼特效。用 Remotion、Three.js 和 FFmpeg 写代码，36 小时把福建农林大学折成一座能穿过的纸桥。</p>
+              <div class="cine-actions">
+                <a class="act-link" href="content/film/">打开导演档案 ↗</a>
+                <a class="act-link" href="content/blog/#post-001">读制作复盘 ↗</a>
+              </div>
+            </div>
+            <figure class="cine-card">
+              <img loading="lazy" decoding="async" src="assets/film/f118.jpg" alt="《循光入林》片名帧，金色光束穿过观音湖">
+              <figcaption><span>ARKNIGHTS × FAFU · V11.1</span><span>130 BPM</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Layer B: 林间影时 -->
+        <div class="cine-layer cine-layer--b">
+          <img class="bg" src="assets/forest-hour/f21.jpg" alt="" loading="lazy">
+          <div class="cine-content">
+            <div>
+              <span class="eyebrow"><b>01B</b> 三方联动概念预告 · 00′32″</span>
+              <div class="cine-stat">32<span>秒</span></div>
+              <h2>《林间影时》</h2>
+              <p>前六秒只有机械时钟跳格，第 181 帧整座校园骤然亮起。把 4K 实拍地标放进 WebGL2 与赛璐璐重绘里，完成 90 周年卡点预告。</p>
+              <div class="cine-actions">
+                <a class="act-link" href="content/forest-hour/">打开导演档案 ↗</a>
+                <a class="act-link" href="https://www.bilibili.com/video/BV11k2LzQEc4/" target="_blank" rel="noopener noreferrer">B 站原片 ↗</a>
+              </div>
+            </div>
+            <figure class="cine-card">
+              <img loading="lazy" decoding="async" src="assets/forest-hour/poster.jpg" alt="《林间影时》水下焦散与三方联名终版海报">
+              <figcaption><span>FOREST HOUR : RELOAD · V6.0</span><span>159 BPM</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: FIELDWORK & RURAL DATA -->
+    <section class="act" id="act-field" data-act="02 / FIELD &amp; DATA" data-theme="dark" aria-label="田野调查与数据工程">
+      <div class="act-stage">
+        <img class="field-bg" src="assets/indigo/mist.jpg" alt="雾气里的福建山坡、白鸭和靠在墙边的蓝色靛网" loading="lazy">
+        <div class="field-scrim" aria-hidden="true"></div>
+        <div class="field-grid">
+          <div>
+            <span class="eyebrow"><b>02</b> 书峰乡 · 田野与数据</span>
+            <h2 class="field-quote">“可以啊，<br><em>为什么不行。</em>”</h2>
+            <p class="field-copy">在书峰乡，问的是“以前用没用过蓝布包孩子”，答的是“可不可以”。一句几秒钟的字幕不能顺手填成“是”——就像回到数据表前，也不能把模糊地址硬塞进任何一个乡镇。</p>
+            <div class="field-metrics">
+              <div><strong>904</strong><span>福建农村乡镇分母</span></div>
+              <div><strong>115,623</strong><span>分级核验企业记录</span></div>
+              <div><strong>0.9732</strong><span>年鉴人口交叉相关</span></div>
+            </div>
+            <div class="cine-actions">
+              <a class="act-link" href="content/indigo/">看《书峰青黛记》 ↗</a>
+              <a class="act-link" href="content/blog/#post-002">读数据清洗实录 ↗</a>
+            </div>
+          </div>
+          <div class="field-plates" aria-label="田野影像静帧">
+            <figure class="plate-card plate-1">
+              <img src="assets/indigo/hands.jpg" alt="双手捧起深色青黛" loading="lazy">
+              <figcaption><span>掌心青黛</span><span>02:23</span></figcaption>
+            </figure>
+            <figure class="plate-card plate-2">
+              <img src="assets/indigo/pools.jpg" alt="田边相连的圆形靛池" loading="lazy">
+              <figcaption><span>圆形靛池</span><span>00:49</span></figcaption>
+            </figure>
+            <figure class="plate-card plate-3">
+              <img src="assets/indigo/fire.jpg" alt="俯拍夜色中的院子与火盆" loading="lazy">
+              <figcaption><span>夜里的第二个圆</span><span>03:10</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: COMEDY DROP -->
+    <section class="act" id="act-comedy" data-act="03 / COMEDY &amp; LIFE" data-theme="light" aria-label="非正常现象研究所与校园小说">
+      <div class="act-stage comedy-stage">
+        <div class="comedy-band" aria-hidden="true"></div>
+        <div class="comedy-grid">
+          <div>
+            <span class="eyebrow comedy-eyebrow"><b>03</b> 非正常现象研究所 · 第一季</span>
+            <h2 class="comedy-title">十二点整，<br>四个人同时说<br><mark>“马上到”</mark>。</h2>
+            <p class="comedy-copy">严肃调查完，总得喘口气。我给日常的离谱小事计时、制表、写结论，又写了一本 2.9 万字的校园群像喜剧。</p>
+            <div class="chat-strip" aria-hidden="true">
+              <div class="chat-chip"><small>群聊</small>林知远：今晚生蚝三打起步</div>
+              <div class="chat-chip"><small>排表</small>7 人共同空闲：周三 03:15 — 04:00</div>
+              <div class="chat-chip"><small>EP.03</small>论文没写，桌子擦完了</div>
+            </div>
+            <div class="cine-actions">
+              <a class="act-link act-link--dark" href="content/lab/#film">看全六集短片 ↗</a>
+              <a class="act-link act-link--dark" href="content/worlds/">读《研究生哪有不疯的》 ↗</a>
+              <a class="act-link act-link--dark" href="content/meal/">抽一顿午饭 ↗</a>
+            </div>
+          </div>
+
+          <div class="poster-stack" aria-label="非正常现象研究所精选海报">
+            <figure class="poster-item" data-idx="0">
+              <img loading="lazy" decoding="async" src="content/lab/arrival.jpg" alt="四条十二点发来的马上到与冒热气的面">
+              <span>EP.01 · 30s</span>
+            </figure>
+            <figure class="poster-item" data-idx="1">
+              <img loading="lazy" decoding="async" src="content/lab/desk.jpg" alt="论文没写，桌子擦完了">
+              <span>EP.03 · 22.5s</span>
+            </figure>
+            <figure class="poster-item" data-idx="2">
+              <img loading="lazy" decoding="async" src="content/lab/coupon.jpg" alt="为了省六块，我凑了十二块">
+              <span>EP.05 · 24s</span>
+            </figure>
+            <div class="poster-tabs" role="tablist" aria-label="切换剧集海报">
+              <button type="button" class="active" data-pick="0">01 马上到</button>
+              <button type="button" data-pick="1">03 擦桌子</button>
+              <button type="button" data-pick="2">05 凑满减</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: CLOSING CREDITS / INDEX -->
+    <section id="act-index" data-act="04 / INDEX" data-theme="light" aria-label="档案目录与联系">
+      <div class="credits-wrap">
+        <div class="credits-top">
+          <div>
+            <span class="eyebrow"><b>04</b> CREDITS · 落版与出口</span>
+            <h2>如果你刚好看完，这里有一条直路。</h2>
+            <p>我是 Joke Lin。在乡村长大，平时做县域产业调研和规划写作，业余把相机、代码和 AI 凑在一起，做点能留得下来的作品。</p>
+            <div class="routes">
+              <a href="content/resume/?mode=formal"><span>导师 / 学术 / 实习合作</span><small>正式履历 ↗</small></a>
+              <a href="content/works/"><span>想看完整影像与互动实验</span><small>作品展馆 ↗</small></a>
+              <a href="https://github.com/JokesLin/yousong-cut" target="_blank" rel="noopener noreferrer"><span>折腾 AI 剪辑与论文质检</span><small>开源仓库 ↗</small></a>
+            </div>
+          </div>
+          <div class="portal-grid">
+            <a class="portal-card" href="content/resume/">
+              <small>01</small>
+              <div><h3>关于我</h3><p>完整画像、项目调研、实习与开源项目，支持切换正式学术模式打印 PDF。</p></div>
+            </a>
+            <a class="portal-card" href="content/works/">
+              <small>02</small>
+              <div><h3>作品展馆</h3><p>概念片《访问：JOKE LIN》、三部主打短片、乡镇规划方法与台账核验台。</p></div>
+            </a>
+            <a class="portal-card" href="content/lab/">
+              <small>03</small>
+              <div><h3>研究所</h3><p>六集原创幽默短片连播、六篇虚构调查报告，外加《今日摄食决策中心》。</p></div>
+            </a>
+            <a class="portal-card" href="content/studio/">
+              <small>04</small>
+              <div><h3>创作档案</h3><p>《研究生哪有不疯的》12 篇全集、研究笔记、书签索引与案头工具箱。</p></div>
+            </a>
+          </div>
+        </div>
+
+        <nav class="sublinks" aria-label="延伸链接">
+          <a href="content/blog/">研究笔记（4 篇） ↗</a>
+          <a href="content/worlds/">今天不喝 · 小说目录 ↗</a>
+          <a href="content/novel/#s1/01">从《调研》读起 ↗</a>
+          <a href="content/works/#visit">网站概念片 01:30 ↗</a>
+          <a href="https://github.com/JokesLin/arknights-pv-design-guide" target="_blank" rel="noopener noreferrer">舟味 PV 设计手册 ↗</a>
+          <a href="content/bookmarks/">书签索引 ↗</a>
+        </nav>
+
+        <footer class="credits-foot">
+          <span>© JOKE LIN　/　SCROLL REEL PROTOTYPE</span>
+          <nav>
+            <a href="mailto:jokeslin@outlook.com">邮件</a>
+            <a href="https://github.com/JokesLin" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://t.me/JokesLin" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="index.html">返回原版首页 ↗</a>
+          </nav>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="drawer" aria-label="全站目录">
+    <div class="drawer-head">
+      <span>JOKE LIN　/　REEL INDEX</span>
+      <button type="button" id="drawerClose" class="hud-btn">关闭 ×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-col">
+        <h3>跳转本页章节</h3>
+        <a href="#act-open">冷开场 <small>00</small></a>
+        <a href="#act-cinema">代码影像：循光入林 &amp; 林间影时 <small>01</small></a>
+        <a href="#act-field">田野与数据：书峰乡 &amp; 904 乡镇 <small>02</small></a>
+        <a href="#act-comedy">荒诞喜剧：研究所 &amp; 小说 <small>03</small></a>
+        <a href="#act-index">片尾目录与联系 <small>04</small></a>
+      </div>
+      <div class="drawer-col">
+        <h3>直达子页面</h3>
+        <a href="content/resume/?mode=formal">正式履历 <small>CV</small></a>
+        <a href="content/works/">作品展馆 <small>WORKS</small></a>
+        <a href="content/lab/#film">非正常现象研究所 <small>LAB</small></a>
+        <a href="content/worlds/">研究生哪有不疯的 <small>S01</small></a>
+        <a href="content/blog/">研究笔记 <small>BLOG</small></a>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <span>按 Esc 关闭目录</span>
+      <a href="index.html" style="color:var(--lime)">返回原版首页 ↗</a>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+      const root = document.documentElement;
+      const hud = document.getElementById('hud');
+      const hudAct = document.getElementById('hudAct');
+      const hudTime = document.getElementById('hudTime');
+      const progressBar = document.getElementById('progressBar');
+      const fxToggle = document.getElementById('fxToggle');
+      const menuBtn = document.getElementById('menuBtn');
+      const drawer = document.getElementById('drawer');
+      const drawerClose = document.getElementById('drawerClose');
+      const tickA = document.getElementById('tickA');
+      const tickB = document.getElementById('tickB');
+
+      const sections = [...document.querySelectorAll('main > section')];
+      const stickyActs = [...document.querySelectorAll('main > section.act')];
+      const posters = [...document.querySelectorAll('.poster-item')];
+      const posterBtns = [...document.querySelectorAll('.poster-tabs button')];
+
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let fxOff = reduced.matches;
+      const comedy = document.getElementById('act-comedy');
+      let currentPoster, currentSection, currentSecond;
+      let manualPoster = null;
+      let rafPending = false;
+
+      function applyFx() {
+        root.classList.toggle('fx-off', fxOff);
+        fxToggle.textContent = fxOff ? 'FX: OFF' : 'FX: ON';
+        fxToggle.setAttribute('aria-pressed', String(!fxOff));
+        fxToggle.disabled = reduced.matches;
+        if (fxOff) setPoster(0);
+      }
+
+      fxToggle.addEventListener('click', () => {
+        fxOff = !fxOff;
+        applyFx();
+        update();
+      });
+      reduced.addEventListener('change', (e) => {
+        fxOff = e.matches;
+        applyFx();
+        update();
+      });
+
+      function setPoster(activeIdx) {
+        if (currentPoster === activeIdx) return;
+        currentPoster = activeIdx;
+        posters.forEach((el, i) => {
+          const offset = i - activeIdx;
+          if (i === activeIdx) {
+            el.style.opacity = '1';
+            el.style.zIndex = '4';
+            el.style.transform = 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
+          } else if (offset < 0) {
+            el.style.opacity = '0.35';
+            el.style.zIndex = String(2 + i);
+            el.style.transform = 'translate3d(-26px, 14px, 0) rotate(-3.5deg) scale(0.94)';
+          } else {
+            el.style.opacity = '0.82';
+            el.style.zIndex = String(3 - offset);
+            el.style.transform = `translate3d(${offset * 18}px, ${offset * 14}px, 0) rotate(${offset * 2.8}deg) scale(${1 - offset * 0.045})`;
+          }
+        });
+        posterBtns.forEach((btn, i) => btn.classList.toggle('active', i === activeIdx));
+      }
+
+      posterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          manualPoster = Number(btn.dataset.pick);
+          setPoster(manualPoster);
+        });
+      });
+
+      function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+      function update() {
+        rafPending = false;
+        const vh = window.innerHeight;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        const globalP = clamp01(window.scrollY / maxScroll);
+        // Measure all sections before writing styles or HUD text.
+        const bounds = new Map(sections.map(section => [section, section.getBoundingClientRect()]));
+        const comedyRect = bounds.get(comedy);
+        if (comedyRect.bottom < 0 || comedyRect.top > vh) manualPoster = null;
+
+        progressBar.style.setProperty('--global-p', globalP.toFixed(4));
+        const sec = Math.round(globalP * 60);
+        if (sec !== currentSecond) {
+          currentSecond = sec;
+          hudTime.textContent = (sec === 60 ? '01:00' : '00:' + String(sec).padStart(2, '0')) + ' / 01:00';
+        }
+        let current = sections[0];
+        for (const s of sections) {
+          if (bounds.get(s).top <= vh * 0.35) current = s;
+        }
+        if (current !== currentSection) {
+          currentSection = current;
+          hudAct.textContent = current.dataset.act || '';
+          hud.dataset.theme = current.dataset.theme || 'dark';
+        }
+
+        if (fxOff) return;
+
+        for (const act of stickyActs) {
+          const rect = bounds.get(act);
+          const travel = Math.max(1, rect.height - vh);
+          const p = clamp01(-rect.top / travel);
+          if (act === comedy && manualPoster === null) setPoster(p < 0.36 ? 0 : p < 0.72 ? 1 : 2);
+          if (act.style.getPropertyValue('--p') === p.toFixed(4)) continue;
+          act.style.setProperty('--p', p.toFixed(4));
+
+          if (act.id === 'act-open') {
+            const bar = Math.max(0, 1 - p * 1.45);
+            act.style.setProperty('--opening', bar.toFixed(5));
+          }
+          if (act.id === 'act-cinema') {
+            const wipe = clamp01((p - 0.34) / 0.30);
+            act.style.setProperty('--wipe', wipe.toFixed(4));
+            const isB = p > 0.48;
+            tickA.classList.toggle('active', !isB);
+            tickB.classList.toggle('active', isB);
+          }
+        }
+      }
+
+      function schedule() {
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+
+      // Directory drawer
+      menuBtn.addEventListener('click', () => drawer.showModal());
+      drawerClose.addEventListener('click', () => drawer.close());
+      drawer.addEventListener('click', (e) => {
+        if (e.target.closest('a')) drawer.close();
+      });
+
+      applyFx();
+      setPoster(0);
+      update();
+    })();
+  </script>
+</body>
+</html>

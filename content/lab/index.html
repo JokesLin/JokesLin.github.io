@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 跨页转场需在外部样式加载前声明。 -->
+  <style>@media screen and (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <title>非正常现象研究所 · Joke Lin</title>
+  <meta name="description" content="六集幽默短片，六篇虚构调查报告。从“马上到”到“从明天开始”，研究所给日常小事计时、制表、写结论。">
+  <meta property="og:title" content="非正常现象研究所 · 创刊号全六集">
+  <meta property="og:description" content="说“马上到”的人穿鞋了吗？说“明天开始”的人出门了吗？看六集短片，翻阅六份日常疑案调查报告。">
+  <meta property="og:image" content="https://jokeslin.github.io/content/lab/arrival.jpg">
+  <meta property="og:image:alt" content="四条同在十二点发来的“马上到”，一碗热面和一把空椅子">
+  <meta property="og:url" content="https://jokeslin.github.io/content/lab/">
+  <link rel="canonical" href="https://jokeslin.github.io/content/lab/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../../assets/global.css">
+  <link rel="stylesheet" href="../../assets/bgm.css">
+  <link rel="stylesheet" href="../../assets/exhibit.css">
+  <link rel="stylesheet" href="../../assets/lab.css">
+</head>
+<body class="lab">
+  <main class="page-container exhibit">
+
+    <header class="issue" data-reveal>
+      <div><small class="eyebrow">JOURNAL OF ABNORMAL PHENOMENA　/　VOL. 01</small>
+        <h1>非正常现象研究所<span>.</span></h1>
+        <p>创刊号　/　六集短片　<a href="#papers">六篇调查报告 ↓</a></p>
+      </div>
+      <svg class="ex-art" viewBox="0 0 390 330" aria-hidden="true">
+        <defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#222"/></pattern></defs>
+        <circle cx="195" cy="165" r="146" fill="none" stroke="currentColor" stroke-dasharray="1 5" stroke-width="9"/>
+        <circle cx="195" cy="165" r="123" fill="url(#dots)"/>
+        <g stroke="currentColor" fill="none"><path d="M10 165H380M195 0V330"/><ellipse cx="195" cy="165" rx="187" ry="60" transform="rotate(-33 195 165)"/></g>
+        <circle cx="195" cy="165" r="73" fill="#fff" stroke="currentColor" stroke-width="2"/>
+        <g class="needle"><path d="M195 99V165L236 191" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="195" cy="165" r="9"/></g>
+        <circle cx="316" cy="54" r="23"/><text x="316" y="62" fill="white" text-anchor="middle" font-size="22">?</text>
+      </svg>
+    </header>
+    <section class="lab-film" id="film" aria-labelledby="labFilmTitle">
+      <div class="projection">
+        <div class="lab-film__screen">
+          <video id="labFilmVideo" controls playsinline preload="none" width="1920" height="1080"
+                 poster="arrival.jpg" src="arrival.mp4" aria-labelledby="labFilmTitle">
+            <track kind="captions" srclang="zh-CN" label="中文（含声音提示）" src="arrival.vtt">
+            <a href="arrival.mp4">单独打开影片</a>
+          </video>
+          <button id="play" type="button" aria-label="播放《“马上到”到底有多久？》，30 秒" hidden>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M25 19 46 32 25 45Z"/></svg>
+          </button>
+        </div>
+        <div class="lab-film__info">
+          <p id="filmError" role="status" hidden>暂时无法播放，请尝试单独打开影片。</p>
+          <div class="lab-film__head" aria-live="polite" aria-atomic="true">
+            <small class="eyebrow" id="filmCode">EP.01　/　00:30</small>
+            <h2 id="labFilmTitle">“马上到”到底有多久？</h2>
+          </div>
+          <p id="filmTeaser">十二点整，四个人同时说“马上到”。我该先替他们点面吗？</p>
+          <div class="lab-film__links">
+            <a href="#arrival" id="filmPaperLink">读本集报告 ↓</a>
+            <a href="arrival.mp4" id="filmFile" aria-label="单独打开影片">单独打开 ↗</a>
+            <div class="stepper" id="stepper" hidden>
+              <button id="prevFilm" type="button" aria-label="上一集" title="上一集">←</button>
+              <button id="nextFilm" type="button" aria-label="下一集" title="下一集">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="playlist" aria-label="创刊号选集">
+        <div class="playlist__head">
+          <h3>选集 <small id="seriesTime">06　/　02:18.5</small></h3>
+          <label id="autoplayLabel" hidden>自动连播<input id="autoplay" type="checkbox" role="switch" checked></label>
+        </div>
+        <div id="episodes">
+          <a href="arrival.mp4">01　“马上到”到底有多久？</a>
+          <a href="vanish.mp4">02　群里有人吗？</a>
+          <a href="desk.mp4">03　论文没写，桌子擦完了</a>
+          <a href="shower.mp4">04　刚才我想说什么来着？</a>
+          <a href="coupon.mp4">05　为了省六块，我凑了十二块</a>
+          <a href="tomorrow.mp4">06　从明天开始</a>
+        </div>
+      </nav>
+    </section>
+    <div class="journal" id="papers">
+      <nav id="contents" aria-label="创刊号目录">
+        <small class="eyebrow">VOL. 01　/　REPORTS</small>
+        <h2>调查报告</h2>
+        <p class="ex-note">幽默期刊，机构、人物及实验数据均为虚构。</p>
+      </nav>
+      <article class="report ex-sheet" id="report" aria-labelledby="headline">
+        <div class="ex-row"><small id="serial"></small><button class="rl-btn" id="print">打印 / 存为 PDF</button></div>
+        <h2 id="headline" tabindex="-1">正在翻开期刊…</h2>
+        <p class="ex-note">非正常现象研究所　·　Joke Lin　／　虚构幽默研究，数据为模拟值</p>
+        <a class="ex-link" id="paperFilmLink" href="#film" hidden>观看本篇影像版 ↑</a>
+        <h3>摘要</h3><p id="abstract"></p>
+        <h3>观察方法</h3><p id="method"></p>
+        <figure><figcaption id="caption"></figcaption><div id="bars"></div></figure>
+        <h3>实验记录 <sup>1</sup></h3><p id="observation"></p>
+        <h3>结论</h3><p id="conclusion"></p>
+        <p id="note" class="ex-note"></p>
+        <a class="ex-link" id="next"></a>
+      </article>
+    </div>
+    <a class="trial ex-row" href="../meal/"><small class="eyebrow">EXPERIMENT　01</small><b>今日摄食决策中心</b><span>把午饭交给研究所 ↗</span></a>
+    <a class="trial ex-row" href="../novel/#s1/11"><small class="eyebrow">FICTION　/　11</small><b>今天谁来接我</b><span>七个人，一场雨，几时能吃上烤鱼？ ↗</span></a>
+    <footer class="page-footer"><a href="../works/">← 作品展馆</a><a href="../../">返回档案首页 ↗</a></footer>
+  </main>
+  <script src="../../assets/shared-nav.js"></script>
+  <script src="../../assets/scroll-anim.js"></script>
+  <script src="../../assets/bgm.js"></script>
+  <script src="../../assets/lab.js"></script>
+</body>
+</html>

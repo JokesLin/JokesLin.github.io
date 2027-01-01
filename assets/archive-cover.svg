@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 490" width="1440" height="490" role="img" aria-labelledby="title desc">
+  <title id="title">Joke Lin · 个人研究档案</title>
+  <desc id="desc">沿着田埂的荧光绿标线，穿过村庄与远山。右侧取景框上叠着研究所的钟表刻度。</desc>
+  <defs>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#344742" opacity=".32"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0v5" stroke="#19372a" stroke-width="1.9"/>
+    </pattern>
+    <pattern id="field" width="4" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0h4" stroke="#325549" stroke-width="1.4"/>
+    </pattern>
+    <g id="house" stroke="#20352c" stroke-width="1.7" stroke-linejoin="round">
+      <path fill="#f9f7ed" d="M0 0v-23l14-15 18 16V0z"/>
+      <path fill="#dce3d5" d="M32 0v-22h39V0z"/>
+      <path fill="#23332d" d="M14-38h43l18 17H30zM6 0v-12h6V0zm13-13h6v6h-6zm19-1h5v7h-5zm13 0h5v7h-5zm12 0h4v7h-4z"/>
+      <path fill="#d57230" d="M11-23h6v6h-6z"/>
+    </g>
+    <g id="tree" stroke="#26372e" stroke-width="1.5">
+      <path d="M0 0v-40"/>
+      <path fill="#425d4c" d="M0-8Q-19-12 0-62Q20-11 0-8Z"/>
+      <path d="M0-9v-31m0 20-5-7m5 0 4-6" stroke="#afc1ad"/>
+    </g>
+    <clipPath id="lens"><circle r="184"/></clipPath>
+    <path id="cross" stroke="#171914" stroke-width="2" d="M-10 0h20M0-10v20"/>
+    <g id="tick" stroke="#16211a"><path d="M0-199v-12" stroke-width="2"/><path d="M0 199v12" stroke-width="2"/></g>
+  </defs>
+
+  <path fill="#f3f0e9" d="M0 0h1440v490H0z"/>
+  <path fill="url(#grid)" d="M677 0h763v490H677z"/>
+  <path fill="none" stroke="#172019" opacity=".44" d="M0 37h1440M0 453h1440M45 0v490M1395 0v490M1060 0v490"/>
+  <use href="#cross" x="45" y="37"/><use href="#cross" x="45" y="453"/>
+  <use href="#cross" x="1395" y="37"/><use href="#cross" x="1395" y="453"/>
+  <g transform="translate(92 78) scale(1.6)">
+    <path fill="#141412" d="M0 0h32v32H0z"/>
+    <path fill="#fcfbf8" d="M11 7h4v12a6 6 0 0 1-12 0v-1h4v1a2 2 0 0 0 4 0zM17 7h4v14h8v4H17z"/>
+    <path fill="#c8ed38" d="M23 7h6v3h-6z"/>
+  </g>
+  <g fill="#151513" font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="166" y="113" font-size="26" letter-spacing="4">FIELD ARCHIVE</text>
+    <path fill="#c8ed38" d="M90 242h555v32H90z"/>
+    <text x="86" y="262" font-size="122" letter-spacing="-6" textLength="545" lengthAdjust="spacingAndGlyphs">JOKE LIN.</text>
+    <text x="92" y="336" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="44" letter-spacing="5">个人研究档案</text>
+  </g>
+  <g fill="#303a32" font-family="Menlo, Consolas, monospace" font-size="18" letter-spacing="2">
+    <text x="95" y="410">JOKESLIN.GITHUB.IO</text>
+    <path fill="none" stroke="#151513" stroke-width="2.6" d="M339 410l17-17m-15 0h15v15"/>
+    <text x="836" y="91" text-anchor="end" font-size="15">JL — 00</text>
+    <text x="1356" y="418" text-anchor="end" font-size="15">FUZHOU / CN</text>
+  </g>
+  <path d="M423 403H754m-84-300h169m420 141h181" stroke="#151513" opacity=".6"/>
+  <path fill="#e17c2a" d="M421 399h24v8h-24z"/>
+  <g transform="translate(1060 245)">
+    <g fill="none" stroke="#1c2d25">
+      <circle r="194" stroke-width="7" stroke-dasharray="1.3 5.47"/>
+      <circle r="211" stroke-dasharray="1 6"/>
+      <ellipse rx="340" ry="87" transform="rotate(-23)" stroke-width="1.6"/>
+      <path d="M-338 0H340M0-245V245" opacity=".6"/>
+      <use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/>
+      <use href="#tick" transform="rotate(90)"/><use href="#tick" transform="rotate(120)"/><use href="#tick" transform="rotate(150)"/>
+    </g>
+    <g clip-path="url(#lens)">
+      <circle r="184" fill="#e7ece3"/>
+      <circle cx="53" cy="-97" r="46" fill="#c8ed38"/>
+      <path fill="#ced9ce" stroke="#456458" d="M-225-56l78-40 21 6 20-10 64 35 24-5 44 18 56-35 17 6 41-12 58 25V78h-423Z"/>
+      <path fill="url(#field)" stroke="#516b63" d="M-207-88l57-7 32 24 15-4 26 21 42-2 17 12 80-32 22 8 40-26 79 24V35h-410Z"/>
+      <path fill="#8da699" stroke="#2d4439" d="M-197-105l83 45 13-5 82 68 83-33 20 4 24-26 26-2 22-15 72-3V36h-425Z"/>
+      <path fill="url(#hatch)" d="M-209-79l55 26 30 3 77 57L145-42l70-43v113h-424z"/>
+      <path fill="#e4e5cb" stroke="#24372c" d="M-205-3L-40 3 207-6V197h-412Z"/>
+      <use href="#tree" x="-153" y="0"/><use href="#tree" x="-133" y="4"/>
+      <use href="#house" transform="translate(-133 5) scale(.9)"/>
+      <use href="#house" transform="translate(-63 3) scale(.6)"/>
+      <use href="#tree" transform="translate(10 3) scale(.62)"/>
+      <use href="#tree" transform="translate(22 3) scale(.46)"/>
+      <use href="#house" transform="translate(63 1) scale(.75)"/>
+      <use href="#house" transform="translate(104 3) scale(.86)"/>
+      <use href="#tree" x="133" y="9"/><use href="#tree" transform="translate(156 3) scale(1.3)"/>
+      <g stroke="#283f33" fill="none" stroke-linejoin="round">
+        <path d="M-217 12L207 7M-205 18L206 11M-193 34L220 14M-216 60L89 29l126 5M-220 98L82 43l128 16M-216 156L53 61l181 46M-185 201L19 84l175 90" stroke-width="1.6"/>
+        <path fill="#9eb399" d="M-211 26l134-5 40 23-174 19zm287 10 139 7v29L61 49zM-183 129L-48 81l16 20-110 66z"/>
+        <path fill="url(#hatch)" d="M-222 42l136-9 18 11-154 18zM84 37l142 8v26L69 48zM-193 132l145-52 15 21-110 69z"/>
+        <path fill="url(#field)" d="M-220 64l185-19 16 12-200 38zM54 56l137 27-20 34L42 71zM-101 187L7 109l98 92Z"/>
+        <path fill="#fbf9ef" stroke-width="2" d="M-22 7H-8c17 8 81 4 81 19S-17 52 2 74s88 52 104 124H14c52-62-74-89-46-131S131 33-22 7Z"/>
+        <path stroke="#93b224" stroke-width="5" d="M-14 9C125 35-19 35-16 73s92 56 72 129"/>
+        <path stroke="#1e3127" stroke-width="3" d="M-158 151V-55m-20 10h40M-66 91V-46m-13 6h26M-3 31v-64m-8 7H5"/>
+        <path d="M-199-92Q-179-52-158-45Q-111 7-66-40Q-34-8-3-26M-199-86Q-179-46-158-39Q-111 12-66-34Q-34-4-3-20" stroke-width="1.35"/>
+      </g>
+    </g>
+    <circle r="184" fill="none" stroke="#19251e" stroke-width="2.6"/>
+    <path d="M-219 0h55M164 0h55M0-224v52M0 172v52" fill="none" stroke="#151513" stroke-width="2"/>
+    <circle cx="-266" cy="59" r="10" fill="#e17c2a" stroke="#18231e" stroke-width="2"/>
+    <circle cx="256" cy="-154" r="16" fill="#c8ed38" stroke="#18231e" stroke-width="2"/>
+    <use href="#cross" x="256" y="-154"/>
+  </g>
+</svg>

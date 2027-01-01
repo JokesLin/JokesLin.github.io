@@ -1,0 +1,13 @@
+﻿# 大媒体文件不进版本库（历史曾因音频膨胀）
+bgm/
+content/music/files/
+*.mp3
+!/assets/audio/life-of-riley.mp3
+*.aac
+*.m4a
+*.wav
+.DS_Store
+
+# 本地设计对齐纪要与未发布草稿原型（防 git add -A 误提交）
+.grill/
+preview-whoami.html

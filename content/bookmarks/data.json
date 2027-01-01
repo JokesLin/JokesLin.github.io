@@ -1,0 +1,140 @@
+{
+  "categories": [
+    {
+      "id": "common",
+      "name": "常用工具",
+      "icon": "01",
+      "items": [
+        {"name": "Google", "url": "https://www.google.com.hk/?hl=zh-CN", "icon": "G", "tag": "推荐"},
+        {"name": "GitHub", "url": "https://github.com/JokesLin", "icon": "GH", "tag": "推荐", "desc": "个人代码仓库"},
+        {"name": "micloud-finder", "kit": {"group": "making", "note": "把小米云盘做成 macOS 访达原生云盘：按需下载、流式读取、空间管理。"}, "url": "https://github.com/JokesLin/micloud-finder", "icon": "MC", "tag": "开源", "desc": "小米云盘 macOS 原生 File Provider 扩展"},
+        {"name": "QuickBar", "kit": {"group": "making", "note": "纯 Swift/AppKit 原生 macOS 划词 AI 工具栏，支持 OpenAI 兼容流式接口。"}, "url": "https://github.com/JokesLin/quickbar", "icon": "QB", "tag": "开源", "desc": "轻量 macOS 原生划词翻译与 AI 工具条"},
+        {"name": "yousong-cut", "kit": {"group": "making", "note": "开源剪辑工作流与零依赖 FFmpeg 成片自动体检脚本。"}, "url": "https://github.com/JokesLin/yousong-cut", "icon": "YC", "tag": "开源", "desc": "人文纪实剪辑 Skill 与自动质检工具"},
+        {"name": "arknights-pv-design-guide", "kit": {"group": "making", "note": "开源两段式舟味 PV 设计手册与 CoreText 矢量字形提取脚本。"}, "url": "https://github.com/JokesLin/arknights-pv-design-guide", "icon": "PV", "tag": "开源", "desc": "动态平面设计参考手册与字形工具"},
+        {"name": "DeepSeek 开放平台", "url": "https://platform.deepseek.com/usage", "icon": "DS", "desc": "API 用量管理"},
+        {"name": "阿里云百炼", "url": "https://bailian.console.aliyun.com/", "icon": "QW", "desc": "通义模型控制台"},
+        {"name": "Xiaomi MiMo 开放平台", "url": "https://platform.xiaomimimo.com/console/balance", "icon": "Mi", "desc": "模型控制台"}
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI 工具",
+      "icon": "02",
+      "items": [
+        {"name": "ChatGPT", "kit": {"group": "writing", "note": "用虚构人物试写几轮对白，比较语气和节奏。"}, "url": "https://chatgpt.com/", "icon": "GP", "tag": "推荐", "desc": "OpenAI 对话终端"},
+        {"name": "Claude", "url": "https://claude.ai/new", "icon": "CL", "tag": "推荐", "desc": "长文本与编程协作"},
+        {"name": "Google Gemini", "url": "https://gemini.google.com/app", "icon": "GM", "desc": "多模态智能助手"},
+        {"name": "DeepSeek", "kit": {"group": "writing", "note": "给同一份写作提纲换几个问法，找出还缺证据的段落。"}, "url": "https://chat.deepseek.com/", "icon": "DS", "tag": "推荐", "desc": "深度思考对话"},
+        {"name": "Grok", "url": "https://grok.com/", "icon": "GR", "desc": "实时信息检索"}
+      ]
+    },
+    {
+      "id": "paper",
+      "name": "论文与学术",
+      "icon": "03",
+      "items": [
+        {"name": "中国知网", "kit": {"group": "research", "note": "从一篇中文论文的关键词和参考文献继续查找同类研究。"}, "url": "https://www.cnki.net/", "icon": "知", "tag": "推荐", "desc": "中文核心文献检索"},
+        {"name": "中国知网（校园入口）", "url": "https://kns.cnki.net/", "icon": "CN", "desc": "校内检索通道"},
+        {"name": "CARSI 资源共享", "url": "https://ds.carsi.edu.cn/resource/resource.php", "icon": "CA", "desc": "高校统一身份认证"},
+        {"name": "社科网 · 论文在线", "kit": {"group": "research", "note": "按学科浏览研究议题，补充中文文献的检索线索。"}, "url": "https://www.sinoss.net/", "icon": "社", "desc": "人文社科研究资讯"},
+        {"name": "PaperYY", "url": "https://www.paperyy.cn/", "icon": "PY", "desc": "论文格式与检测"},
+        {"name": "PaperPass", "url": "https://www.paperpass.com/", "icon": "PP", "desc": "文献相似性检测"},
+        {"name": "GentleCAJ", "url": "https://caj.gentleltd.cn/", "icon": "CJ", "desc": "CAJ 转 PDF 工具"}
+      ]
+    },
+    {
+      "id": "campus",
+      "name": "校园教育",
+      "icon": "04",
+      "items": [
+        {"name": "学习通", "url": "https://v8.chaoxing.com/", "icon": "学", "desc": "课程学习与任务"},
+        {"name": "问卷星", "kit": {"group": "research", "note": "把调查问题分组，先用小范围试填检查选项是否清楚。"}, "url": "https://www.wjx.cn/", "icon": "问", "desc": "调研问卷设计与回收"},
+        {"name": "维普毕业论文管理", "url": "https://vgms.fanyu.com/", "icon": "毕", "desc": "论文过程管理"},
+        {"name": "全国大学生创业服务网", "url": "https://cy.ncss.cn/", "icon": "创", "desc": "双创项目平台"}
+      ]
+    },
+    {
+      "id": "exam",
+      "name": "考研与统计数据",
+      "icon": "05",
+      "items": [
+        {"name": "中国研究生招生信息网", "url": "https://yzst.chsi.com.cn/", "icon": "研"},
+        {"name": "学信网", "url": "https://www.chsi.com.cn/", "icon": "学", "desc": "学籍与学历核验"},
+        {"name": "NTCE 中国教育考试网", "url": "https://ntce.neea.edu.cn/", "icon": "NT", "desc": "考试报名与成绩查询"},
+        {"name": "统计年鉴下载站", "url": "https://www.zgtjnj.org/", "icon": "统", "desc": "宏观与区域统计数据"},
+        {"name": "聚汇数据 GDP", "url": "https://gdp.gotohui.com/", "icon": "GD", "desc": "省市经济指标检索"}
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "name": "电商外贸",
+      "icon": "06",
+      "items": [
+        {"name": "连连国际", "url": "https://global.lianlianpay.com/", "icon": "连", "desc": "跨境收款服务"},
+        {"name": "妙手 ERP", "url": "https://erp.91miaoshou.com/", "icon": "妙", "desc": "多平台店铺管理"},
+        {"name": "Shopee 卖家中心", "url": "https://seller.shopee.cn/", "icon": "SH"},
+        {"name": "163 网易免费邮", "url": "https://mail.163.com/", "icon": "邮"}
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "网盘存储",
+      "icon": "07",
+      "items": [
+        {"name": "百度网盘", "url": "https://pan.baidu.com/", "icon": "百"},
+        {"name": "夸克网盘", "url": "https://pan.quark.cn/", "icon": "夸"},
+        {"name": "阿里云盘", "url": "https://www.aliyundrive.com/drive/home", "icon": "阿"},
+        {"name": "123 云盘", "url": "https://www.123pan.com/login", "icon": "12"},
+        {"name": "蓝奏云", "url": "https://up.woozooo.com/", "icon": "蓝"},
+        {"name": "小米云服务", "url": "https://i.mi.com/?_locale=zh_CN", "icon": "米"}
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "效率与技术",
+      "icon": "08",
+      "items": [
+        {"name": "iLovePDF", "kit": {"group": "writing", "note": "拆分公开报告，按需要合并选出的参考页。"}, "url": "https://www.ilovepdf.com/zh-cn", "icon": "PD", "tag": "推荐", "desc": "PDF 合并拆分压缩"},
+        {"name": "Convertio 文件转换", "url": "https://convertio.co/zh/", "icon": "CV", "desc": "在线格式转换"},
+        {"name": "FreeConvert DOC/DOCX", "url": "https://www.freeconvert.com/zh/doc-to-docx", "icon": "DC"},
+        {"name": "白描 OCR", "kit": {"group": "writing", "note": "从公开的扫描资料中提取文字，再对照原件核查表格数字。"}, "url": "https://web.baimiaoapp.com/", "icon": "OC", "desc": "图片转文字"},
+        {"name": "AirPortal 空投快传", "url": "https://www.airportal.cn/", "icon": "AP", "desc": "跨设备临时传输"},
+        {"name": "菜鸟教程", "kit": {"group": "making", "note": "通过简短示例查 HTML 标签、CSS 属性和 JavaScript 用法。"}, "url": "https://www.runoob.com/", "icon": "菜"},
+        {"name": "Greasy Fork", "url": "https://greasyfork.org/zh-CN", "icon": "GF", "desc": "浏览器用户脚本"},
+        {"name": "Spotify", "url": "https://open.spotify.com/", "icon": "SP", "tag": "推荐", "desc": "流媒体音乐"}
+      ]
+    },
+    {
+      "id": "games",
+      "name": "游戏工具",
+      "icon": "09",
+      "items": [
+        {"name": "Nexus Mods", "url": "https://www.nexusmods.com/", "icon": "NM", "desc": "正版游戏 Mod 社区"},
+        {"name": "SteamGridDB", "url": "https://www.steamgriddb.com/", "icon": "SG", "desc": "游戏库封面素材"},
+        {"name": "FLiNG Trainer", "url": "https://flingtrainer.com/", "icon": "FL", "desc": "单机修改器"}
+      ]
+    },
+    {
+      "id": "network",
+      "name": "网络测速",
+      "icon": "10",
+      "items": [
+        {"name": "Speedtest", "url": "https://www.speedtest.net/", "icon": "ST", "desc": "带宽延迟测试"},
+        {"name": "ITDOG 在线测速", "url": "https://www.itdog.cn/", "icon": "IT", "desc": "多节点 Ping/TCP"},
+        {"name": "IP 查询", "url": "https://ipw.cn/", "icon": "IP", "desc": "公网 IP 归属检测"}
+      ]
+    },
+    {
+      "id": "knowledge",
+      "name": "知识库与文档",
+      "icon": "11",
+      "items": [
+        {"name": "GitHub Docs", "kit": {"group": "making", "note": "核对 Pages 的发布方式，以及如何在 Releases 分发大文件。"}, "url": "https://docs.github.com/zh", "icon": "GH", "desc": "官方中文文档"},
+        {"name": "VS Code 入门教程", "kit": {"group": "making", "note": "从编辑一个本地文件夹开始，熟悉搜索、调试和版本管理。"}, "url": "https://code.visualstudio.com/docs/getstarted/getting-started", "icon": "VS"},
+        {"name": "Zotero 百科全书", "kit": {"group": "research", "note": "查阅文献导入、批注、分组和插入引文的方法。"}, "url": "https://zotero-chinese.github.io/user-guide/", "icon": "ZT", "tag": "推荐", "desc": "文献管理工具指南"},
+        {"name": "Easy-Vibe 学习路线图", "kit": {"group": "making", "note": "从一个小需求出发，练习把想法拆成可测试的功能。"}, "url": "https://datawhalechina.github.io/easy-vibe/", "icon": "EV", "desc": "AI 协作编程指南"},
+        {"name": "Claude Code 模拟器", "url": "https://www.xuanyuancode.com/learn-claude-code/simulator", "icon": "CC", "desc": "交互式终端练习"}
+      ]
+    }
+  ]
+}

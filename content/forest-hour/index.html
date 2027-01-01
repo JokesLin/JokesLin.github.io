@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 跨页转场需在外部样式加载前声明。 -->
+  <style>@media screen and (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="theme-color" content="#eef3f8">
+  <title>林间影时 · 导演档案 · Joke Lin</title>
+  <meta name="description" content="山有木兮木有松的《林间影时》（FOREST HOUR : RELOAD），明日方舟 × 福建农林大学 90 周年 × P3R 三方联动概念短片。对照实拍与重绘，回看六轮重构取舍。">
+  <meta property="og:title" content="林间影时 · 导演档案 · Joke Lin">
+  <meta property="og:description" content="三十二秒，把福建农林大学九十周年剪成一场明日方舟 × P3R 三方联动前瞻预告。">
+  <meta property="og:image" content="https://jokeslin.github.io/assets/forest-hour/poster.jpg">
+  <meta property="og:url" content="https://jokeslin.github.io/content/forest-hour/">
+  <link rel="canonical" href="https://jokeslin.github.io/content/forest-hour/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../../assets/global.css">
+  <link rel="stylesheet" href="../../assets/bgm.css">
+  <link rel="stylesheet" href="../../assets/exhibit.css">
+  <link rel="stylesheet" href="../../assets/film.css">
+  <link rel="stylesheet" href="../../assets/forest-hour.css">
+</head>
+<body class="film forest-hour">
+  <main class="page-container exhibit">
+
+    <header class="page-header ex-row" data-code="02 / FILM　　2026.12">
+      <div>
+        <h1>林间影时</h1>
+        <p>《明日方舟》× 福建农林大学 ×《Persona 3 Reload》　/　90 周年平面光影概念 PV · EP.01</p>
+      </div>
+      <div class="credit">
+        <small class="eyebrow">DIRECTOR’S FILE　／　00′32″</small>
+        作者　<strong>山有木兮木有松</strong>
+      </div>
+    </header>
+
+    <nav class="film-nav" aria-label="导演档案目录">
+      <a href="#screen">放映厅 ↓</a>
+      <a href="#cuts">选看镜头</a>
+      <a href="#boards">实拍与重绘</a>
+      <a href="#versions">六轮重构</a>
+      <a href="#rhythm">声画节拍</a>
+    </nav>
+
+    <div class="projection" id="screen" data-feature data-reveal>
+      <button id="play" type="button" aria-label="在本站加载哔哩哔哩播放器，播放林间影时">
+        <img src="../../assets/forest-hour/poster.jpg" width="1280" height="720" alt="林间影时主视觉海报：水下焦散与明日方舟、福建农林大学、P3R 三方联动锁版" fetchpriority="high">
+        <span>▶　播放全片</span>
+      </button>
+    </div>
+    <div class="ex-row control">
+      <span class="ex-note">点击播放后连接哔哩哔哩。加载受限时可直接打开原片。</span>
+      <button class="rl-btn" id="closeFilm" hidden>关闭播放器</button>
+      <a class="ex-link" href="https://www.bilibili.com/video/BV11k2LzQEc4/" target="_blank" rel="noopener noreferrer">B 站原片　BV11k2LzQEc4 ↗</a>
+    </div>
+
+    <section id="cuts">
+      <div class="ex-slab ex-row">
+        <h2>三十二秒，从黑曜岩到观音湖</h2>
+        <small class="eyebrow">01　/　CONTACT SHEET</small>
+      </div>
+      <p class="origin">参照《明日方舟 × Persona 3 Reload》前瞻预告的 31.8 秒节奏骨架，把整座福建农林大学拆进十二幕高反差动态平面与实时光影里：前六秒在黑场里靠六拍机械时钟蓄势，随后五切卡点直坠，落到激光篆刻着真迹校名的钛金属卡带，再借一扇推开的蓝白百叶，把东大门、明德楼、红顶礼堂与旗山校门接进观音湖的水下日光。</p>
+      <div class="monitor" data-reveal>
+        <img class="ex-art" id="still" loading="lazy" src="../../assets/forest-hour/f02.jpg" width="1024" height="576" alt="明日方舟 × 福建农林大学 × P3R 三方联名黑卡">
+        <div aria-live="polite">
+          <small class="eyebrow" id="time"></small>
+          <h3 id="shotName"></h3>
+          <p id="shotCopy"></p>
+        </div>
+      </div>
+      <div id="frames" aria-label="选择成片镜头"></div>
+    </section>
+
+    <section id="boards">
+      <div class="ex-slab ex-row">
+        <h2>实拍与重绘</h2>
+        <div class="ex-select" id="scenes">
+          <button>明德楼 → P3R蒙版</button>
+          <button>黑曜岩 → 真迹篆刻</button>
+          <button>红顶礼堂 → 百叶光桥</button>
+        </div>
+      </div>
+      <div class="compare">
+        <img id="after" loading="lazy" src="../../assets/forest-hour/f21.jpg" alt="成片画面">
+        <img id="before" loading="lazy" src="../../assets/forest-hour/b_mingde.jpg" alt="原始底板">
+        <span>原底板</span><span>V6.0 成片</span><i aria-hidden="true">↔</i>
+        <input id="wipe" type="range" min="0" max="100" value="48" aria-label="左右拖动调整原底板所占比例">
+      </div>
+      <p id="choice" aria-live="polite"></p>
+      <p class="ex-note">拖动分界线或用方向键对照画面。左侧为 4K 实拍或素面棚拍底板，右侧为 V6.0 最终渲染帧。</p>
+    </section>
+
+    <section id="versions">
+      <div class="ex-slab ex-row">
+        <h2>六轮重构，留在工作台上的取舍</h2>
+        <small class="eyebrow">02　/　30 FPS　·　954 FRAMES</small>
+      </div>
+      <ol class="edits">
+        <li><b>V1 → V2</b><h3>打破过度克制</h3><p>初版受旧手册「画面绝对稳住」限制，节奏偏平淡。先松绑方法论，再引入无回弹急刹与 GLSL 实时着色器，同时排除了 Apple Metal 下反向 smoothstep 与 Voronoi 负数次幂黑斑两处隐蔽缺陷。</p></li>
+        <li><b>V3.0</b><h3>推翻重来，搭起百叶光桥</h3><p>撤掉塑料感程序化 3D 蓝管、廉价荧光绿圈与全域无意义鼓点闪动；改用五切卡点舟味平面袭、4K 湿黑曜岩棚拍微距扫光，并让左侧 SECTOR 蓝栏化作实体百叶向右滑开，消除冷蓝硬切暖光的割裂感。</p></li>
+        <li><b>V4.0</b><h3>三方联名与真迹金属篆刻</h3><p>在开场与水下终版补齐 P3R 矢量联名标，将序幕升级为六拍卡点机械时钟；用四点透视单应矩阵把官方 300-DPI 校徽与「福建农林大学」真迹激光蚀刻进钛金属机身斜面，让笔画随冷青侧逆光同步泛亮。</p></li>
+        <li><b>V5.0</b><h3>从泛化校园回到真地标</h3><p>纯生成校园虽美却认不出农大，换成福农东大门、明德楼、红顶大礼堂与旗山校门四张真 4K/6K 实拍验证辨识度，并将中段蓝白阵眼替换为随四拍 Funk 贝斯律动的福农校徽。</p></li>
+        <li><b>V6.0</b><h3>统一 P3R 画风重绘与暗夜校准</h3><p>以四张真实地标照片做图生图统一 P3R 暖金赛璐璐重绘，保留真迹牌匾并清掉路障与行人；同步压暗暗夜场景天色、调淡环境绿、增绿满月并提清春晖桥轮廓，完成全片定稿。</p></li>
+      </ol>
+    </section>
+
+    <section class="rhythm" id="rhythm">
+      <small class="eyebrow">03　/　SOUND &amp; RHYTHM</small>
+      <h2>前六秒只听见六声指针跳格，第 181 帧整座校园才亮起来。</h2>
+      <p>前 6.03 秒没有底鼓和弦乐，只靠六拍机械时钟把指针逼向 00:00:00，配以 2.39:1 遮幅弹开直冲 159 BPM 主旋律；全片 30 轨官方 UI 与机械音效均按实测波峰补偿逐帧落点，母带响度锁定 −14.6 LUFS。</p>
+      <div class="pulse" aria-hidden="true"></div>
+      <div class="ex-row">
+        <small>00:00　三方黑卡与六拍时钟</small>
+        <small>00:06.03　F181 重装唤醒 Drop</small>
+        <small>00:31.80　19:36 水下焦散落版</small>
+      </div>
+    </section>
+
+    <aside class="ex-sheet">
+      <small class="eyebrow">CREDITS　/　1920 × 1080　·　159 BPM　·　BT.709</small>
+      <p>作者　山有木兮木有松　／　制作工具　Remotion、WebGL2（GLSL ES 3.00）、Python/NumPy 透视蚀刻烘焙、FFmpeg，四张真实福农地标经 AI 图生图统一 P3R 画风重绘。</p>
+      <p>配乐与节奏结构参照 <a class="ex-link" href="https://www.bilibili.com/video/BV1Ag3M6ZESL/" target="_blank" rel="noopener noreferrer">《明日方舟》×《Persona 3 Reload》联动前瞻预告 ↗</a>。原作标识、音乐与相关素材归原权利人所有，本作仅作建校九十周年同人学习与个人创作展示。</p>
+    </aside>
+
+    <footer class="page-footer">
+      <a href="../works/">← 作品展馆</a>
+      <a href="../film/">校园 PV · 循光入林 ↗</a>
+      <a href="../indigo/">田野短片 · 书峰青黛记 ↗</a>
+      <a href="../../">返回档案首页 ↗</a>
+    </footer>
+  </main>
+  <script src="../../assets/shared-nav.js"></script>
+  <script src="../../assets/scroll-anim.js"></script>
+  <script src="../../assets/bgm.js"></script>
+  <script defer src="../../assets/film-strip.js"></script>
+  <script defer src="../../assets/forest-hour.js"></script>
+</body>
+</html>

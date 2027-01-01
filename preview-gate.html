@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10110f">
+  <title>你是我的谁 · 高级进场原型 · Joke Lin</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --obsidian: #10110f;
+      --obsidian-soft: #171815;
+      --paper: #f5f2ec;
+      --paper-pure: #fbfaf6;
+      --ink: #161614;
+      --ink-2: #4f4d47;
+      --ink-3: #837f76;
+      --ivory: #f4f1ea;
+      --ivory-2: rgba(244, 241, 234, 0.56);
+      --lime: #c8ed38;
+      --hair-dark: rgba(244, 241, 234, 0.14);
+      --hair-light: rgba(22, 22, 20, 0.14);
+      --hair-strong: rgba(22, 22, 20, 0.34);
+      --serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Hiragino Mincho ProN', Georgia, serif;
+      --sans: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', Arial, sans-serif;
+      --mono: 'SFMono-Regular', Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --ease-soft: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+    /* ============================================================
+       BACKGROUND MOCK HOMEPAGE (revealed when leaving the flow)
+       ============================================================ */
+    .home {
+      width: min(89.5%, 1260px);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 32px 0 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .home-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hair-light);
+    }
+    .home-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 15px/1 var(--sans);
+      letter-spacing: .16em;
+    }
+    .home-brand img { width: 22px; height: 22px; }
+    .home-actions { display: flex; align-items: center; gap: 20px; }
+    .text-action {
+      position: relative;
+      padding: 6px 0;
+      font: 500 12px/1 var(--mono);
+      letter-spacing: .1em;
+      color: var(--ink-2);
+      transition: color .25s ease;
+    }
+    .text-action::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .35s var(--ease);
+    }
+    .text-action:hover { color: var(--ink); }
+    .text-action:hover::after { transform: scaleX(1); transform-origin: left; }
+    .home-hero {
+      padding: 56px 0;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(32px, 6vw, 88px);
+      align-items: center;
+    }
+    .home-eyebrow {
+      font: 500 11px/1 var(--mono);
+      letter-spacing: .2em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+    .home-hero h1 {
+      font: 500 clamp(36px, 4.6vw, 62px)/1.2 var(--serif);
+      letter-spacing: -.01em;
+      margin: 18px 0 20px;
+    }
+    .home-hero p {
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: var(--ink-2);
+      max-width: 28em;
+    }
+    .home-plate {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #141612;
+      box-shadow: 0 36px 80px -36px rgba(22, 22, 20, 0.35);
+    }
+    .home-plate img { width: 100%; height: 100%; object-fit: cover; }
+    .home-foot {
+      padding-top: 18px;
+      border-top: 1px solid var(--hair-light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font: 400 11.5px/1.5 var(--mono);
+      letter-spacing: .06em;
+      color: var(--ink-3);
+    }
+    .home-foot nav { display: flex; gap: 22px; color: var(--ink-2); }
+    .home-foot a:hover { color: var(--ink); }
+
+    /* ============================================================
+       STAGE 1: INTRO & 2-SECOND INTERACTIVE MONUMENT OVERLAY
+       The UI sits calmly underneath on warm cotton paper;
+       two obsidian curtains physically PART open after the 2s pause!
+       ============================================================ */
+    #experience {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      opacity: 1;
+      transition: opacity .55s var(--ease);
+    }
+    #experience.leaving { opacity: 0; pointer-events: none; }
+    #experience.gone { display: none; }
+
+    /* Whisper-subtle top bar inside the warm paper interactive stage */
+    .stage-top {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 12;
+      height: 68px;
+      padding: 0 clamp(20px, 5vw, 60px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .stage-top > * { pointer-events: auto; }
+    .stage-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font: 600 12px/1 var(--mono);
+      letter-spacing: .2em;
+      color: var(--ink);
+      opacity: .72;
+      transition: color .45s var(--ease), opacity .45s ease;
+    }
+    .stage-brand i {
+      width: 5px;
+      height: 5px;
+      background: var(--lime);
+      border: 1px solid rgba(22,22,20,0.4);
+      display: inline-block;
+    }
+    .stage-skip {
+      font: 500 11px/1 var(--mono);
+      letter-spacing: .16em;
+      padding: 8px 0;
+      color: var(--ink-3);
+      border-bottom: 1px solid transparent;
+      transition: color .35s ease, border-color .35s ease;
+    }
+    .stage-skip:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* While curtains are closed, top bar turns ivory on obsidian */
+    #experience.curtain-closed .stage-brand { color: var(--ivory); opacity: .75; }
+    #experience.curtain-closed .stage-brand i { border-color: transparent; }
+    #experience.curtain-closed .stage-skip { color: rgba(244,241,234,0.52); }
+    #experience.curtain-closed .stage-skip:hover { color: var(--ivory); border-bottom-color: var(--ivory); }
+
+    /* ---------------- Double Velvet Curtains ---------------- */
+    .curtain-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.2%;
+      background: var(--obsidian);
+      transition: transform 1.08s var(--ease);
+      will-change: transform;
+    }
+    .curtain--left {
+      left: 0;
+      border-right: 1px solid rgba(244, 241, 234, 0.06);
+    }
+    .curtain--right {
+      right: 0;
+      border-left: 1px solid rgba(244, 241, 234, 0.06);
+    }
+    /* Delicate film grain on dark curtains */
+    .curtain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    #experience.parted .curtain--left { transform: translateX(-100%); }
+    #experience.parted .curtain--right { transform: translateX(100%); }
+    #experience.parted .curtain-center { opacity: 0; pointer-events: none; }
+
+    /* Center overlay sitting above the closed curtains (Intro + 2s Solo Title) */
+    .curtain-center {
+      position: fixed;
+      inset: 0;
+      z-index: 11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity .42s var(--ease);
+    }
+
+    /* Phase 0: Original film-gate intro strip */
+    .intro-box {
+      --stop: 0%;
+      width: min(82%, 620px);
+      height: clamp(180px, 32svh, 280px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ivory);
+      transition: opacity .52s var(--ease), transform .62s var(--ease);
+    }
+    .intro-box.out {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+    .intro-strip {
+      display: flex;
+      justify-content: space-between;
+      font: 400 10.5px/1.5 var(--mono);
+      letter-spacing: .16em;
+      color: rgba(244,241,234,0.68);
+    }
+    .intro-strip span:last-child { position: relative; white-space: pre; }
+    .intro-strip span:last-child::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 20%;
+      height: 2px;
+      background: var(--lime);
+      transform: translateX(var(--stop));
+      transition: transform .22s var(--ease);
+    }
+    .intro-mark {
+      display: flex;
+      align-items: center;
+      gap: 7%;
+      container-type: inline-size;
+    }
+    .intro-mark svg {
+      width: 36%;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 7.5;
+      stroke-dasharray: 1;
+      transition: color .35s ease;
+    }
+    .intro-mark b {
+      display: block;
+      font: 800 10.2cqw/.96 var(--sans);
+      letter-spacing: -.055em;
+    }
+    #introMsg {
+      display: block;
+      margin-top: 1.4cqw;
+      font: 400 clamp(12px, 3cqw, 16px)/1.3 var(--sans);
+      letter-spacing: .1em;
+      color: rgba(244,241,234,0.78);
+    }
+    .intro-track {
+      position: relative;
+      height: 1px;
+      background: rgba(244,241,234,0.18);
+    }
+    .intro-track::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--lime);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    #experience.playing .intro-mark svg { animation: trace .62s .05s var(--ease) backwards; }
+    #experience.playing .intro-mark b { animation: riseCut .42s .08s var(--ease) backwards; }
+    #experience.playing .intro-strip { animation: fadeIn .32s .06s var(--ease) backwards; }
+    #experience.playing .intro-track::after { animation: trackFill 1.3s var(--ease) both; }
+    #experience[data-phase="identity"] .intro-box { --stop: 200%; }
+    #experience[data-phase="granted"] .intro-box { --stop: 400%; }
+    #experience[data-phase="granted"] .intro-mark svg { color: var(--lime); }
+
+    @keyframes trace { from { stroke-dashoffset: 1; } }
+    @keyframes riseCut {
+      from { transform: translateY(.4em); clip-path: inset(0 0 100% 0); opacity: 0; }
+      to { transform: translateY(0); clip-path: inset(-10%); opacity: 1; }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes trackFill {
+      from { transform: scaleX(0); }
+      20%, 32% { transform: scaleX(.32); }
+      52%, 65% { transform: scaleX(.7); }
+      86%, to { transform: scaleX(1); }
+    }
+
+    /* Phase 1: SOLO 2-SECOND CENTERPIECE — "你是我的谁" */
+    .monument {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6vw;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .monument-word {
+      font: 400 clamp(44px, 8.8vw, 128px)/1.12 var(--serif);
+      color: var(--ivory);
+      letter-spacing: .16em;
+      padding-left: .16em; /* visually centers tracked CJK */
+      white-space: nowrap;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(28px);
+      transition:
+        clip-path .92s var(--ease),
+        transform 1.05s var(--ease),
+        letter-spacing 2.4s linear,
+        opacity .55s var(--ease);
+    }
+    .monument.show { opacity: 1; }
+    .monument.show .monument-word {
+      clip-path: inset(-12% -6% -12% -6%);
+      transform: translateY(0);
+      letter-spacing: .24em;
+    }
+    .monument.fade .monument-word {
+      opacity: 0;
+      transform: translateY(-10px) scale(1.015);
+      transition: opacity .45s var(--ease), transform .6s var(--ease);
+    }
+    /* Ultra-thin silent breathing hairline underneath — marks the 2s pause gently */
+    .monument-line {
+      position: relative;
+      width: clamp(56px, 9vw, 110px);
+      height: 1px;
+      margin-top: clamp(28px, 4.5vh, 46px);
+      background: rgba(244,241,234,0.16);
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity .5s .25s ease;
+    }
+    .monument-line i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--lime);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    .monument.show .monument-line { opacity: 1; }
+    .monument.show .monument-line i {
+      animation: pauseLine 2s linear .15s forwards;
+    }
+    @keyframes pauseLine {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* ============================================================
+       THE REVEALED STAGE: MUSEUM-GRADE ARCHIVAL PAPER UI
+       ============================================================ */
+    .atelier {
+      position: relative;
+      z-index: 2;
+      min-height: 100svh;
+      width: min(89%, 960px);
+      margin: 0 auto;
+      padding: clamp(92px, 12vh, 132px) 0 clamp(56px, 8vh, 88px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .atelier-inner {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s var(--ease), transform .82s var(--ease);
+    }
+    #experience.parted .atelier-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .atelier-inner.swapping {
+      opacity: 0 !important;
+      transform: translateY(-10px) !important;
+      transition-duration: .26s !important;
+    }
+
+    /* Step progress line (whisper thin, no chunky dots/pills) */
+    .ledger-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: clamp(26px, 4vh, 42px);
+      border-bottom: 1px solid var(--ink);
+      font: 500 11px/1 var(--mono);
+      letter-spacing: .16em;
+      color: var(--ink-3);
+    }
+    .ledger-steps { display: flex; gap: 18px; }
+    .ledger-steps span.active { color: var(--ink); font-weight: 700; }
+    .ledger-steps span.active::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      background: var(--lime);
+      border: 1px solid var(--ink);
+      vertical-align: 1px;
+      margin-right: 7px;
+    }
+
+    .atelier-heading {
+      font: 400 clamp(28px, 4.2vw, 48px)/1.28 var(--serif);
+      letter-spacing: .01em;
+      color: var(--ink);
+      margin-bottom: 10px;
+      text-wrap: balance;
+    }
+    .atelier-sub {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--ink-2);
+      max-width: 36em;
+      margin-bottom: clamp(26px, 4.2vh, 42px);
+    }
+
+    /* Editorial hairline ledger choices — no chunky boxes! */
+    .ledger-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(24px, 5vw, 64px);
+      margin-bottom: clamp(28px, 4.5vh, 44px);
+    }
+    .ledger-item {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      text-align: left;
+      padding: 18px 2px;
+      border-bottom: 1px solid var(--hair-light);
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity .55s var(--ease),
+        transform .62s var(--ease),
+        border-color .25s ease,
+        padding-left .3s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+    #experience.parted .atelier-inner:not(.swapping) .ledger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .ledger-item::after {
+      content: '↗';
+      margin-left: auto;
+      font: 14px var(--sans);
+      color: var(--ink-3);
+      transition: transform .3s var(--ease), color .25s ease;
+    }
+    .ledger-num {
+      font: 400 11px/1 var(--mono);
+      letter-spacing: .08em;
+      color: var(--ink-3);
+      flex: none;
+      width: 22px;
+    }
+    .ledger-text strong {
+      display: block;
+      font: 500 17px/1.35 var(--sans);
+      letter-spacing: -.01em;
+      color: var(--ink);
+    }
+    .ledger-text span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+    .ledger-item:hover {
+      border-bottom-color: var(--ink);
+      padding-left: 8px;
+      transition-delay: 0ms;
+    }
+    .ledger-item:hover .ledger-num { color: var(--ink); }
+    .ledger-item:hover::after {
+      color: var(--ink);
+      transform: translate(3px, -3px);
+    }
+
+    /* Single refined bottom-border input */
+    .underline-form {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .6s .28s var(--ease), transform .65s .28s var(--ease);
+    }
+    #experience.parted .atelier-inner:not(.swapping) .underline-form {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .underline-label {
+      display: block;
+      font: 500 10.5px/1 var(--mono);
+      letter-spacing: .16em;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+    }
+    .underline-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--hair-strong);
+      padding-bottom: 4px;
+      transition: border-color .25s ease;
+    }
+    .underline-row:focus-within { border-bottom-color: var(--ink); }
+    .underline-row input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      padding: 10px 0;
+      font: 400 16px/1.4 var(--sans);
+      color: var(--ink);
+    }
+    .underline-row input::placeholder { color: #a19c92; }
+    .underline-row input:focus { outline: none; }
+    .underline-submit {
+      padding: 10px 0;
+      font: 600 12.5px/1 var(--mono);
+      letter-spacing: .12em;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: transform .25s var(--ease), opacity .2s;
+    }
+    .underline-submit:hover { transform: translateX(4px); }
+    .hint-line {
+      min-height: 22px;
+      margin-top: 10px;
+      font: 400 12px/1.4 var(--mono);
+      letter-spacing: .04em;
+      color: var(--ink-3);
+    }
+    .hint-line.egg { color: #5b6e00; }
+
+    /* Step 2: Single-column refined question options */
+    .quiz-ledger {
+      margin-bottom: 30px;
+      border-top: 1px solid var(--hair-light);
+    }
+    .quiz-row {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      padding: 20px 2px;
+      border-bottom: 1px solid var(--hair-light);
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity .5s var(--ease),
+        transform .56s var(--ease),
+        border-color .25s ease,
+        padding-left .28s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+    #experience.parted .atelier-inner:not(.swapping) .quiz-row {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .quiz-row strong {
+      font: 400 clamp(17px, 2vw, 21px)/1.4 var(--serif);
+      color: var(--ink);
+    }
+    .quiz-row small {
+      font: 400 11px/1 var(--mono);
+      letter-spacing: .12em;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+    .quiz-row:hover {
+      border-bottom-color: var(--ink);
+      padding-left: 10px;
+      transition-delay: 0ms;
+    }
+    .quiz-row:hover small { color: var(--ink); }
+
+    .stage-back-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 26px;
+      font: 400 11.5px/1 var(--mono);
+      letter-spacing: .1em;
+      color: var(--ink-3);
+    }
+    .stage-back-row button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Step 3: Letterpress Archival Receipt */
+    .folio {
+      background: var(--paper-pure);
+      border: 1px solid var(--hair-strong);
+      padding: clamp(26px, 4.5vw, 48px);
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(28px, 5vw, 56px);
+      box-shadow: 0 36px 80px -46px rgba(22, 22, 20, 0.3);
+    }
+    .folio-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font: 500 10.5px/1 var(--mono);
+      letter-spacing: .16em;
+      color: var(--ink-3);
+    }
+    .folio-meta i {
+      width: 6px;
+      height: 6px;
+      background: var(--lime);
+      border: 1px solid var(--ink);
+      display: inline-block;
+    }
+    .folio h3 {
+      font: 400 clamp(26px, 3.6vw, 40px)/1.24 var(--serif);
+      letter-spacing: .01em;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+    .folio-msg {
+      font-size: 15px;
+      line-height: 1.95;
+      color: var(--ink-2);
+      margin-bottom: 26px;
+    }
+    .folio-msg em {
+      font-style: normal;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: inset 0 -1px var(--lime);
+      padding-bottom: 1px;
+    }
+    .folio-metrics {
+      display: flex;
+      gap: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hair-light);
+    }
+    .f-metric small {
+      display: block;
+      font: 400 10.5px/1.2 var(--mono);
+      letter-spacing: .1em;
+      color: var(--ink-3);
+      margin-bottom: 6px;
+    }
+    .f-metric strong {
+      font: 400 28px/1 var(--serif);
+      color: var(--ink);
+    }
+    .f-metric-line {
+      width: 72px;
+      height: 1px;
+      background: var(--hair-light);
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .f-metric-line i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--ink);
+      transition: width .9s .25s var(--ease);
+    }
+
+    .folio-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--hair-light);
+      padding-left: clamp(0px, 4vw, 40px);
+    }
+    .folio-right h4 {
+      font: 500 10.5px/1 var(--mono);
+      letter-spacing: .16em;
+      color: var(--ink-3);
+      margin-bottom: 14px;
+    }
+    .folio-links { display: flex; flex-direction: column; }
+    .folio-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--hair-light);
+      font-size: 14.5px;
+      color: var(--ink);
+      transition: padding-left .28s var(--ease), border-color .25s ease;
+    }
+    .folio-link small {
+      font: 400 10.5px/1 var(--mono);
+      letter-spacing: .1em;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+    .folio-link:hover { padding-left: 8px; border-bottom-color: var(--ink); }
+    .folio-link:hover small { color: var(--ink); }
+
+    .folio-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 26px;
+    }
+    .folio-enter {
+      padding: 14px 28px;
+      background: var(--ink);
+      color: var(--ivory);
+      font: 500 12.5px/1 var(--mono);
+      letter-spacing: .14em;
+      transition: background .28s ease, color .28s ease, transform .28s var(--ease);
+    }
+    .folio-enter:hover {
+      background: var(--obsidian);
+      color: var(--lime);
+      transform: translateX(3px);
+    }
+    .folio-secondary {
+      display: flex;
+      gap: 22px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 9500;
+      transform: translateX(-50%) translateY(8px);
+      padding: 10px 18px;
+      background: var(--obsidian);
+      color: var(--ivory);
+      font: 400 12px/1 var(--mono);
+      letter-spacing: .08em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .28s ease, transform .35s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .home-hero, .ledger-list, .folio { grid-template-columns: 1fr; }
+      .folio-right {
+        border-left: 0;
+        border-top: 1px solid var(--hair-light);
+        padding-left: 0;
+        padding-top: 24px;
+      }
+      .monument-word { letter-spacing: .1em; padding-left: .1em; }
+      .monument.show .monument-word { letter-spacing: .15em; }
+    }
+    @media (max-width: 520px) {
+      .atelier { padding-top: 84px; }
+      .ledger-steps span:not(.active) { display: none; }
+      .folio { padding: 22px; }
+      .folio-metrics { gap: 22px; }
+      .folio-cta-bar { flex-direction: column; align-items: stretch; }
+      .folio-enter { width: 100%; text-align: center; }
+      .folio-secondary { justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mock homepage underneath -->
+  <div class="home">
+    <header class="home-nav">
+      <div class="home-brand"><img src="favicon.svg" alt="">JOKE LIN</div>
+      <div class="home-actions">
+        <button type="button" class="text-action" id="homeGreet" hidden>SWITCH</button>
+        <button type="button" class="text-action" id="replayBtn">↻ 重播完整序列</button>
+        <a class="text-action" href="index.html">回原版首页 ↗</a>
+      </div>
+    </header>
+    <main class="home-hero">
+      <div>
+        <div class="home-eyebrow" id="homeTag">FIELD ARCHIVE · PROTOTYPE</div>
+        <h1 id="homeTitle">欢迎来到个人档案。</h1>
+        <p id="homeCopy">这是纯试看原型，原站文件未被修改。点击右上角「重播完整序列」，可以重新体验：原版进场 → 「你是我的谁」大字独处 2 秒 → 帷幕左右拉开 → 纸感档案互动台。</p>
+      </div>
+      <figure class="home-plate">
+        <img decoding="async" fetchpriority="low" src="assets/film/f118.jpg" alt="循光入林">
+      </figure>
+    </main>
+    <footer class="home-foot">
+      <span>© JOKE LIN / CURTAIN PROTOTYPE</span>
+      <nav>
+        <a href="content/works/">作品展馆</a>
+        <a href="content/lab/">研究所</a>
+        <a href="content/worlds/">研究生哪有不疯的</a>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Full-screen Experience Layer -->
+  <div id="experience" class="curtain-closed" role="dialog" aria-modal="true" aria-label="访客身份问候">
+    <header class="stage-top">
+      <span class="stage-brand"><i></i>JOKE LIN</span>
+      <button type="button" class="stage-skip" id="skipBtn">跳过　SKIP</button>
+    </header>
+
+    <!-- The revealed editorial cotton-paper interactive stage -->
+    <main class="atelier">
+      <div class="atelier-inner" id="atelier"></div>
+    </main>
+
+    <!-- Double velvet obsidian curtains -->
+    <div class="curtain-layer" aria-hidden="true">
+      <div class="curtain curtain--left"></div>
+      <div class="curtain curtain--right"></div>
+    </div>
+
+    <!-- Centered overlay above closed curtains: Original Intro + 2s Solo Monument -->
+    <div class="curtain-center" aria-hidden="true">
+      <div class="intro-box" id="introBox">
+        <div class="intro-strip"><span>JL　/　FIELD ARCHIVE</span><span>01　02　03</span></div>
+        <div class="intro-mark">
+          <svg viewBox="0 0 112 60"><path pathLength="1" d="M56 30C42 16 36 10 26 10a20 20 0 1 0 0 40C36 50 42 44 56 30S76 10 86 10a20 20 0 1 1 0 40C76 50 70 44 56 30Z"/></svg>
+          <div><b>JOKE LIN</b><span id="introMsg">请求访问</span></div>
+        </div>
+        <div class="intro-track"></div>
+      </div>
+
+      <div class="monument" id="monument">
+        <div class="monument-word">你是我的谁</div>
+        <div class="monument-line"><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const exp = document.getElementById('experience');
+      const introBox = document.getElementById('introBox');
+      const introMsg = document.getElementById('introMsg');
+      const monument = document.getElementById('monument');
+      const atelier = document.getElementById('atelier');
+      const skipBtn = document.getElementById('skipBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const homeGreet = document.getElementById('homeGreet');
+      const homeTag = document.getElementById('homeTag');
+      const homeTitle = document.getElementById('homeTitle');
+      const homeCopy = document.getElementById('homeCopy');
+      const toastEl = document.getElementById('toast');
+
+      let timers = [];
+      const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
+      const clearAll = () => { timers.forEach(clearTimeout); timers = []; };
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+      ));
+
+      let tId;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(tId);
+        tId = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      const PRESETS = [
+        { id: 'group', num: '01', title: '“今天不喝”群友', desc: '约饭、互怼、催更的自己人' },
+        { id: 'classmate', num: '02', title: '室友 / 同门', desc: '一起扛早八与论文的战友' },
+        { id: 'mentor', num: '03', title: '导师 / 老师', desc: '欢迎视察，先切正式口径' },
+        { id: 'creator', num: '04', title: '创作者 / 同行', desc: '顺着短片或开源仓库而来' },
+        { id: 'family', num: '05', title: '家里人', desc: '关心我有没有好好吃饭' },
+        { id: 'stranger', num: '06', title: '初见访客', desc: '素未谋面，随意翻阅' }
+      ];
+
+      const BRANCHES = {
+        group: {
+          code: 'NO-DRINK CLUB',
+          question: '今晚约饭，你刚发完“马上到”——鞋现在在哪？',
+          sub: '这一题决定今晚要不要先替你点面。',
+          options: [
+            {
+              label: '已经穿在脚上了', tag: '03 MIN', verdict: '稀缺物种，值得按住电梯',
+              msg: (w) => `${w}，经核验你属于群里<em>不到百分之十的真·马上到</em>。下回吃烤鱼，配菜由你先挑。`,
+              m1: ['靠谱度', 96], m2: ['爽约率', 8],
+              links: [['《研究生哪有不疯的》第一季', 'content/worlds/', '12 篇'], ['《“马上到”到底有多久？》', 'content/lab/#film', '30s'], ['今日摄食决策中心', 'content/meal/', '实验']]
+            },
+            {
+              label: '提在手里，正要出门', tag: '08 MIN', verdict: '可信，先替你占座',
+              msg: (w) => `${w}，这个距离刚刚好。菜单先拍群里，你顺路把楼下饮料捎上来。`,
+              m1: ['靠谱度', 78], m2: ['爽约率', 24],
+              links: [['《今天谁来接我》', 'content/novel/#s1/11', '小说'], ['“马上到”调查报告', 'content/lab/#arrival', '报告']]
+            },
+            {
+              label: '刚拍了张被子，别问了', tag: '37 MIN', verdict: '创刊号第四份经典样本',
+              msg: (w) => `收到，${w}。你大概还打算补一句“真马上到”，然后去洗头——<em>这一条已永久留档</em>。`,
+              m1: ['精神到达', 100], m2: ['出门概率', 12],
+              links: [['查看第四份被子样本', 'content/lab/#arrival', 'VOL.01'], ['《从明天开始》', 'content/lab/#film/tomorrow', 'EP.06']]
+            }
+          ]
+        },
+        lin: {
+          code: 'LEADER / PRIVATE PASS',
+          question: '林总驾到。走个简单流程——今晚这顿谁请？',
+          sub: '聊天记录已自动归档备查。',
+          options: [
+            {
+              label: '我请，别废话', tag: 'RARE', verdict: '年度最佳群主',
+              msg: () => `这一句我已<em>存进长期记忆库</em>，绝不像洗澡时的灵感一样关水就忘。`,
+              m1: ['大气值', 100], m2: ['反悔风险', 35],
+              links: [['《林总今天请客》', 'content/novel/#s1/07', 'S01 / 07'], ['今日摄食决策中心', 'content/meal/', '点菜']]
+            },
+            {
+              label: '先按《请客触发暂行条例》审', tag: 'BY LAW', verdict: '程序正义，久违的老味道',
+              msg: () => `剪头发算，连晴三天算，撤回视为心虚——<em>增补条款：诬告反坐</em>。`,
+              m1: ['拉扯能力', 94], m2: ['结账速度', 99],
+              links: [['群文件：请客暂行条例', 'content/worlds/#files', '附录'], ['《升官了》', 'content/novel/#s1/05', 'S01 / 05']]
+            }
+          ]
+        },
+        huang: {
+          code: 'WETLAND / SPECIAL',
+          question: '兵哥，外头天灰得像口大铁锅。只确认一件事：',
+          sub: '五号电池带了吗？',
+          options: [
+            {
+              label: '雨停了就是晴天，走', tag: 'GO', verdict: '执行力拉满，拦都拦不住',
+              msg: () => `行，要是等会儿灯不亮，我就蹲在树后面<em>举仙女棒当路灯</em>。`,
+              m1: ['执行力', 99], m2: ['翻车概率', 64],
+              links: [['《调研》完整实录', 'content/novel/#s1/01', 'S01 / 01'], ['物资清单（电池待补）', 'content/worlds/#files', '群文件']]
+            },
+            {
+              label: '先算算这趟划不划算', tag: 'ROI', verdict: '本尊认证无疑',
+              msg: () => `还是熟悉的配方——外卖省两块配送费，也能认真权衡半天。`,
+              m1: ['理性值', 97], m2: ['上头率', 18],
+              links: [['《为了省六块凑十二块》', 'content/lab/#film/coupon', 'EP.05'], ['《调研》', 'content/novel/#s1/01', '小说']]
+            }
+          ]
+        },
+        classmate: {
+          code: 'LAB & DORM',
+          question: '不寒暄了，今天的论文停在哪一行？',
+          sub: '本台承诺绝不截图发给导师。',
+          options: [
+            {
+              label: '刚新建文档，起好文件名', tag: '0 字', verdict: '万事开头难，已经难三天了',
+              msg: (w) => `${w}，起好《最终版》已经耗掉今天六成体力。不如来看看我是怎么<em>把桌子擦得比论文干净</em>的。`,
+              m1: ['开工勇气', 45], m2: ['桌面整洁', 82],
+              links: [['《论文没写，桌子擦完了》', 'content/lab/#film/desk', 'EP.03'], ['给 AI 助手立规矩', 'content/blog/#post-003', '笔记']]
+            },
+            {
+              label: '停在“综上所述”', tag: 'STUCK', verdict: '高危：键盘缝里要长芝麻了',
+              msg: (w) => `${w}，先把小刷子放下。按观测记录，<em>一旦开始擦桌子，电脑离进柜子就不远了</em>。`,
+              m1: ['拖延风险', 92], m2: ['明日开始', 89],
+              links: [['桌面空置率报告', 'content/lab/#desk', '报告'], ['《半箱矿泉水》', 'content/novel/#s1/09', '小说']]
+            }
+          ]
+        },
+        mentor: {
+          code: 'FORMAL BRIEFING',
+          question: '老师好。欢迎来访，今天主要是想看哪一部分？',
+          sub: '正式材料与研究方法已单独归档。',
+          options: [
+            {
+              label: '查看履历、规划与数据整理', tag: 'FORMAL', verdict: '已备妥正式汇报页',
+              msg: () => `老师放心，<em>正式学术履历、乡镇规划方法与数据口径说明</em>均已整理完毕，支持直接导出 A4 PDF。`,
+              m1: ['材料完整度', 92], m2: ['心跳速率', 100],
+              links: [['正式学术履历（PDF）', 'content/resume/?mode=formal', 'CV'], ['乡镇规划核验台', 'content/works/#planning', '方法'], ['904 乡镇数据清洗实录', 'content/blog/#post-002', '笔记']]
+            },
+            {
+              label: '看看短片与田野实践记录', tag: 'FIELD', verdict: '感谢老师抽空指导',
+              msg: () => `课余做了一点田野短片《书峰青黛记》和代码影像实验，<em>锻炼叙事和工具能力，研究没落下</em>。`,
+              m1: ['动手实践', 88], m2: ['真诚度', 100],
+              links: [['《书峰青黛记》', 'content/indigo/', '纪实'], ['“可以”能写成“用过”吗', 'content/blog/#post-005', '手记']]
+            }
+          ]
+        },
+        creator: {
+          code: 'CINEMA & CODE',
+          question: '你是顺着哪一部片子，还是开源工具找过来的？',
+          sub: '直接带你去后台看分镜和复盘。',
+          options: [
+            {
+              label: '《循光入林》代码渲染 PV', tag: '3,687 F', verdict: '欢迎进剪辑后台',
+              msg: (w) => `${w}，Remotion + Three.js 跑了 36 小时。最值钱的两步，是<em>V09.1 做减法和 V10 果断止损</em>。`,
+              m1: ['技术共振', 93], m2: ['克制度', 90],
+              links: [['分镜 vs 成片对比滑块', 'content/film/#boards', '导演档案'], ['36 小时制作复盘', 'content/blog/#post-001', '长文']]
+            },
+            {
+              label: '《林间影时》32s 预告', tag: '159 BPM', verdict: '同频玩家，请坐',
+              msg: (w) => `${w}，前六秒时钟跳格、第 181 帧亮起来，<em>改了六轮才稳住辨识度</em>。`,
+              m1: ['节奏爽感', 95], m2: ['重绘完成', 100],
+              links: [['《林间影时》六轮重构', 'content/forest-hour/', '档案'], ['yousong-cut 开源仓库', 'https://github.com/JokesLin/yousong-cut', 'GitHub ↗']]
+            }
+          ]
+        },
+        family: {
+          code: 'SAFE HARBOR',
+          question: '难得点进来了。今天最想先跟我说哪一句？',
+          sub: '放心，这里不讲复杂的术语。',
+          options: [
+            {
+              label: '有没有好好吃饭？', tag: 'CARE', verdict: '收到最踏实的问候',
+              msg: () => `吃啦！实在纠结中午吃什么的时候，我还顺手做了个<em>《今日摄食决策中心》</em>给自己抽签。`,
+              m1: ['暖心度', 100], m2: ['早睡承诺', 72],
+              links: [['试试“今天吃什么”', 'content/meal/', '小工具'], ['《书峰青黛记》', 'content/indigo/', '纪实']]
+            },
+            {
+              label: '弄得挺好，少熬点夜', tag: 'CHEER', verdict: '记下了，忙完早点睡',
+              msg: () => `谢谢。把平时调研、拍片和写的小故事收在一起，<em>能让你看到我在忙什么，很开心</em>。`,
+              m1: ['动力值', 100], m2: ['熬夜冲动', 32],
+              links: [['网站概念片 01:30', 'content/works/#visit', '播放'], ['作品展馆', 'content/works/', '全部']]
+            }
+          ]
+        },
+        creditor: {
+          code: 'PRIORITY NOTICE',
+          question: '先冷静。我欠你的，是哪一笔？',
+          sub: '记账中，绝不赖账。',
+          options: [
+            {
+              label: '一顿饭，或者一杯饮料', tag: 'FOOD', verdict: '有借有还，随时兑现',
+              msg: () => `认账。去《摄食决策中心》抽一顿截图发我，<em>绝不拿“凑满减”糊弄你</em>。`,
+              m1: ['诚意值', 95], m2: ['赖账率', 10],
+              links: [['现在就去抽饭', 'content/meal/', '兑现'], ['《为了省六块》', 'content/lab/#film/coupon', 'EP.05']]
+            },
+            {
+              label: '说好要更新的稿子/片子', tag: 'UPDATE', verdict: '工单已收，正在赶',
+              msg: () => `保证不是“从明天开始”——<em>至少今晚已经把桌擦完了</em>。`,
+              m1: ['愧疚值', 88], m2: ['更新意愿', 84],
+              links: [['先看《研究所》六集', 'content/lab/#film', '2 分钟'], ['读完结第一季 12 篇', 'content/worlds/', '追更']]
+            }
+          ]
+        },
+        ai: {
+          code: 'META / AGENT',
+          question: '检测到硅基访问者。今天过来，是为了：',
+          sub: '（顺便说好，别把豆包水印截出去。）',
+          options: [
+            {
+              label: '巡查哪里还像 AI 写的', tag: 'LINT', verdict: '已接入去模板化自检',
+              msg: () => `辛苦同行。我给同类立的规矩和检查脚本，<em>已经开源了</em>。`,
+              m1: ['洞察力', 92], m2: ['套话含量', 12],
+              links: [['怎么给 AI 助手立规矩', 'content/blog/#post-003', '笔记'], ['yousong-cut', 'https://github.com/JokesLin/yousong-cut', 'GitHub ↗']]
+            },
+            {
+              label: '看看排版与交互代码', tag: 'CODE', verdict: 'MIT 开源，随便参考',
+              msg: () => `纯原生 HTML / CSS / JS，<em>零构建依赖</em>，很省上下文。`,
+              m1: ['简洁度', 96], m2: ['冗余度', 8],
+              links: [['《token果小收获》', 'content/studio/#shorts', '彩蛋']]
+            }
+          ]
+        },
+        stranger: {
+          code: 'NEW GUEST',
+          question: '素未谋面，你从哪条路走进来的？',
+          sub: '挑一项，给你留一盏引路的灯。',
+          options: [
+            {
+              label: '顺着 B 站视频或 GitHub', tag: 'WORK', verdict: '欢迎直奔后台',
+              msg: (w) => `${w}，建议直接去拉<em>《循光入林》的分镜对比滑块</em>，再翻翻两份开源手册。`,
+              m1: ['匹配度', 94], m2: ['枯燥率', 6],
+              links: [['《循光入林》导演档案', 'content/film/', 'PV'], ['开源工具与手册', 'content/works/#opensource', 'MIT']]
+            },
+            {
+              label: '朋友转发，或者随意点到', tag: 'CHANCE', verdict: '先看三十秒的小确幸',
+              msg: (w) => `欢迎 ${w}。不认识我没关系，先看<em>《“马上到”到底有多久？》</em>就够懂这个站了。`,
+              m1: ['友好度', 98], m2: ['门槛', 5],
+              links: [['《研究所》全六集', 'content/lab/#film', '短片'], ['《调研》', 'content/novel/#s1/01', '小说']]
+            }
+          ]
+        }
+      };
+
+      function classify(raw) {
+        const t = raw.trim();
+        const low = t.toLowerCase();
+        if (!t) return null;
+        if (/林知远|林总|群主/.test(t)) return { branch: 'lin', label: t, note: '识别到核心人物 · 已调出请客条例' };
+        if (/黄兵|兵哥/.test(t)) return { branch: 'huang', label: t, note: '识别到《调研》男主 · 仙女棒就位' };
+        if (/陈薛|阿怡|黄魏捷|苏黎源|吴雨|余世兴|今天不喝|群友/.test(t)) return { branch: 'group', label: t, note: '“今天不喝”熟人 · 准备查鞋' };
+        if (/请客|债主|欠钱|欠我|催更|还钱/.test(t)) return { branch: 'creditor', label: t, note: '疑似债主或催更选手' };
+        if (/导师|老师|教授|查岗|答辩/.test(t)) return { branch: 'mentor', label: t, note: '切换至正式汇报模式' };
+        if (/爸|妈|姐|哥|弟|妹|家|亲戚/.test(t)) return { branch: 'family', label: t, note: '切换至家里人模式' };
+        if (/\bai\b|chatgpt|claude|gemini|deepseek|豆包|agent/.test(low)) return { branch: 'ai', label: t, note: '识别到硅基同行' };
+        if (/b站|bilibili|剪辑|pv|明日方舟|p3r|创作者|同行/.test(low)) return { branch: 'creator', label: t, note: '识别到影像 / 创作同行' };
+        if (/室友|同门|同学|宿舍|408/.test(t)) return { branch: 'classmate', label: t, note: '识别到校园战友' };
+        if (/陌生|路人|路过/.test(t)) return { branch: 'stranger', label: t, note: '欢迎初见访客' };
+        return { branch: 'group', label: t, note: `未在名册中发现「${t}」，先按熟人聊一题` };
+      }
+
+      const state = { branchId: null, name: '', option: null, extra: '' };
+
+      function swap(fn) {
+        atelier.classList.add('swapping');
+        later(() => {
+          fn();
+          void atelier.offsetWidth;
+          atelier.classList.remove('swapping');
+        }, 280);
+      }
+
+      function renderMeta(step) {
+        const names = ['01 身份', '02 问答', '03 回执'];
+        return `
+          <div class="ledger-meta">
+            <div class="ledger-steps">
+              ${names.map((n, i) => `<span class="${i === step - 1 ? 'active' : ''}">${n}</span>`).join('')}
+            </div>
+            <span>JL · GUESTBOOK</span>
+          </div>
+        `;
+      }
+
+      function renderStep1() {
+        const rows = PRESETS.map((p, i) => (
+          `<button type="button" class="ledger-item" style="--d:${90 + i * 55}ms" data-preset="${p.id}">
+            <span class="ledger-num">${p.num}</span>
+            <span class="ledger-text"><strong>${esc(p.title)}</strong><span>${esc(p.desc)}</span></span>
+          </button>`
+        )).join('');
+
+        atelier.innerHTML = `
+          ${renderMeta(1)}
+          <h2 class="atelier-heading">请留个称呼，或选一项。</h2>
+          <p class="atelier-sub">来这个小站的多半本来就认识我。告诉我你是哪一位，我好决定用哪一面招待你。</p>
+          <div class="ledger-list">${rows}</div>
+          <form class="underline-form" id="whoForm" autocomplete="off">
+            <label class="underline-label" for="whoInput">OR ENTER A NAME / RELATION</label>
+            <div class="underline-row">
+              <input id="whoInput" type="text" maxlength="24" placeholder="林知远、黄兵、债主、导师、AI，或你的名字…">
+              <button type="submit" class="underline-submit">确认 →</button>
+            </div>
+            <div class="hint-line" id="whoHint" aria-live="polite"></div>
+          </form>
+        `;
+
+        atelier.querySelectorAll('[data-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = PRESETS.find((x) => x.id === btn.dataset.preset);
+            state.branchId = p.id;
+            state.name = p.title;
+            swap(renderStep2);
+          });
+        });
+
+        const input = atelier.querySelector('#whoInput');
+        const hint = atelier.querySelector('#whoHint');
+        input.addEventListener('input', () => {
+          const m = classify(input.value);
+          hint.textContent = m ? m.note : '';
+          hint.classList.toggle('egg', !!(m && ['lin', 'huang', 'creditor', 'ai'].includes(m.branch)));
+        });
+        atelier.querySelector('#whoForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const m = classify(input.value);
+          if (!m) { hint.textContent = '先选上面一项，或者写下两个字。'; input.focus(); return; }
+          state.branchId = m.branch;
+          state.name = m.label;
+          swap(renderStep2);
+        });
+      }
+
+      function renderStep2() {
+        const br = BRANCHES[state.branchId] || BRANCHES.group;
+        const rows = br.options.map((o, i) => (
+          `<button type="button" class="quiz-row" style="--d:${80 + i * 70}ms" data-opt="${i}">
+            <strong>${esc(o.label)}</strong>
+            <small>${esc(o.tag)}</small>
+          </button>`
+        )).join('');
+
+        atelier.innerHTML = `
+          ${renderMeta(2)}
+          <h2 class="atelier-heading">${esc(br.question)}</h2>
+          <p class="atelier-sub">${esc(state.name)}，${esc(br.sub)}</p>
+          <div class="quiz-ledger">${rows}</div>
+          <form class="underline-form" id="extraForm" autocomplete="off">
+            <label class="underline-label" for="extraInput">OR LEAVE A LINE</label>
+            <div class="underline-row">
+              <input id="extraInput" type="text" maxlength="40" placeholder="不想选预设？直接写一句你想跟我说的话…">
+              <button type="submit" class="underline-submit">呈递 →</button>
+            </div>
+          </form>
+          <div class="stage-back-row">
+            <button type="button" id="backBtn">← 更换身份</button>
+            <span>${esc(br.code)}</span>
+          </div>
+        `;
+
+        atelier.querySelectorAll('[data-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.option = br.options[Number(btn.dataset.opt)];
+            state.extra = '';
+            swap(renderStep3);
+          });
+        });
+        atelier.querySelector('#extraForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.option = br.options[0];
+          state.extra = atelier.querySelector('#extraInput').value.trim();
+          swap(renderStep3);
+        });
+        atelier.querySelector('#backBtn').addEventListener('click', () => swap(renderStep1));
+      }
+
+      function renderStep3() {
+        const br = BRANCHES[state.branchId] || BRANCHES.group;
+        const opt = state.option || br.options[0];
+        const serial = 'JL-' + Math.floor(100 + Math.random() * 899);
+        const msg = state.extra
+          ? `收到你的原话：<em>“${esc(state.extra)}”</em>。<br>${esc(state.name)}，这一句不用模板回复。右边留了几条最适合你的路径。`
+          : opt.msg(esc(state.name));
+
+        atelier.innerHTML = `
+          ${renderMeta(3)}
+          <div class="folio">
+            <div>
+              <div class="folio-meta"><i></i><span>${esc(br.code)} · ${serial}</span></div>
+              <h3>${esc(state.extra ? '已收到你的留言' : opt.verdict)}</h3>
+              <p class="folio-msg">${msg}</p>
+              <div class="folio-metrics">
+                <div class="f-metric">
+                  <small>${esc(opt.m1[0])}</small>
+                  <strong>${opt.m1[1]}%</strong>
+                  <div class="f-metric-line"><i data-w="${opt.m1[1]}"></i></div>
+                </div>
+                <div class="f-metric">
+                  <small>${esc(opt.m2[0])}</small>
+                  <strong>${opt.m2[1]}%</strong>
+                  <div class="f-metric-line"><i data-w="${opt.m2[1]}"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="folio-right">
+              <div>
+                <h4>RECOMMENDED PATHS</h4>
+                <div class="folio-links">
+                  ${opt.links.map(([t, h, tag]) => {
+                    const ext = /^https?:\/\//i.test(h);
+                    return `<a class="folio-link" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${esc(t)}</span><small>${esc(tag)}</small></a>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div style="margin-top:20px;font:400 11px/1.6 var(--mono);color:var(--ink-3);letter-spacing:.06em;">
+                访客：${esc(state.name)}
+              </div>
+            </div>
+          </div>
+          <div class="folio-cta-bar">
+            <button type="button" class="folio-enter" id="enterBtn">进入档案首页 →</button>
+            <div class="folio-secondary">
+              <button type="button" class="text-action" id="copyBtn">复制回执</button>
+              <button type="button" class="text-action" id="retryBtn">重新选择</button>
+            </div>
+          </div>
+        `;
+
+        later(() => {
+          atelier.querySelectorAll('.f-metric-line i').forEach((el) => {
+            el.style.width = el.dataset.w + '%';
+          });
+        }, 180);
+
+        atelier.querySelector('#enterBtn').addEventListener('click', () => {
+          homeGreet.hidden = false;
+          homeGreet.textContent = `${state.name} · 重测`;
+          homeTag.textContent = br.code;
+          homeTitle.textContent = `欢迎进来，${state.name}。`;
+          homeCopy.textContent = state.extra
+            ? `已记录你的话：“${state.extra}”。随时可以点击右上角重播完整序列。`
+            : `判定：${opt.verdict}。随时可以点击右上角重播完整序列。`;
+          leave();
+        });
+        atelier.querySelector('#retryBtn').addEventListener('click', () => swap(renderStep1));
+        atelier.querySelector('#copyBtn').addEventListener('click', () => {
+          const txt = `Joke Lin 访客回执\n身份：${state.name}\n判定：${state.extra ? '自定义留言' : opt.verdict}\n${br.code} · ${serial}`;
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(txt).then(() => toast('已复制回执')).catch(() => toast('复制失败'));
+          } else toast('当前浏览器不支持自动复制');
+        });
+      }
+
+      function leave() {
+        clearAll();
+        exp.classList.add('leaving');
+        later(() => exp.classList.add('gone'), 560);
+      }
+
+      function start() {
+        clearAll();
+        renderStep1();
+
+        // Reset all states cleanly
+        exp.classList.remove('gone', 'leaving', 'parted', 'playing');
+        exp.classList.add('curtain-closed');
+        exp.dataset.phase = '';
+        introBox.hidden = false;
+        introBox.classList.remove('out');
+        introMsg.textContent = '请求访问';
+        monument.classList.remove('show', 'fade');
+        void exp.offsetWidth;
+
+        // 0 → 1.32s: Original intro animation
+        exp.classList.add('playing');
+        later(() => { exp.dataset.phase = 'identity'; introMsg.textContent = '身份信息确认 · JOKE LIN'; }, 410);
+        later(() => { exp.dataset.phase = 'granted'; introMsg.textContent = '欢迎访问个人档案'; }, 870);
+
+        // 1.32s: Intro quietly yields the stage to "你是我的谁"
+        later(() => { introBox.classList.add('out'); }, 1340);
+        later(() => {
+          introBox.hidden = true;
+          monument.classList.add('show');
+        }, 1780);
+
+        // Hold "你是我的谁" alone in center for a FULL 2.0 seconds (1780 → 3780ms)
+        later(() => { monument.classList.add('fade'); }, 3780);
+
+        // Part the double obsidian curtains smoothly to reveal the editorial paper UI
+        later(() => {
+          exp.classList.remove('curtain-closed');
+          exp.classList.add('parted');
+        }, 4180);
+      }
+
+      skipBtn.addEventListener('click', () => {
+        if (!exp.classList.contains('parted')) {
+          clearAll();
+          introBox.hidden = true;
+          monument.classList.remove('show');
+          exp.classList.remove('curtain-closed');
+          exp.classList.add('parted');
+        } else {
+          leave();
+        }
+      });
+      replayBtn.addEventListener('click', start);
+      homeGreet.addEventListener('click', start);
+
+      start();
+    })();
+  </script>
+</body>
+</html>

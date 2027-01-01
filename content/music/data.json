@@ -1,0 +1,38 @@
+{
+  "title": "声音实验",
+  "subtitle": "今天听点轻快的。想安静翻书时，也可以在右下角切回《林间晴光》。",
+  "playlists": [
+    {
+      "id": "ai-creates",
+      "name": "AI 原创实验辑",
+      "icon": "01",
+      "description": "使用 AI 工具辅助生成的原创旋律与人声片段",
+      "songs": [
+        {
+          "title": "远离林致远",
+          "artist": "AI 协作作曲",
+          "note": "原创实验曲目",
+          "tags": ["原创", "AI"],
+          "file": "",
+          "sourceHint": "files/yuanlinlinzhiyuan.mp3"
+        },
+        {
+          "title": "调研失约致歉",
+          "artist": "AI 协作作曲",
+          "note": "校园调研叙事曲",
+          "tags": ["原创", "AI"],
+          "file": "",
+          "sourceHint": "files/调研失约致歉.mp3"
+        },
+        {
+          "title": "远隔情也暖",
+          "artist": "AI 协作作曲",
+          "note": "舒缓氛围片段",
+          "tags": ["原创", "AI"],
+          "file": "",
+          "sourceHint": "files/远隔情也暖.mp3"
+        }
+      ]
+    }
+  ]
+}

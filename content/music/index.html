@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 跨页转场需在外部样式加载前声明。 -->
+  <style>@media screen and (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
+  <meta name="theme-color" content="#F2EFEA">
+  <meta name="description" content="试听 Kevin MacLeod 的《Life of Riley》，或切换到电钢琴与轻弦小品《林间晴光》。">
+  <meta property="og:title" content="声音实验 · Joke Lin">
+  <meta property="og:description" content="跟着《Life of Riley》的尤克里里和钟琴，听一段轻快的夏日旋律。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jokeslin.github.io/content/music/">
+  <meta property="og:image" content="https://jokeslin.github.io/assets/JokeLIn.png">
+  <link rel="canonical" href="https://jokeslin.github.io/content/music/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../../assets/global.css">
+  <link rel="stylesheet" href="../../assets/bgm.css">
+  <title>声音实验 · Joke Lin</title>
+  <style>
+    .page-container { max-width: 960px; }
+
+    .wave { width: 100%; height: clamp(135px,22vw,220px); object-fit: cover; object-position: 50% 57%; }
+    .ambient-banner {
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+    .ambient-banner__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: clamp(24px,5vw,56px);
+    }
+    .ambient-banner h2 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 4px 0 6px;
+    }
+    .ambient-banner p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 56ch;
+    }
+
+    .source { margin-top: 10px; font-size: 14px; }
+    .source a { text-decoration: underline; text-underline-offset: 4px; }
+    .source a:hover { color: var(--rhine-amber); }
+    .playlist-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line-default);
+    }
+    .playlist-head__no {
+      padding: 3px 8px;
+      background: var(--rhine-amber-dim);
+      border: 1px solid rgba(153, 85, 36, 0.45);
+      color: var(--rhine-amber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .playlist-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+    }
+    .playlist-head span {
+      margin-left: auto;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .song-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-default);
+      border-left: 3px solid var(--prts-cyan);
+    }
+    .song-idx {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--bg-inset);
+      border: 1px solid var(--line-default);
+      color: var(--rhine-amber);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .song-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .song-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+    .song-meta {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .song-note {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .song-player {
+      margin-top: 12px;
+    }
+    .song-player audio {
+      width: 100%;
+      height: 36px;
+    }
+    .song-pending {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px dashed var(--line-default);
+      background: var(--bg-inset);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .song-card { grid-template-columns: 1fr; gap: 10px; }
+      .playlist-head span { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-container">
+    <a class="back-home" href="../studio/">← 创作档案</a>
+
+    <header class="page-header" data-code="04 / SOUND">
+      <h1 id="pageTitle">声音实验</h1>
+      <p id="pageSubtitle">今天听点轻快的。想安静翻书时，也可以在右下角切回《林间晴光》。</p>
+    </header>
+
+    <section class="ambient-banner rl-panel">
+      <img class="wave" src="../../assets/notes.svg" alt="">
+      <div class="ambient-banner__inner">
+        <div>
+          <span class="rl-badge rl-badge--cyan">102 BPM　/　03:55</span>
+          <h2>Life of Riley</h2>
+          <p>尤克里里和吉他拨出轻快的节拍，钟琴在旋律间一闪一闪。</p>
+          <p class="source"><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400054" target="_blank" rel="noopener noreferrer">Kevin MacLeod (incompetech.com)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 仅转码为 112 kbps MP3</p>
+        </div>
+        <button type="button" class="rl-btn rl-btn--primary" id="btnLaunchAmbient" data-ambient aria-pressed="false" hidden>播放氛围音</button>
+      </div>
+    </section>
+
+    <p class="source">延伸聆听　<a href="https://monster-siren.hypergryph.com/music/461100" target="_blank" rel="noopener noreferrer">Sparkling Days · 塞壬唱片官网 ↗</a></p>
+
+    <div id="musicContent">
+      <div class="loading-state">正在读取声音档案…</div>
+    </div>
+
+    <footer class="page-footer">
+      <span>© JOKE LIN · AUDIO LAB</span>
+      <span><a href="../../">JOKE LIN · 档案首页</a></span>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    function esc(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function render(data) {
+      if (data.title) document.getElementById('pageTitle').textContent = data.title;
+      if (data.subtitle) document.getElementById('pageSubtitle').textContent = data.subtitle;
+
+      var container = document.getElementById('musicContent');
+      var playlists = Array.isArray(data.playlists) ? data.playlists : [];
+      container.innerHTML = playlists.map(function (pl, pIdx) {
+        var songs = (pl.songs || []).filter(function (song) {
+          return /^https?:\/\//i.test(song.file || '');
+        });
+        if (!songs.length) return '';
+        var cards = songs.map(function (song, idx) {
+          var tags = (song.tags || []).map(function (t) {
+            return '<span class="rl-badge">' + esc(t) + '</span>';
+          }).join('');
+          var playerHtml = '<div class="song-player"><audio controls preload="none" src="' + esc(song.file) + '" data-title="' + esc(song.title) + '"></audio></div>';
+          return '<article class="song-card">' +
+            '<div class="song-idx tabular">' + String(idx + 1).padStart(2, '0') + '</div>' +
+            '<div>' +
+              '<div class="song-title-row"><h3 class="song-title">' + esc(song.title) + '</h3>' + tags + '</div>' +
+              '<div class="song-meta">' + esc(song.artist || 'AI 协作作曲') + '</div>' +
+              (song.note ? '<div class="song-note">' + esc(song.note) + '</div>' : '') +
+              playerHtml +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        return '<section style="margin-bottom:32px">' +
+          '<div class="playlist-head">' +
+            '<span class="playlist-head__no">PL-' + esc(pl.icon || String(pIdx + 1).padStart(2, '0')) + '</span>' +
+            '<h2>' + esc(pl.name) + '</h2>' +
+            '<span>' + esc(pl.description || '') + '</span>' +
+          '</div>' +
+          '<div class="song-list">' + cards + '</div>' +
+        '</section>';
+      }).join('');
+
+      function syncPlayers() {
+        var players = Array.from(container.querySelectorAll('audio'));
+        window.PRTSAudio?.setMediaActive(players.some(function (a) { return !a.paused && !a.ended; }));
+      }
+      container.querySelectorAll('audio').forEach(function (a) {
+        a.addEventListener('pause', syncPlayers);
+        a.addEventListener('ended', syncPlayers);
+        a.addEventListener('play', function () {
+          syncPlayers();
+          container.querySelectorAll('audio').forEach(function (other) { if (other !== a) other.pause(); });
+        });
+        a.addEventListener('error', function () {
+          var box = document.createElement('div');
+          box.className = 'song-pending';
+          box.innerHTML = '<span>音频加载失败：请检查外链地址是否有效</span><span class="rl-badge rl-badge--err">OFFLINE</span>';
+          a.parentNode.replaceWith(box);
+          syncPlayers();
+        });
+      });
+    }
+
+    fetch('data.json')
+      .then(function (r) { if (!r.ok) throw new Error('fail'); return r.json(); })
+      .then(render)
+      .catch(function () {
+        document.getElementById('musicContent').innerHTML = '<div class="empty-state">加载失败，请检查 data.json</div>';
+      });
+  })();
+  </script>
+  <script src="../../assets/shared-nav.js"></script>
+  <script src="../../assets/bgm.js"></script>
+  <script src="../../assets/scroll-anim.js"></script>
+</body>
+</html>
