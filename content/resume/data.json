@@ -1,92 +1,131 @@
 {
   "profile": {
     "name": "Joke Lin",
-    "title": "田野调查 · 影像记录 · AI 内容创作",
-    "formalTitle": "县域产业研究与规划写作",
-    "bio": "我在乡村长大，习惯从身边人的日常开始了解一门产业。做调研时，我和农户、村干部聊生产与经营，再对照年鉴和报表整理访谈。带上相机时，我会把乡村风貌、民俗和实践过程剪成短片。",
-    "formalBio": "关注县域农业产业与休闲农业数字化。参与乡镇产业规划和县域调研，承担资料建档、数据整理、访谈记录与报告撰写。研究兴趣包括如何利用 AI 改善休闲农业的产品设计、游客体验与运营效率。"
+    "title": "田野调查 · 实证数据工程 · AI 工具与影像创作",
+    "formalTitle": "县域产业研究 · 实证数据分析 · AI 应用落地",
+    "bio": "我在乡村长大，习惯从身边人的日常开始了解一门产业。做调研时，我跟农户、村干部聊生产与经营，再回到电脑前用 Python 与 R 核对数据；做工具时，我把阅读、剪辑和办公里烦人的重复步骤拆成开源软件和自动化脚本；带上相机或打开代码编辑器时，我把乡村风貌、校园日常和奇思妙想做成短片。",
+    "formalBio": "福建农林大学农村发展硕士在读（本科经济学），关注县域农业产业升级、农业数字化与 AI 应用落地。具备从省/市/区/镇四级规划撰写、驻村田野访谈到 Python/R 面板实证复现的完整研究能力，同时能够结合 AI Agent 与开源工具将行政核验、数据治理与内容质检流程自动化。"
   },
   "research": [
     {
-      "title": "乡镇产业「十五五」规划",
+      "title": "省 / 市 / 区 / 镇四级「十五五」农业农村规划",
       "caseId": "planning",
-      "role": "项目成员",
+      "role": "参与撰写成员",
       "period": "2025 — 2026",
-      "description": "汇总统计年鉴、乡镇报表和走访资料，整理农林牧渔业产值、森林覆盖率等 30 余项指标，建立可复用的资料台账。独立撰写「发展基础」和「机遇与挑战」两章，成稿约 6,500 字。"
+      "description": "参与省级农业农村现代化「十五五」专项规划（撰写第五章《完善现代农业经营体系》），以及市、区、镇多级规划文本编制。其中在乡镇「十五五」产业规划中汇总统计年鉴、乡镇报表与走访资料，建立 30 余项指标台账并独立撰写「发展基础」「机遇与挑战」两章（约 6,500 字）。"
     },
     {
-      "title": "县域农业产业调研",
+      "title": "县镇农业产业升级与气候韧性实证研究（工作论文）",
+      "role": "核心研究与数据工程",
+      "period": "2025 — 2027",
+      "description": "基于 Python 3.12 与 R 4.6.2 构建可复现面板分析流水线（270+ 脚本），完成学位论文初稿及 4 篇拟投稿期刊工作论文双环境独立复现：包括 698 镇官方闭合样本的电商进农村示范多期 DID / BJS / Sun–Abraham 识别，以及 394,084 条 NASA POWER 县-日气象 × 76 县面板的 Conley 空间标准误韧性评估。"
+    },
+    {
+      "title": "「需求+」乡村田野调研与政策案例写作",
       "caseId": "fieldwork",
-      "role": "调研成员",
-      "period": "2026",
-      "description": "走访农户和村干部，收集农业生产与经营的一手资料。使用 AI 辅助归类访谈和产业数据，整理可视化材料，参与调研报告撰写。"
+      "role": "调研与撰稿成员",
+      "period": "2025 — 2026",
+      "description": "参与三方联合主办的仙游书峰乡 10 天青黛产业调研（团队交付近 18 万字一手资料至乡政府）与闽清县农业产业走访，完成访谈资料交叉核验表、匿名化调研佐证库及参赛案例稿《压在楼上的青黛》；围绕地方招商财税合规独立撰写 3,000+ 字政策形势研判初稿。"
     }
   ],
   "practice": [
     {
-      "title": "乡村实践影像记录",
-      "role": "拍摄与剪辑负责人",
-      "description": "围绕乡村风貌、民俗文化和团队活动安排拍摄，负责素材整理和后期剪辑，完成用于成果展示与宣传的短片。"
+      "title": "继续教育与培训部（省级农业人才培训项目）",
+      "role": "项目与数字化助理",
+      "period": "2026.11 — 至今",
+      "description": "搭建 OCR + 7 条规则校验流水线，批量完成 63 名学员 163 张混合交通票据核查并定位异常单据；维护千人级学员台账并沉淀《导师帮扶记录批量录入 SOP》；交付省级培训官方报道稿与纪实短片，随队跟进跨省专题培训方案对接与会务保障。"
     },
     {
-      "title": "农村金融服务",
-      "role": "大堂经理助理实习",
-      "description": "在基层金融网点协助客户办理存取款、转账和开户等业务，了解农户使用金融服务时的实际需求。"
+      "title": "乡村实践影像记录与代码视觉创作",
+      "role": "拍摄、剪辑与技术统筹",
+      "period": "2025 — 2027",
+      "description": "独立剪辑《书峰青黛记》（03:48）、《需求+樟洋村》（02:22）及省级培训纪实短片，并探索 Remotion 代码渲染、Python 自动混音与 AIGC 结合的视觉生产管线，完成多部 1080p60/4K 展映作品。"
     },
     {
-      "title": "志愿服务与活动协作",
-      "role": "累计 80 余小时志愿服务",
-      "description": "参与多项志愿服务。协助组织校园活动，负责通知、讲座签到、人员联络与现场协调。"
+      "title": "县域农村金融服务（「扬帆计划」两期暑期实习）",
+      "role": "大堂经理 / 银行金融助理",
+      "period": "2022.07–08 & 2023.07–08",
+      "description": "连续两期在基层农村信用社网点协助办理开户、存取款与客户分流并参与入户走访，一线了解县域农村金融服务流程与农户实际需求。"
+    },
+    {
+      "title": "志愿服务与校园协作",
+      "role": "累计 80+ 小时志愿服务 · 2 次校级社会实践先进个人",
+      "period": "2022 — 至今",
+      "description": "参与迎新志愿、毕业典礼彩排及多项校园公益与实践服务；担任班级舍长并协助组织讲座签到、人员联络与实践材料汇总。"
     }
   ],
   "opensource": [
     {
       "title": "micloud-finder",
       "role": "作者 · MIT",
-      "period": "2026",
-      "description": "把小米云盘接入 macOS 访达的原生 File Provider 扩展。采用双车道 XPC 并发架构，支持按需下载、HTTP Range 分段流式读取、原生常驻目录、空间管理与 6 小时无感自动续期，零 Xcode 一键构建。",
+      "period": "2026 — 2027",
+      "description": "把小米云盘接入 macOS 访达的原生 File Provider 扩展。采用双车道 XPC 并发架构，支持按需下载、HTTP Range 分段流式读取、6 小时钥匙串无感续期与零 Xcode 一键构建，并提供 tree/read/cat 无落盘流式云盘读取供 AI 直接分析云端资料。",
       "url": "https://github.com/JokesLin/micloud-finder",
       "linkLabel": "查看 GitHub 仓库 ↗"
     },
     {
       "title": "QuickBar",
-      "role": "作者 · MIT",
-      "period": "2026",
-      "description": "纯 Swift / AppKit 打造的 ~570KB macOS 原生划词 AI 工具栏，划选松手即翻译、总结、解释；全程不抢焦点、无损还原剪贴板，支持自定义 OpenAI 兼容接口与本地历史检索。",
+      "role": "作者 · MIT · v1.4.0",
+      "period": "2026 — 2027",
+      "description": "纯 Swift / AppKit 打造的 ~600KB macOS 原生划词 AI 工具栏（常驻 30–50MB 内存），全程不抢焦点、无损还原剪贴板，支持自定义动作、OpenAI 兼容流式接口、离线 Apple Translation 与本地历史检索。",
       "url": "https://github.com/JokesLin/quickbar",
       "linkLabel": "查看 GitHub 仓库 ↗"
     },
     {
       "title": "yousong-cut",
-      "role": "作者 · MIT",
-      "period": "2026",
-      "description": "面向人文纪实短片的 AI Agent 剪辑工作流与零依赖 FFmpeg 成片自动体检脚本，支持 EBU R128 响度审计、2.39:1 电影黑边对称度检测、片尾残片回闪拦截与 P0/P1/P2 分级审片。",
+      "role": "作者 · MIT · v1.0.0",
+      "period": "2026 — 2027",
+      "description": "面向人文纪实短片的 AI Agent 剪辑工作流与零依赖 FFmpeg 成片自动体检 CLI，支持 EBU R128 响度审计、2.39:1 黑边对称度、VFR 与尾帧回闪拦截，支持 --fail-on p0 批量门禁与合成视频集成测试。",
       "url": "https://github.com/JokesLin/yousong-cut",
+      "linkLabel": "查看 GitHub 仓库 ↗"
+    },
+    {
+      "title": "dsh-t3-quota",
+      "role": "作者 · MIT",
+      "period": "2026 — 2027",
+      "description": "多模型额度聚合 HTTP 网关，支持内存+磁盘双层 SWR 缓存、6.5s 冷启动超时兜底、单源故障隔离、纯回环安全校验与独立服务模式。",
+      "url": "https://github.com/JokesLin/dsh-t3-quota",
+      "linkLabel": "查看 GitHub 仓库 ↗"
+    },
+    {
+      "title": "homebrew-tap",
+      "role": "维护者 · MIT",
+      "period": "2026 — 2027",
+      "description": "个人开源 macOS 工具的官方 Homebrew 分发源（brew tap JokesLin/tap），提供 QuickBar Universal 2 Cask 与 yousong-audit CLI Formula，配置 GitHub Actions macOS CI。",
+      "url": "https://github.com/JokesLin/homebrew-tap",
       "linkLabel": "查看 GitHub 仓库 ↗"
     },
     {
       "title": "arknights-pv-design-guide",
       "role": "作者 · MIT",
-      "period": "2026",
+      "period": "2026 — 2027",
       "description": "面向动态平面与同人 PV 制作的两段式设计参考手册，沉淀 AE / Remotion / 剪映三端参数对照表，并附 macOS CoreText 矢量字形提取脚本。",
       "url": "https://github.com/JokesLin/arknights-pv-design-guide",
       "linkLabel": "查看 GitHub 仓库 ↗"
     }
   ],
   "skills": [
-    "产业调研与访谈",
-    "政策检索与规划写作",
-    "摄影与视频剪辑",
-    "AI 辅助选题与脚本写作",
-    "数据整理与可视化"
+    "县域产业调研与四级规划写作",
+    "Python / R 面板实证与数据可视化",
+    "AI Agent 工作流与自动化脚本落地",
+    "macOS 原生工具与 CI / Homebrew 交付",
+    "OCR / FFmpeg 批量核验与质检",
+    "纪实摄影剪辑与 Remotion 代码视频"
   ],
   "certificates": [
     "阿里云 ACA 大模型工程师（2026）",
-    "大学英语四级、六级",
-    "全国计算机等级考试二级"
+    "大学英语四级、六级（CET-6）",
+    "全国计算机等级考试二级",
+    "校级社会实践先进个人（2 次）"
   ],
   "interests": [
-    {"title": "影像之外", "description": "我也弹吉他，尝试和 AI 一起写小说、做音乐。校园里的寻常小事，经常成了故事的开头。"},
-    {"title": "动手做工具", "description": "我把阅读和写作中的小需求拆成具体功能，尝试用 AI 辅助编程，做一些自己用得上的小工具。"}
+    {
+      "title": "影像之外",
+      "description": "我也弹吉他，尝试和 AI 一起写小说、做音乐。校园里的寻常小事，经常成了故事的开头。"
+    },
+    {
+      "title": "动手做工具",
+      "description": "我把阅读、写作和办公里的痛点拆成具体需求，通过 AI 协作把它们做成能长期稳定运行的原生工具和自动化流程。"
+    }
   ]
 }
